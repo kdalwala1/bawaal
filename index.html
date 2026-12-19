@@ -733,6 +733,18 @@ try{if(location.protocol==='file:'||!/^https?:$/.test(location.protocol))$('file
 /* id candidates (tried in order if one will not play), title, artist, language, kinds, energy 1-5, start second of the hook */
 const S=(id,t,a,lang,kinds,e,inn)=>({id:[].concat(id),t,a,lang,kinds:kinds.split(" "),e,inn});
 const SONGS=[
+S(["II2EO3Nw4m0","vbTkIlPCsgs","opljNQVHQ2I"],"Badtameez Dil","Benny Dayal","Hindi","party roadtrip",5,40),
+S(["udra3Mfw2oo","yb4oCde7Zqs","qf4lWBjHesE"],"London Thumakda","Labh Janjua, Sonu Kakkar","Hindi","party wedding",5,40),
+S(["ph4i-C8UC1w","kMCQA7y2bfc","7GEKYSwjyzU"],"Kala Chashma","Badshah, Neha Kakkar","Hindi","party wedding",5,40),
+S(["ZI3R0Gn5sa8","FI9awsL9jUA"],"Nashe Si Chadh Gayi","Arijit Singh","Hindi","party romantic roadtrip",4,40),
+S(["jCEdTq3j-0U","62cEYOeMBt0","WCaS4Ad6cto"],"Gallan Goodiyaan","Shankar Mahadevan, Yashita","Hindi","party wedding",5,40),
+S(["MQM7CNoAsBI","KH8TpOLROOQ"],"Chikni Chameli","Shreya Ghoshal","Hindi","party wedding",5,40),
+S(["NBw5Gdmb1Pg","1j5aaDOA9XQ","r4bpqvhKxwo"],"Dhating Naach","Nakash Aziz","Hindi","party wedding",5,40),
+S(["8LZgzAZ2lpQ","D8I2D6VLQQc","gEom0CyP8tA"],"Abhi Toh Party Shuru Hui Hai","Badshah, Aastha Gill","Hindi","party",5,40),
+S(["HVFb5-MrP4A","m-Uf63_ZNR8","GpkyOWwFUmc"],"Lungi Dance","Yo Yo Honey Singh","Hindi","party gym",5,40),
+S(["AU9AdGIdWZs","nBt7bphzmQ4","fGlM5A-IrhA"],"Jhoome Jo Pathaan","Arijit Singh","Hindi","party roadtrip",4,40),
+S(["-sWXx1mbgtU","-pMG36vlIR4","uDdJBqgnOC8"],"Kar Gayi Chull","Badshah, Neha Kakkar","Hindi","party wedding",5,40),
+S(["PVqIWC30lGs","iGg0-J01T4U","rzm3o6iwjxY"],"Ghungroo","Arijit Singh, Shilpa Rao","Hindi","party romantic",4,40),
 S("GVhmynWOPoM","Proper Patola","Diljit Dosanjh, Badshah","Punjabi","party wedding",4,45),
 S("ab-F3lRDqsc","Brown Munde","AP Dhillon","Punjabi","party gym roadtrip",4,40),
 S("RKioDWlajvo","Lehanga","Jass Manak","Punjabi","wedding party",3,50),
@@ -1338,10 +1350,10 @@ async function nameAll(list){for(let i=0;i<list.length;i+=8)await Promise.all(li
 function harvestMix(seed){
  return new Promise(res=>{
  if(harvesting||!ytReady||!seed)return res();harvesting=true;
- const host=document.createElement("div");host.style.cssText="position:fixed;left:-9999px;top:0;width:200px;height:120px";const hold=document.createElement("div");host.append(hold);document.body.append(host);
+ const host=document.createElement("div");host.style.cssText="position:fixed;left:0;top:0;width:200px;height:120px;opacity:.02;pointer-events:none;z-index:-1";const hold=document.createElement("div");host.append(hold);document.body.append(host);
  let p,t,n=0;const done=()=>{clearInterval(t);harvesting=false;try{p.destroy()}catch{}host.remove();res()};
  try{p=new YT.Player(hold,{width:"200",height:"120",playerVars:{listType:"playlist",list:"RD"+seed.id[0],controls:0,playsinline:1},events:{
-  onReady:ev=>{ev.target.mute();ev.target.playVideo();t=setInterval(async()=>{const ids=ev.target.getPlaylist&&ev.target.getPlaylist();
+  onReady:ev=>{ev.target.mute();t=setInterval(async()=>{if(n===5)try{ev.target.playVideo()}catch{}const ids=ev.target.getPlaylist&&ev.target.getPlaylist();
    if(ids&&ids.length>1){clearInterval(t);const have=new Set(all().map(x=>x.id[0])),fresh=[];
     ids.slice(0,40).forEach(id=>{if(have.has(id))return;const ks=[...kindSet()],x=S(id,"Song from the mix","",seed.lang,(ks.length?ks:seed.kinds).join(" "),seed.e,40);x.pl=true;if(seed.seas)x.seas=seed.seas;fresh.push(x)});
     await nameAll(fresh);fresh.filter(x=>!x.bad&&(!seed.seas||SEAS[seed.seas].re.test(x.t+" "+x.a))).forEach(x=>mine.push(x));
@@ -1562,7 +1574,10 @@ function tick(dt){
   const bs=B.p.getPlayerState();
   /* the new song has to be playing before the fade starts; if it is still loading, the old one carries on */
   if(bs!==1&&mix.t===0){
-   if((mix.wait+=dt)>10){const bad=queue[mix.to];bad.dead=true;say("Skipped "+bad.t+": it would not start.");try{B.p.stopVideo()}catch{};setVol(mix.deck,0);mix=null;beginMix()}
+   mix.wait+=dt;
+   if(mix.wait>2.5&&!mix.kick){mix.kick=1;try{B.p.playVideo()}catch{}}
+   if(mix.wait>6){ // the phone would not start the second player: switch songs on the playing one instead, so Skip always works and nothing plays on to its end
+    const to=mix.to;try{B.p.stopVideo()}catch{};setVol(mix.deck,0);mix=null;pos=to;played.add(queue[to].id[0]);loadDeck(live,to,1);paintLayers(live,0);ui();say("Switching to "+queue[to].t);return}
    return}
   if(mix.t===0&&!mix.vet){mix.vet=true;const ns=queue[mix.to];if(ns&&ns.pl&&!vetSong(mix.deck,ns)){say('Skipped a song that did not fit the mood.');mix=null;beginMix();return}}
   if(mix.t===0&&!mix.sought){mix.sought=true;const bd=B.p.getDuration();if(bd>0&&bangerSeek(B,queue[mix.to],bd,B.p.getCurrentTime())){mix.wait=0;mix.t=0;mix.sought=false;mix.seekWait=(mix.seekWait||0)+1;if(mix.seekWait<2)return}else if(ensureStart(B,queue[mix.to],B.p.getCurrentTime())&&!mix.fast){mix.wait=0;return}}
@@ -1575,7 +1590,7 @@ function tick(dt){
  }
  const s=queue[pos],st=A.p.getPlayerState(),t=A.p.getCurrentTime(),d=A.p.getDuration();
  { // YouTube sometimes plays its own ad first: keep it quiet, hide the picture, and wait for the song
-  const v=A.p.getVideoData&&A.p.getVideoData(),ad=!!(v&&v.video_id&&!s.id.includes(v.video_id)&&(st===1||st===3));
+  const v=A.p.getVideoData&&A.p.getVideoData(),dd=A.p.getDuration&&A.p.getDuration(),ad=!!((v&&v.video_id&&!s.id.includes(v.video_id)||(dd>0&&dd<40&&!s.full))&&(st===1||st===3));
   if(ad!==!!A.ad){A.ad=ad;try{ad?A.p.mute():(IOS?0:A.p.unMute())}catch{}document.body.classList.toggle("adon",ad);if(ad)say("YouTube is playing an ad. Back in a moment.")}
   if(ad)return}
  if(s.autoStill===undefined){const v=A.p.getVideoData&&A.p.getVideoData();if(v&&(v.title||v.author)){s.autoStill=/\s-\s*topic$/i.test(v.author||"")||/\b(audio|lyric|lyrics|lyrical|visuali[sz]er|slowed|reverb|8d|jukebox|still)\b/i.test(v.title||"");applyStill()}}
@@ -1726,7 +1741,7 @@ $("wave").onpointerdown=e=>{if(!started)return;const s=queue[pos],t=cw(e);$("wav
  dragWhich=Math.abs(t-inOf(s))<=Math.abs(t-outOf(s))||s.full?"in":"out";dragT=Math.round(t)};
 $("wave").onpointermove=e=>{if(dragT!==null)dragT=Math.round(cw(e))};
 $("wave").onpointerup=()=>{if(dragT===null)return;const s=queue[pos],id=s.id[0];
- if(dragWhich==="in"){const v=Math.min(dragT,outOf(s)-8);hooks[id]=Math.max(0,v);store.set("bw-hooks",hooks);D[live].p.seekTo(hooks[id],true);say(`Learned. ${s.t} will start at ${fmt(hooks[id])} from now on.`)}
+ if(dragWhich==="in"){const o=outOf(s);if(outs[id]==null&&!s.full){outs[id]=o;store.set("bw-outs",outs)} /* moving IN must not drag OUT along */ const v=Math.min(dragT,o-8);hooks[id]=Math.max(0,v);store.set("bw-hooks",hooks);D[live].p.seekTo(hooks[id],true);say(`Learned. ${s.t} will start at ${fmt(hooks[id])} from now on.`)}
  else{outs[id]=Math.max(dragT,inOf(s)+8);store.set("bw-outs",outs);say(`Learned. ${s.t} will end at ${fmt(outs[id])}, then the next song comes in.`)}
  store.set("bw-hint",1);$("hint").hidden=true;dragT=null;dragWhich=null};
 function inPlayer(){return !$("player").classList.contains("off")}
