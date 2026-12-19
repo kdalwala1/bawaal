@@ -581,11 +581,15 @@ body.gating .page,body.gating #ui{visibility:hidden}
 #gate[hidden]{display:none}
 #gate .gbox{width:min(560px,100%);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 #gate .glogo{font:800 24px "Bricolage Grotesque",system-ui,sans-serif;background:var(--acc);color:var(--on);padding:4px 14px;border-radius:8px;transform:rotate(-3deg)}
-#gate h2{font:800 clamp(56px,13vw,120px)/.88 "Bricolage Grotesque",Impact,system-ui,sans-serif;font-stretch:75%;text-transform:uppercase;margin:0}
+#gate h2{font:800 clamp(48px,min(13vw,15vh),120px)/.88 "Bricolage Grotesque",Impact,system-ui,sans-serif;font-stretch:75%;text-transform:uppercase;margin:0}
 #gate p{color:var(--dim);font-size:17px;line-height:1.5;margin:0;max-width:46ch}
 #gate .big{width:100%}
 #gate small{color:var(--dim)}
-#gbtn{min-height:44px}
+#gate .big{max-width:420px}
+#gate .big{white-space:nowrap;font-size:clamp(18px,4.4vw,26px);padding-left:12px;padding-right:12px}
+#gate .gg{background:#fff;color:#111;display:flex;align-items:center;justify-content:center;gap:10px}
+#gate .gg:hover{filter:brightness(.94)}
+#gate .gg svg{flex:none}
 .acct{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:#0006;color:var(--ink);border-radius:999px;padding:4px 14px 4px 5px;font:800 15px "Bricolage Grotesque",Impact,system-ui,sans-serif;font-stretch:75%;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s}
 .acct:hover{border-color:var(--acc);background:#ffffff14}
 .acct img,.acct i{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--acc);color:var(--on);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
@@ -608,6 +612,12 @@ body.gating .page,body.gating #ui{visibility:hidden}
 .vchip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;font:800 17px "Bricolage Grotesque",Impact,system-ui,sans-serif;font-stretch:75%;text-transform:uppercase;transition:background .15s,transform .15s,border-color .15s}
 .vchip:hover{border-color:var(--acc);transform:translateY(-1px)}
 .vchip.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.vchip.best:not(.on){border-color:var(--acc);box-shadow:0 0 14px -4px var(--acc)}
+.vchip.best:not(.on):after{content:"★";margin-left:7px;font-size:.8em;color:var(--acc)}
+.card.best{position:relative;border-color:color-mix(in srgb,var(--acc) 70%,var(--line));box-shadow:0 0 26px -10px var(--acc)}
+.card .bt{position:absolute;bottom:14px;right:14px;font:800 11px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal;padding:5px 9px;border-radius:999px;background:var(--acc);color:var(--on);z-index:2;pointer-events:none}
+.card[aria-pressed=true] .bt{background:var(--on);color:var(--acc)}
+@media(max-width:700px){.card .bt{bottom:10px;right:9px;font-size:0;padding:4px 8px}.card .bt:after{content:"★ Best";font-size:9px;letter-spacing:.1em}}
 #vibe .vfoot{padding:12px 24px 20px;border-top:1px solid var(--line)}
 #vibe .vfoot .big{width:100%}
 #vibe .vfoot .big:disabled{opacity:.45}
@@ -774,7 +784,7 @@ body.swpblur .deck h2,body.swpblur .deck .art{animation:swblur .95s ease-in-out}
 </section>
 <iframe id="djFrame" title="Pro DJ zone" hidden></iframe>
 
-<div id="gate" hidden role="dialog" aria-modal="true" aria-label="Sign in"><div class="gbox"><div class="glogo">bawaal</div><h2>Who's on<br>the aux?</h2><p>Play as a guest with nothing to set up, or sign in with Google so the party knows it's you. Your songs and settings stay on this device either way.</p><div id="gbtn"></div><button class="big wide" id="gguest" type="button">Continue as guest</button><small id="gnote">Google only shares your name, email and photo.</small></div></div>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-label="Sign in"><div class="gbox"><div class="glogo">bawaal</div><h2>Who's on<br>the aux?</h2><p>Play as a guest with nothing to set up, or sign in with Google so the party knows it's you. Your songs and settings stay on this device either way.</p><button class="big wide gg" id="ggoogle" type="button"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.200.8-4.700l-7.900-6.100C.9 16.400 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button><button class="big wide" id="gguest" type="button">Continue as guest</button><small id="gnote">Google only shares your name, email and photo.</small></div></div>
 <div id="sweep" aria-hidden="true"><i></i></div>
 <div id="vibe" hidden role="dialog" aria-modal="true" aria-label="Change the vibe"><div class="vbox"><div class="vhead"><div><h3>Change the vibe</h3><p>The song playing carries on. Everything after it is re-picked.</p></div><button class="x" id="vclose" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div><div id="vbody"></div><div class="vfoot"><button class="big wide" id="vapply" disabled>No changes yet</button></div></div></div>
 <script>
@@ -983,7 +993,11 @@ function planFade(a,b){
 
 let mine=store.get("bw-mine",[]),hooks=store.get("bw-hooks",{}),outs=store.get("bw-outs",{});
 let found=store.get("bw-found",[]);
-const apiKey=()=>store.get("bw-key","");
+/* BUILTIN_KEY: a YouTube Data API key restricted to this website's address, so every visitor gets endless new songs with no setup */
+const BUILTIN_KEY="AIzaSyDRgOqVTM8sW-3Cl--qMoEdsTjRCQcaHRs";
+let keyOff=0; // after an error the key rests for a few minutes and the keyless mix takes over
+const myKey=()=>store.get("bw-key","");
+const apiKey=()=>keyOff>Date.now()?"":(myKey()||BUILTIN_KEY);
 const all=()=>ans.seasonal?[...SONGS,...SEEDSONGS,...mine,...found]:[...SONGS,...mine,...found].filter(x=>!x.seas); // season and festival songs never leak into the normal party
 const ans={seasonal:null,mode:"party",lang:new Set(),kind:new Set(),artist:new Set(),night:"warm",crowd:"mid",fn:null,last:null};
 const occ=()=>OCC.find(o=>o.k===ans.fn);
@@ -1193,6 +1207,9 @@ function show(i){
  $("player").classList.add("off");scrollTo(0,0);if(i<5)step=i;scatter();
 }
 const toggle=(set,v)=>set.has(v)?set.delete(v):set.add(v);
+/* the styles that suit each language best, strongest first */
+const BEST={"Hindi":["party","romantic","wedding"],"Punjabi":["party","wedding","gym"],"Haryanvi":["party","gym","roadtrip"],"Bhojpuri":["party","wedding","roadtrip"],"Tamil":["party","romantic","gym"],"Telugu":["party","gym","romantic"],"Marathi":["wedding","party","romantic"],"Garba / Gujarati":["party","wedding","throwback"],"English":["party","chill","roadtrip"]};
+const bestKinds=langs=>{const sc={};(langs.size?[...langs]:["Hindi","English"]).forEach(l=>(BEST[l]||[]).forEach((k,i)=>sc[k]=(sc[k]||0)+3-i));return Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])};
 function card(b,s,pressed,fn){const c=document.createElement("button");c.className="card";c.setAttribute("aria-pressed",pressed);c.innerHTML="<b></b><span></span>";c.firstChild.textContent=b;c.lastChild.textContent=s;c.onclick=()=>{fn();c.setAttribute("aria-pressed",!(c.getAttribute("aria-pressed")==="true"))};return c}
 
 function page0(){
@@ -1211,9 +1228,11 @@ function page1(){
  const refresh=()=>{[...fnG.children].forEach((c,i)=>c.setAttribute("aria-pressed",ans.fn===OCC[i].k));applyTheme(themeNow(),ans.mode!=="shaadi")};
  OCC.forEach(o=>{const c=card(o.l,o.d,ans.fn===o.k,()=>{ans.fn=ans.fn===o.k?null:o.k;refresh()});c.classList.add("fn");c.style.setProperty("--fc",THEMES[o.k][1]);
   c.onclick=()=>{ans.fn=ans.fn===o.k?null:o.k;refresh()};fnG.append(c)});
+ const bestSet=ans.lang.size||!ans.seasonal?bestKinds(ans.lang):[];
  KINDS.forEach(([k,label])=>{
   const c=card(label,"∞ Endless",ans.kind.has(k),()=>{});
   c.style.setProperty("--fc",THEMES[k][1]);
+  if(bestSet.includes(k)){c.classList.add("best");c.insertAdjacentHTML("beforeend",'<i class="bt">Best match</i>')}
   if(KI[k]){c.classList.add("kc");c.insertAdjacentHTML("beforeend",KI[k])}
   if(k==="sad"){c.classList.add("sad");
    c.insertAdjacentHTML("beforeend",`<svg class="bh" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="40"/><g class="hl"><path d="M50 20 C46 13 38 8 29 8 C17 8 6 18 6 32 C6 50 20 68 50 90 L53 74 L43 60 L54 46 L44 34 Z"/></g><g class="hr"><path d="M50 20 C54 13 62 8 71 8 C83 8 94 18 94 32 C94 50 80 68 50 90 L53 74 L43 60 L54 46 L44 34 Z"/></g><path class="hf" d="M50 90 C20 68 6 50 6 32 C6 18 17 8 29 8 C38 8 46 13 50 20 C54 13 62 8 71 8 C83 8 94 18 94 32 C94 50 80 68 50 90 Z"/></svg>`);
@@ -1223,7 +1242,7 @@ function page1(){
  const sh=ans.mode==="shaadi";root.append(sh?fnG:kG);$("occH").textContent=sh?"Which function?":"What's the occasion?";
  $("kinds").replaceChildren(root);
  const langs=ans.lang.size?[...ans.lang].join(" + "):"All languages";
- $("kindSub").textContent=ans.mode==="shaadi"?"Pick the function. Songs come in every language.":langs+". Optional. Every one has its own look.";
+ $("kindSub").textContent=ans.mode==="shaadi"?"Pick the function. Songs come in every language.":langs+". Best with it: "+bestSet.map(k=>KINDS.find(x=>x[0]===k)[1]).join(", ")+". Optional.";
  applyTheme(themeNow());show(1);
 }
 function renderArts(){
@@ -1388,14 +1407,14 @@ async function searchSongs(q,lang,kind,e){
  const have=new Set(all().map(s=>s.id[0]));let n=0;
  (j.items||[]).forEach(it=>{const id=it.id&&it.id.videoId;if(!id||have.has(id)||BAD.test(it.snippet.title))return;const t=cleanTitle(it.snippet.title);if(!t)return;
   found.push(S(id,t,cleanArtist(it.snippet.channelTitle),lang,kind,e,40));have.add(id);n++});
- found=found.slice(-500);store.set("bw-found",found);return n;
+ found=found.slice(-1500);store.set("bw-found",found);return n;
 }
 async function fetchMore(){
  const langs=ans.lang.size?[...ans.lang]:LANGS,kinds=ans.kind.size?[...ans.kind]:ans.fn?occ().kinds:["party"],pick=a=>a[Math.floor(Math.random()*a.length)];
  const lang=pick(langs),kind=ans.fn&&Math.random()<.6?occ().kinds.join(" "):pick(kinds),arts=[...ans.artist],art=arts.length&&Math.random()<.6?pick(arts):"";
  const win=winOf(),e=Math.round((win[0]+win[1])/2);
  const q=ans.seasonal&&SEAS[ans.seasonal]?lang.replace(" / Gujarati","")+" "+SEAS[ans.seasonal].q+" official video":(art?art+" ":lang.replace(" / Gujarati","")+" ")+(kind.includes(" ")?occ().q:KIND_WORDS[kind])+" official video";
- try{const n=await searchSongs(q,lang,kind,e);if(n&&started)say(`Found ${n} new songs`)}catch(err){say("YouTube search failed: "+err.message)}
+ try{const n=await searchSongs(q,lang,kind,e);if(n&&started)say(`Found ${n} new songs`)}catch(err){keyOff=Date.now()+5*60000;say("YouTube search failed: "+err.message)}
 }
 /* keyless endless: YouTube builds a Mix (list=RD + video id) of related songs from any song. Harvest it and keep chaining. */
 let harvesting=false;
@@ -1443,7 +1462,10 @@ async function ensureQueue(){
  if(queue.length-1-base>=3)return;
  refilling=true;
  try{
-  if(apiKey())await fetchMore();else if(thin())await harvestMix(harvestSeed());
+  if(apiKey())await fetchMore();
+  if(!apiKey()&&thin()){const b4=all().length;await harvestMix(harvestSeed());
+   if(all().length<=b4&&(ensureQueue.miss=(ensureQueue.miss||0)+1)===2&&!ensureQueue.told){ensureQueue.told=1;say("Can't pull more songs from YouTube on this device, so songs may repeat. Add a free YouTube key in Unlimited songs.")}
+   else if(all().length>b4)ensureQueue.miss=0}
   const r=pickSongs(new Set([...played,...seen]),queue[queue.length-1]),recent=new Set([...queue.slice(Math.max(0,pos-3)).map(s=>s.id[0]),...seen.slice(-30)]);
   let add=r.list.filter(s=>!recent.has(s.id[0])).slice(0,25);
   if(add.length<5){ // small pool: only keep out the last few songs, so the ones heard longest ago come back first
@@ -1796,14 +1818,20 @@ function paintAcct(){const b=$("acct");if(!b)return;b.replaceChildren();
  else{const i=document.createElement("i");i.textContent="G";b.append(i,"Guest · Sign in")}}
 function closeGate(){$("gate").hidden=true;document.body.classList.remove("gating")}
 function setUser(u){user=u;store.set("bw-user",u);paintAcct();closeGate()}
-let gsiTried=0;
-function mountGoogle(){
- const box=$("gbtn");if(box.dataset.done)return;
- if(location.protocol==="file:"){$("gnote").textContent="Google sign-in works on the live website, not from a saved file.";return}
- if(!(window.google&&google.accounts&&google.accounts.id)){if(gsiTried++<40)setTimeout(mountGoogle,400);else $("gnote").textContent="Google sign-in could not load. You can still continue as a guest.";return}
- google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:r=>{const c=jwtPart(r.credential);if(c&&c.name)setUser({name:c.name,email:c.email||"",pic:c.picture||""});else $("gnote").textContent="Sign-in did not return a profile. Try again or continue as a guest."},ux_mode:"popup"});
- google.accounts.id.renderButton(box,{theme:"filled_black",size:"large",shape:"pill",text:"continue_with",width:Math.min(340,innerWidth-60)});box.dataset.done=1}
-function openGate(){$("gate").hidden=false;document.body.classList.add("gating");if(!document.getElementById("gsiJs")){const sc=document.createElement("script");sc.id="gsiJs";sc.src="https://accounts.google.com/gsi/client";sc.async=true;document.head.append(sc)}mountGoogle()}
+let gsiTried=0,tokenC=null;
+async function googleSignIn(){
+ const note=$("gnote");
+ if(location.protocol==="file:"){note.textContent="Google sign-in works on the live website, not from a saved file.";return}
+ if(!(window.google&&google.accounts&&google.accounts.oauth2)){note.textContent="Google is still loading. Try again in a second, or continue as a guest.";return}
+ if(!tokenC)tokenC=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"openid profile email",callback:async r=>{
+  if(!r||!r.access_token){note.textContent="Google sign-in was cancelled. You can try again or continue as a guest.";return}
+  try{const u=await (await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+r.access_token}})).json();
+   if(u&&(u.name||u.email))setUser({name:u.name||u.email.split("@")[0],email:u.email||"",pic:u.picture||""});else note.textContent="Google did not return a profile. Try again or continue as a guest."}
+  catch{note.textContent="Could not reach Google. Check your connection or continue as a guest."}},
+  error_callback:()=>{note.textContent="Google sign-in was closed or blocked. Allow pop-ups, or continue as a guest."}});
+ tokenC.requestAccessToken({prompt:"select_account"})}
+$("ggoogle").onclick=googleSignIn;
+function openGate(){$("gate").hidden=false;document.body.classList.add("gating");if(!document.getElementById("gsiJs")){const sc=document.createElement("script");sc.id="gsiJs";sc.src="https://accounts.google.com/gsi/client";sc.async=true;document.head.append(sc)}}
 $("gguest").onclick=()=>setUser({guest:true,name:""});
 $("acct").onclick=()=>{if(user&&user.name){try{google.accounts.id.disableAutoSelect()}catch{}setUser({guest:true,name:""});openGate()}else openGate()};
 paintAcct();if(!user)openGate();
@@ -1829,7 +1857,8 @@ function renderVibe(){
  if(!ans.fn){
   sec("Languages",LANGS.map(l=>vChip(l,vb.lang.has(l),()=>tog(vb.lang,l))));
   if(!ans.seasonal){
-   sec("Style",KINDS.map(([k,l])=>vChip(l,vb.kind.has(k),()=>tog(vb.kind,k))));
+   const bk=bestKinds(vb.lang);
+   sec("Style",KINDS.map(([k,l])=>{const b=vChip(l,vb.kind.has(k),()=>tog(vb.kind,k));if(bk.includes(k)){b.classList.add("best");b.title="Best match for your languages"}return b}));
    const ar=[...new Set((vb.lang.size?[...vb.lang]:["Hindi"]).flatMap(l=>(ARTISTS[l]||"").split(",").filter(Boolean)))].slice(0,36);
    if(ar.length)sec("Artists (optional)",ar.map(a=>vChip(a,vb.artist.has(a),()=>tog(vb.artist,a))));
   }
@@ -1939,13 +1968,13 @@ const sendLook=()=>{const f=$("djFrame");if(f.hidden||!f.contentWindow)return;co
 addEventListener("message",e=>{if(e.data&&e.data.bwDjReady)sendLook()});
 $("proBtn").onclick=()=>{$("djFrame").srcdoc=DJ;$("djFrame").hidden=false;document.body.style.overflow="hidden"};
 window.closeDJ=()=>{$("djFrame").srcdoc="";$("djFrame").hidden=true;document.body.style.overflow=""};
-$("moreHome").onclick=()=>{moreFrom="home";$("kKey").value=apiKey();show(7)};
-$("moreBtn").onclick=()=>{moreFrom="set";$("kKey").value=apiKey();show(7)};
+$("moreHome").onclick=()=>{moreFrom="home";$("kKey").value=myKey();show(7)};
+$("moreBtn").onclick=()=>{moreFrom="set";$("kKey").value=myKey();show(7)};
 $("moreBack").onclick=()=>moreFrom==="set"?show(5):goHome();
 $("plLang").replaceChildren(...LANGS.map(l=>new Option(l,l)));$("plKind").replaceChildren(...KINDS.map(([k,l])=>new Option(l,k)));
 $("kSave").onclick=async()=>{
  const k=$("kKey").value.trim();if(!k)return $("kMsg").textContent="Paste a key first.";
- store.set("bw-key",k);$("kMsg").textContent="Testing…";
+ store.set("bw-key",k);keyOff=0;$("kMsg").textContent="Testing…";
  try{const n=await searchSongs("Punjabi party songs official video","Punjabi","party",4);$("kMsg").textContent=`Works. Found ${n} songs to start with.`}
  catch(err){store.set("bw-key","");$("kMsg").textContent="That didn't work: "+err.message}
 };
