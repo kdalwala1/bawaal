@@ -786,6 +786,12 @@ const SEEDS=[
 ["dussehra","KfKQtodz-5Q ZUJo0Qky-mg gKoV7-8JcYk 1SiK7WtjvRc OM00htrmRK0","Jai Shri Ram","Ajay-Atul","Hindi"],["dussehra","IMiiBFc9MXw rdJxkMDlGDw 3U-PK_iajYw","Shri Ram Janki","Ram Bhajan","Hindi"],
 ["diwali","aOs16pKzgIY","Diwali Mubarak","Manzil Sidhu","Punjabi"],["diwali","b5LdSRLdSc0 iVMDw_CvE84","Shubh Deepawali","Diwali Song","Hindi"],["diwali","Xo8xDQpRE3A IF195M7uon0","Aayi Diwali","Diwali Song","Hindi"],
 ["christmas","KFvA465w6L4 NrGGIoDL6U4","All I Want for Christmas Is You","Mariah Carey","English"],["christmas","x1js8c-njcw","Last Christmas","Wham!","English"],["christmas","HFjA1qEZveQ E8gmARGvPlI","Christmas song","Christmas","English"],
+["christmas","zd9Of9B2YJo T4Lu49Jr7Zk HZw2DmgYu6A","Yeshu Janma Hai","Hindi Christmas","Hindi"],["christmas","2mIM8OITL6U mKACTwj1bIc G11OS4T1DSs","Happy Christmas Bolo","Hindi Christmas","Hindi"],["christmas","-pSs2k_ln3c qeAosHMvn8c","Janma He Raja Yeshu","Hindi Christmas","Hindi"],
+["christmas","jMx_M7xXsNo 9Aixf1iTTxM","Aduvom Paduvom","Tamil Christmas","Tamil"],["christmas","2S-qBJCmjhc emTeYdd5p0I 48hqYn4Vyjg","Tamil Christmas song","Tamil Christmas","Tamil"],
+["christmas","hmEJimwraIw ti58qUsSRL8 lTUHiFKNURE","Telugu Christmas song","Telugu Christmas","Telugu"],["christmas","MyPtZRbc4Js y--49_g5_W8","Rajadhi Raju","Telugu Christmas","Telugu"],
+["christmas","0icMqfAwvpQ g7qKfngHlmU dHXe-2HgnQY","Punjabi Christmas song","Punjabi Christmas","Punjabi"],["christmas","qCPy_CyhBlU U-LoiktprvM wTAal1rjocA","Punjabi Christmas song","Punjabi Christmas","Punjabi"],
+["winter","aIa6zjcGVHQ XSyJdlyah1E StxyqTMA8SY","Dilli Ki Sardi","Winter Hindi","Hindi"],["summer","3imi7WsibPY","Garmi","Badshah","Hindi"],["spring","6aSZl22CFiQ yNibKdhdIIY","Basant Bahar","Classic","Hindi"],["autumn","xBzrtnRjVAc ZtGqkjZS4tU dZ9viYYX2RY","Patjhad","Autumn Hindi","Hindi"],
+["monsoon","eHvbRlP-XqQ NDrF4ygU9xA","Mazhai","Tamil Rain","Tamil"],["monsoon","CJC7BT36EcM vy_bt4io2f4 L5BFDzsM0Z0","Vaana Vache","Telugu Rain","Telugu"],["monsoon","sMsv4jmfdoE 48xYcNvXy6E","Baarish","Punjabi Rain","Punjabi"],["diwali","HuJlxYQO_vs","Diwalicha Diva","Diwali Marathi","Marathi"],
 ["winter","Rnil5LyK_B0 UD9_OupWfAc","Let It Snow","Dean Martin","English"],["newyear","3Uo0JAUWijM yeyXdoLkSmk YGWPjAzm7is","Happy New Year","ABBA","English"],
 ["valentine","ZycMJWv2vtY","Perfect","Ed Sheeran","English"],["summer","9f06QZCVUHg eFjjO_lhf9c","Summer of 69","Bryan Adams","English"],
 ["monsoon","VMsn5-a45-s W12dh0b0Kz0 9pAc6bzypBw","Tip Tip Barsa Paani","Udit Narayan","Hindi"],["monsoon","asw-wTDzGUQ rN-9uzLFJXU","Barso Re","Shreya Ghoshal","Hindi"],["monsoon","JQoSSJDZxOo N7U10uxKMx0","Rimjhim Gire Sawan","Kishore Kumar","Hindi"],
@@ -895,7 +901,7 @@ function planFade(a,b){
  else if(eb-ea>=2){kind="blend";F=7;name="build-up"}
  else if(ea-eb>=2){kind="dip";F=7;name="dip, then bring it in"}
  else if(ea<=2&&eb<=2){kind="blend";F=13;name="long slow blend"}
- if(IOS)return{kind:"cut",F:2.4,name:"clean cut (iPhone cannot crossfade)"};
+ if(IOS)return{kind:"cut",F:2.4,name:"slice cut (iPhone cannot crossfade)"};
  if(calmSet()&&!dance){kind="blend";F=Math.max(F,14);name="long slow blend"}
  return{kind,F:Math.max(4,F*sc),name}
 }
@@ -903,7 +909,7 @@ function planFade(a,b){
 let mine=store.get("bw-mine",[]),hooks=store.get("bw-hooks",{}),outs=store.get("bw-outs",{});
 let found=store.get("bw-found",[]);
 const apiKey=()=>store.get("bw-key","");
-const all=()=>[...SONGS,...SEEDSONGS,...mine,...found];
+const all=()=>ans.seasonal?[...SONGS,...SEEDSONGS,...mine,...found]:[...SONGS,...mine,...found].filter(x=>!x.seas); // season and festival songs never leak into the normal party
 const ans={seasonal:null,mode:"party",lang:new Set(),kind:new Set(),artist:new Set(),night:"warm",crowd:"mid",fn:null,last:null};
 const occ=()=>OCC.find(o=>o.k===ans.fn);
 const kindSet=()=>{const k=new Set(ans.kind);if(ans.fn)occ().kinds.forEach(x=>k.add(x));return k};
@@ -1042,7 +1048,7 @@ const PAGES=["s0","s1","s2","s3","s4","s5","s6","s7"];let moreFrom="home";let st
 const WISH={navratri:["Happy Navratri","Jai Mata Di","Garba nights are here","Shubh Navratri"],dussehra:["Happy Dussehra","Jai Shri Ram","Bura par achhai ki jeet"],ganesh:["Ganpati Bappa Morya","Happy Ganesh Chaturthi","Mangal Murti Morya"],sankranti:["Happy Makar Sankranti","Happy Uttarayan","Til gul ghya, god god bola","Happy Pongal and Lohri"],diwali:["Happy Diwali","Shubh Deepavali","Light up the night"],christmas:["Merry Christmas","Happy Holidays","Ho ho ho"],newyear:["Happy New Year","Naya saal mubarak","Cheers to new beginnings"],holi:["Happy Holi","Holi hai","Bura na maano, Holi hai"],valentine:["Happy Valentine's Day","Pyaar hi pyaar","Spread the love"],republic:["Happy Republic Day","Jai Hind","Vande Mataram"],independence:["Happy Independence Day","Jai Hind","Azaadi mubarak"]};
 let tickerOrig=null;
 function lookUI(){const tk=document.querySelector("#home .ticker span");if(tk){if(tickerOrig===null)tickerOrig=tk.textContent;const w=WISH[festivalOn()];tk.textContent=w?Array(8).fill(w.join(" ✦ ")+" ✦ ").join(""):tickerOrig}
- {const sub=$("seasonSub"),k=seasonKey();if(sub)sub.textContent=FESTIVALS.has(k)?"Songs for "+LOOK_NAMES[k]:"Songs for the "+LOOK_NAMES[k].toLowerCase()+" mood"}
+ {const sub=$("seasonSub"),f=festivalOn(),k=f||seasonOn(),t=$("seasonBtn").querySelector("b");if(t)t.textContent=f?"Festival songs":"Seasonal songs";if(sub)sub.textContent="Only "+LOOK_NAMES[k]+" songs"}
  const n=LOOK_NAMES[seasonKey()];$("lookNote").textContent=n+(FESTIVALS.has(seasonKey())?" season":" edition")}
 /* background weather: rain streaks for the monsoon look, colour blasts for Holi */
 const KITES=(()=>{
@@ -1127,7 +1133,7 @@ function page1(){
  fnG.className="grid three";kG.className="grid three";
  const lbl=t=>{const p=document.createElement("p");p.className="group";p.textContent=t;return p};
  const count=ks=>{const n=byLang().filter(s=>s.kinds.some(k=>ks.includes(k))).length;return "∞ Endless"};
- const refresh=()=>{[...fnG.children].forEach((c,i)=>c.setAttribute("aria-pressed",ans.fn===OCC[i].k));applyTheme(themeNow(),true)};
+ const refresh=()=>{[...fnG.children].forEach((c,i)=>c.setAttribute("aria-pressed",ans.fn===OCC[i].k));applyTheme(themeNow(),ans.mode!=="shaadi")};
  OCC.forEach(o=>{const c=card(o.l,o.d,ans.fn===o.k,()=>{ans.fn=ans.fn===o.k?null:o.k;refresh()});c.classList.add("fn");c.style.setProperty("--fc",THEMES[o.k][1]);
   c.onclick=()=>{ans.fn=ans.fn===o.k?null:o.k;refresh()};fnG.append(c)});
  KINDS.forEach(([k,label])=>{
@@ -1196,7 +1202,7 @@ function pickSongs(exclude,prev){
  const win=winOf(),crowd=ans.crowd;
  if(ans.seasonal){ // seasonal mode: only songs of this season or festival, in the chosen languages
   let sp=byLang().filter(seasHit),sn="";
-  if(!sp.length){sp=all().filter(seasHit);sn=ans.lang.size?"No "+LOOK_NAMES[ans.seasonal]+" songs in those languages yet, so these are from other languages. ":""}
+  if(!sp.length)return{note:"No "+LOOK_NAMES[ans.seasonal]+" songs in "+[...ans.lang].join(" or ")+" yet. Go back and pick another language, or add a playlist from Unlimited songs.",list:[]}
   if(sp.length){
    const fr=exclude?sp.filter(s=>!exclude.has(s.id[0])):sp,old=exclude?sp.filter(s=>exclude.has(s.id[0])).sort((a,b)=>seen.indexOf(a.id[0])-seen.indexOf(b.id[0])):[];
    let r=shuffleList(fr.concat(old).map(x=>({...x,full:false,dead:false})),prev);
@@ -1518,7 +1524,8 @@ function bangerSeek(deck,s,d,t){
 function fadeTo(k){
  const kd=mix.kind;let o,n;
  /* iPhone ignores programmatic volume, so a crossfade is impossible. Do a clean swap instead: the old song plays to the cut, then the new one takes over in the same instant, never both at once. */
- if(IOS){const on=k>=.5;setVol(live,on?0:1);setVol(mix.deck,on?1:0);return}
+ if(IOS){ // slice transition: the two songs trade places in quick beats, like a DJ cutting between decks
+  const tt=k*mix.F,nw=tt>=1.4||(tt>=.5&&Math.floor((tt-.5)/.15)%2===1);setVol(live,nw?0:1);setVol(mix.deck,nw?1:0);return}
  if(kd==="cut"){n=SM(k/.55);o=SM((k-.45)/.55);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
  if(kd==="dip"){o=SM(k/.55);n=SM((k-.4)/.6);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
  const e=SM(k);setVol(live,Math.cos(e*Math.PI/2)**1.3);setVol(mix.deck,Math.sin(e*Math.PI/2)**1.3)}
@@ -1820,7 +1827,8 @@ function freshStart(){
  try{applyTheme(seasonKey())}catch{}
 }
 $("start").onclick=()=>{freshStart();ans.mode="party";page0()};
-$("seasonBtn").onclick=()=>{freshStart();const k=seasonKey(),S=SEAS[k]||SEAS.winter;ans.mode="party";ans.fn=null;ans.seasonal=k;ans.kind=new Set();ans.last=S.kinds[0];page0()};
+const goSeas=k=>{freshStart();const S=SEAS[k]||SEAS.winter;ans.mode="party";ans.fn=null;ans.seasonal=k;ans.kind=new Set();ans.last=S.kinds[0];page0()};
+$("seasonBtn").onclick=()=>goSeas(festivalOn()||seasonOn()); // a running festival takes the place of the season
 $("shaadiHome").onclick=()=>{freshStart();ans.mode="shaadi";page1()};$("toHome").onclick=goHome;
 $("proHome").onclick=$("proBtn").onclick;
 document.querySelectorAll(".logo").forEach(l=>{l.onclick=goHome;l.onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();goHome()}}});
