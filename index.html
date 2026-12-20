@@ -1937,7 +1937,7 @@ async function googleSignIn(basic){
    if(u&&(u.name||u.email))setUser({name:u.name||u.email.split("@")[0],email:u.email||"",pic:u.picture||""});else note.textContent="Google did not return a profile. Try again or continue as a guest."}
   catch{note.textContent="Could not reach Google. Check your connection or continue as a guest."}},
   error_callback:()=>{note.textContent="Google sign-in was closed or blocked. Allow pop-ups, or continue as a guest."}}).requestAccessToken({prompt:"select_account"})}
-$("ggoogle").onclick=()=>googleSignIn();
+$("ggoogle").onclick=()=>googleSignIn(true);
 function loadGsi(){if(!document.getElementById("gsiJs")){const sc=document.createElement("script");sc.id="gsiJs";sc.src="https://accounts.google.com/gsi/client";sc.async=true;document.head.append(sc)}
  return new Promise(r=>{let n=0;const t=setInterval(()=>{if((window.google&&google.accounts&&google.accounts.oauth2)||++n>40){clearInterval(t);r()}},250)})}
 function openGate(){$("gate").hidden=false;document.body.classList.add("gating");loadGsi()}
