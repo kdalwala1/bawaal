@@ -7,7 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Bawaal</title>
+<title>Aaj Bawaal Hoga – Free Party Song Player</title>
+<meta name="description" content="Aaj Bawaal Hoga is a free party music app. Pick your language and occasion, and it builds a non-stop set of songs.">
+<link rel="canonical" href="https://kdalwala1.github.io/bawaal/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
 <style>
 /* every question is its own full page; the player is a fixed video wallpaper with a shield on top */
@@ -1934,7 +1936,7 @@ async function googleSignIn(basic){
    if(u&&(u.name||u.email))setUser({name:u.name||u.email.split("@")[0],email:u.email||"",pic:u.picture||""});else note.textContent="Google did not return a profile. Try again or continue as a guest."}
   catch{note.textContent="Could not reach Google. Check your connection or continue as a guest."}},
   error_callback:()=>{note.textContent="Google sign-in was closed or blocked. Allow pop-ups, or continue as a guest."}}).requestAccessToken({prompt:"select_account"})}
-$("ggoogle").onclick=()=>googleSignIn();
+$("ggoogle").onclick=()=>googleSignIn(true);
 function loadGsi(){if(!document.getElementById("gsiJs")){const sc=document.createElement("script");sc.id="gsiJs";sc.src="https://accounts.google.com/gsi/client";sc.async=true;document.head.append(sc)}
  return new Promise(r=>{let n=0;const t=setInterval(()=>{if((window.google&&google.accounts&&google.accounts.oauth2)||++n>40){clearInterval(t);r()}},250)})}
 function openGate(){$("gate").hidden=false;document.body.classList.add("gating");loadGsi()}
