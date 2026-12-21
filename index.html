@@ -874,7 +874,26 @@ button.go,.cta,.big{border-radius:999px}
 #player .x,#bPrev,#bNext,#bMute,#summary,#pp{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent)!important}
 .mini.hot{background:color-mix(in srgb,var(--acc) 30%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 60%,transparent)!important}
 #player .x,#bPrev,#bNext,#bMute,#summary,#pp{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
-</style><style id="bulbs">.fsc-cocktail{top:0;bottom:0;height:auto;opacity:.8}.fsc-cocktail.inp{opacity:1}.fsc-cocktail canvas.bar{position:absolute;left:0;top:0}.fsc-afterparty{top:0;bottom:0;height:auto;opacity:.7}.fsc-afterparty.inp{opacity:1}.fsc-afterparty canvas.club{position:absolute;left:0;top:0}body:has(#home:not([hidden])) .fsc{display:none}.fsc-baraat{top:0;bottom:0;height:auto;opacity:.6}.fsc-baraat canvas.bulbs{position:absolute;left:0;top:0}.fsc-baraat.inp{opacity:1}.fsc-baraat canvas.bulbs{display:block;max-width:100%}</style><style id="backright">.back{margin-left:auto!important;margin-right:0!important;display:flex!important;width:max-content;align-self:flex-end}</style></head>
+</style><style id="bulbs">.fsc-cocktail{top:0;bottom:0;height:auto;opacity:.8}.fsc-cocktail.inp{opacity:1}.fsc-cocktail canvas.bar{position:absolute;left:0;top:0}.fsc-afterparty{top:0;bottom:0;height:auto;opacity:.7}.fsc-afterparty.inp{opacity:1}.fsc-afterparty canvas.club{position:absolute;left:0;top:0}body:has(#home:not([hidden])) .fsc{display:none}.fsc-baraat{top:0;bottom:0;height:auto;opacity:.6}.fsc-baraat canvas.bulbs{position:absolute;left:0;top:0}.fsc-baraat.inp{opacity:1}.fsc-baraat canvas.bulbs{display:block;max-width:100%}</style><style id="backright">.back{margin-left:auto!important;margin-right:0!important;display:flex!important;width:max-content;align-self:flex-end}</style><style id="fixednav">
+.page .top{min-height:44px;justify-content:flex-end!important}.page .top .row{margin-left:auto}
+.page .top .logo{position:fixed!important;top:max(16px,env(safe-area-inset-top,0px));left:max(22px,env(safe-area-inset-left,0px));z-index:70;font-size:26px!important}
+.page .back{position:fixed!important;top:max(14px,env(safe-area-inset-top,0px));right:max(22px,env(safe-area-inset-right,0px));left:auto!important;margin:0!important;align-self:auto!important;z-index:70;
+ background:var(--acc)!important;color:var(--on,#000)!important;border:0!important;padding:11px 22px!important;font:800 17px "Bricolage Grotesque",system-ui,sans-serif!important;border-radius:999px!important;box-shadow:0 6px 20px #0008;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.page .back:hover,.page .back:focus-visible{transform:translateX(-3px)!important;background:var(--acc)!important;filter:brightness(1.1)}
+.page .back:active{transform:scale(.96)!important}
+@media(max-width:1239px){
+ .page::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(62px + env(safe-area-inset-top,0px));background:rgba(8,10,12,.62);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid #ffffff14;z-index:65;pointer-events:none}
+ .page{padding-top:calc(76px + env(safe-area-inset-top,0px))!important}
+ .page .top .logo{font-size:22px!important;top:max(14px,calc(env(safe-area-inset-top,0px) + 8px))}
+ .page .back{padding:9px 18px!important;font-size:16px!important;top:max(10px,calc(env(safe-area-inset-top,0px) + 6px))}
+}
+</style>
+<style id="acctfix">
+#acct{position:fixed!important;top:max(14px,env(safe-area-inset-top,0px));right:max(22px,env(safe-area-inset-right,0px));left:auto!important;margin:0!important;z-index:71;display:none!important;background:#0000008c!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body:has(#home:not([hidden])) #acct{display:inline-flex!important}
+@media(max-width:1239px){body:has(#home:not([hidden])) #acct{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}}
+</style>
+</head>
 <body>
 
 <div id="decor" class="dcr" aria-hidden="true"></div>
@@ -882,7 +901,7 @@ button.go,.cta,.big{border-radius:999px}
 <div id="scene" aria-hidden="true"></div>
 <section class="page" id="home">
  <div id="fileWarn" hidden role="alert"><b>Songs can't play from a saved file.</b> YouTube blocks its player when the page is opened as a file or from the Files app preview. Put this file online (Netlify Drop, GitHub Pages) or open it from a local server, then open that link in Safari or Chrome.</div>
- <div class="top"><span class="logo" aria-label="bawaal, home" title="Home" role="button" tabindex="0"><span class="l1"><i class="ico i-home hm" aria-hidden="true"></i>awaal</span><span class="l2" aria-hidden="true"><i class="ico i-home" aria-hidden="true"></i>Home</span></span><span class="small">Hold the aux. Skip the stress.</span><button class="acct" id="acct" type="button"></button></div>
+ <div class="top"><span class="logo" aria-label="bawaal, home" title="Home" role="button" tabindex="0"><span class="l1"><i class="ico i-home hm" aria-hidden="true"></i>awaal</span><span class="l2" aria-hidden="true"><i class="ico i-home" aria-hidden="true"></i>Home</span></span><span class="small">Hold the aux. Skip the stress.</span></div>
  <h1 class="hero">Aaj bawaal<br><em>hoga.</em></h1>
  <p class="lead">Tell it the room. It builds the set, starts every song at the hook and mixes into the next, forever.</p>
  <div class="hbtns">
@@ -1064,6 +1083,7 @@ button.go,.cta,.big{border-radius:999px}
 <div id="cpm" hidden role="dialog" aria-modal="true" aria-label="Pick the mood"><div class="vbox"><div class="vhead"><div><h3>What's the mood?</h3><p id="cpSub"></p></div><button class="x" id="cpclose" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div>
  <div id="cpbody"></div><div class="vfoot"><button class="big wide" id="cpgo">Play everything</button></div></div></div>
 <div id="vibe" hidden role="dialog" aria-modal="true" aria-label="Change the vibe"><div class="vbox"><div class="vhead"><div><h3>Change the vibe</h3><p>The song playing carries on. Everything after it is re-picked.</p></div><button class="x" id="vclose" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div><div id="vbody"></div><div class="vfoot"><button class="big wide" id="vapply" disabled>No changes yet</button></div></div></div>
+<button class="acct" id="acct" type="button"></button>
 <script>
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
