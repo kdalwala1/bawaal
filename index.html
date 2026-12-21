@@ -784,8 +784,8 @@ button.go,.cta,.big{border-radius:999px}
 /* song change: the record slides off, and the next one drops in with its own cover */
 @keyframes discswap{0%{translate:0 0;scale:1;opacity:1}38%{translate:62% -10%;scale:.9;opacity:0}39%{translate:-52% 8%;scale:1.08;opacity:0}100%{translate:0 0;scale:1;opacity:1}}
 @keyframes armswap{0%,100%{rotate:0deg}30%,60%{rotate:-14deg}}
-#rec.swap .disc{animation:recspin 5.5s linear infinite,discswap 1.15s cubic-bezier(.4,.1,.2,1) 1}
-#rec.swap .arm{animation:armswap 1.15s ease-in-out 1}
+#rec.swap .disc{animation:recspin 3.6s linear infinite}
+#rec.swap .arm{animation:none}
 #sweep,body.swpblur #sweep{display:none!important}
 @media(prefers-reduced-motion:reduce){#rec.swap .disc,#rec.swap .arm{animation:none}}
 </style><style id="premiumbtn">
@@ -817,11 +817,11 @@ button.go,.cta,.big{border-radius:999px}
 #player .layer{opacity:0!important;pointer-events:none!important}
 #vShow{display:none!important}
 #player{background:#0b0a09}
-/* the song cover fills the whole record, grooves on top, small spindle hole */
-#rec .lbl{inset:2.2%!important;border-radius:50%!important;background:#15110f!important;box-shadow:none!important;overflow:hidden}
+/* the song cover sits only in the centre label circle of the record */
+#rec .lbl{inset:33%!important;border-radius:50%!important;background-color:#15110f;background-size:cover;background-position:center;box-shadow:0 0 0 2px #000a,0 0 0 5px color-mix(in srgb,var(--acc) 55%,#fff 25%),0 0 26px #000a!important;overflow:hidden}
 #rec .lbl img,#recImg{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%}
-#rec .lbl::before{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle at center,#0000 0 2.5px,#00000030 2.5px 3.5px),radial-gradient(circle at center,transparent 62%,#00000045 100%)}
-#rec .lbl::after{content:"";position:absolute;z-index:3;inset:0;margin:auto;width:7%;height:7%;border-radius:50%;background:#0b0a09;box-shadow:0 0 0 2px #ffffff40;background-image:none}
+#rec .lbl::before{display:none}
+#rec .lbl::after{display:none}
 </style><style id="procard">
 .pro{position:relative;cursor:pointer;padding-right:64px!important;transition:transform .18s,border-color .18s,background .18s;-webkit-tap-highlight-color:transparent}
 .pro::after{content:"";position:absolute;right:22px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:2px solid var(--acc);background:var(--acc);-webkit-mask:none;
@@ -895,6 +895,20 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
 </style>
 <style id="h1gap">.page h1{line-height:1.12!important;margin-bottom:12px!important;padding-bottom:.06em}.page h1+.cards,.page h1+.grid,.page h1+div{margin-top:10px}.page h1+p{margin-top:2px}
 @media(max-width:700px){.page h1{margin-bottom:10px!important}}</style>
+<style id="phone2">
+@media(max-width:700px){
+ #ui .top{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:8px 8px;flex-wrap:nowrap}
+ #ui .top .row{display:contents!important}
+ #ui .top .logo{grid-column:1;grid-row:1;font-size:22px!important}
+ #pp{grid-column:2/4;grid-row:1;justify-self:end;white-space:nowrap}
+ #close{grid-column:4;grid-row:1}
+ #summary{grid-column:1;grid-row:2;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;justify-self:stretch}
+ #vShow{grid-column:2;grid-row:2}#qBtn{grid-column:3;grid-row:2}#dbg{grid-column:4;grid-row:2}
+ #vibeX{display:none!important}
+ #ui .top .x{width:40px;height:40px}
+}
+</style>
+<style id="adnote">.adnote{font-size:12px;opacity:.8}</style>
 </head>
 <body>
 
@@ -921,7 +935,7 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
  <button class="pro more" id="ytHome" hidden><b>My playlists</b><span>Load your own YouTube playlists and play them by mood. Needs Google login to load.</span></button>
  <button class="pro more" id="moreHome"><b>Unlimited songs</b><span>Add a YouTube key or a playlist so a language never runs out.</span></button>
  <button class="pro" id="proHome"><b>Pro DJ zone</b><span>Got songs on your computer? Pick a folder and get real mixing with bass, mids and highs, beat matched.</span></button>
-<footer class="legal" id="legal"><span>© 2026 Bawaal · Made by Karan</span><span><button class="link" type="button" id="lgPrivacy">Privacy policy</button> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy</a></span></footer>
+<footer class="legal" id="legal"><span>© 2026 Bawaal · Made by Karan</span><span class="adnote">Works best in the Brave browser: no YouTube ads.</span><span><button class="link" type="button" id="lgPrivacy">Privacy policy</button> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy</a></span></footer>
 </section>
 
 <section class="page" id="s0" hidden>
@@ -1281,13 +1295,13 @@ function planFade(a,b){
  let kind="blend",F=9,name="smooth blend";
  const dance=ans.mode==="shaadi"&&["haldi","sangeet","baraat","afterparty"].includes(ans.fn),soft=ans.mode==="shaadi"&&["mehendi","cocktail"].includes(ans.fn);
  /* shaadi: dance functions keep the floor full, so songs hand over fast on the beat, and a language change never blends two vocals */
- if(dance&&(ea>=3&&eb>=3||(a&&b&&a.lang!==b.lang))){kind="cut";F=3.8;name=a&&b&&a.lang!==b.lang?"quick cut, new language":"dance-floor cut"}
+ if(dance&&(ea>=3&&eb>=3||(a&&b&&a.lang!==b.lang))){if(a&&b&&a.lang!==b.lang){kind="dip";F=6.5;name="smooth dip, new language"}else{kind="blend";F=7.5;name="smooth dance-floor blend"}}
  else if(soft&&Math.abs(ea-eb)<2){kind="blend";F=11;name="soft shaadi blend"}
- else if(ea>=3&&eb>=3){kind="cut";F=3.8;name="drop swap"}
+ else if(ea>=3&&eb>=3){kind="blend";F=7.5;name="smooth party blend"}
  else if(eb-ea>=2){kind="blend";F=7;name="build-up"}
  else if(ea-eb>=2){kind="dip";F=7;name="dip, then bring it in"}
  else if(ea<=2&&eb<=2){kind="blend";F=13;name="long slow blend"}
- if(IOS)return{kind:"cut",F:2.4,name:"slice cut (iPhone cannot crossfade)"};
+ if(IOS)return{kind:"cut",F:3.6,name:"clean overlap (iPhone cannot fade volume)"};
  if(calmSet()&&!dance){kind="blend";F=Math.max(F,14);name="long slow blend"}
  return{kind,F:Math.max(kind==="cut"?3:4,F*sc),name}
 }
@@ -2473,7 +2487,7 @@ function ui(){{const cur=queue[pos]&&queue[pos].id[0];if(ui.last&&cur&&ui.last!=
  $("tA").textContent=s.t;$("aA").textContent=s.a;
  const n=queue[nextAlive(pos)];$("tB").textContent=n&&n!==s?n.t:"Same song again";$("aB").textContent=n&&n!==s?n.a:"";
  $("labA").textContent="DECK "+"AB"[live];$("labB").textContent="DECK "+"AB"[1-live];
-{const im=$("recImg"),src="https://i.ytimg.com/vi/"+s.id[0]+"/mqdefault.jpg";if(im.dataset.id!==s.id[0]){im.dataset.id=s.id[0];const put=()=>{if(im.dataset.id!==s.id[0])return;im.style.opacity=0;im.onload=()=>{im.style.opacity=1};im.onerror=()=>{im.removeAttribute("src");im.style.opacity=0};im.src=src};if($("rec").classList.contains("swap"))setTimeout(put,520);else put()}}
+{const im=$("recImg"),src="https://i.ytimg.com/vi/"+s.id[0]+"/mqdefault.jpg";if(im.dataset.id!==s.id[0]){im.dataset.id=s.id[0];const lb=im.parentNode,was=im.getAttribute("src");if(was)lb.style.backgroundImage="url("+was+")";im.style.transition="none";im.style.opacity=0;im.onload=()=>{requestAnimationFrame(()=>{im.style.transition="opacity .9s ease";im.style.opacity=1})};im.onerror=()=>{im.removeAttribute("src")};im.src=src}}
  $("full").textContent=s.full?"Back to the cut":"Play full";
  document.documentElement.style.setProperty("--acc",accOf(pos));
 }
@@ -2506,7 +2520,7 @@ function fadeTo(k){
  const kd=mix.kind;let o,n;
  /* iPhone ignores programmatic volume, so a crossfade is impossible. Do a clean swap instead: the old song plays to the cut, then the new one takes over in the same instant, never both at once. */
  if(IOS){ // slice transition: the two songs trade places in quick beats, like a DJ cutting between decks
-  const tt=k*mix.F,nw=tt>=1.4||(tt>=.5&&Math.floor((tt-.5)/.15)%2===1);setVol(live,nw?0:1);setVol(mix.deck,nw?1:0);return}
+  const tt=k*mix.F;setVol(mix.deck,tt>=.4?1:0);setVol(live,tt>=2?0:1);return}
  if(kd==="cut"){o=SM(k/.5);n=SM((k-.34)/.42);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
  if(kd==="dip"){o=SM(k/.55);n=SM((k-.4)/.6);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
  const e=SM(k);setVol(live,Math.cos(e*Math.PI/2)**1.3);setVol(mix.deck,Math.sin(e*Math.PI/2)**1.3)}
@@ -2949,14 +2963,21 @@ $("ytHome").onclick=()=>{$("ytm").hidden=false;paintSaved();const on=!!(user&&us
 $("ytclose").onclick=()=>$("ytm").hidden=true;$("ytm").addEventListener("click",e=>{if(e.target===$("ytm"))$("ytm").hidden=true});
 async function ytAddList(L){
  const have=new Set(mine.filter(x=>x.cpl===L.id).map(x=>x.id[0]));let tok="",n=0;
+ let skipped=0;
+ /* only music goes in: remixes, mixtapes, mashups and long DJ sets are fine, but vlogs, clips and other random videos are left out */
+ const MUSICWORD=/remix|mashup|mix(tape)?\b|\bdj\b|slowed|reverb|lo-?fi|bass boost|official|audio|lyric|song|music|\bft\.?|feat|live|cover|unplugged|acoustic|vevo|t-series|records|jukebox|album|\bost\b|soundtrack|bgm|beats|sessions?/i;
  for(let k=0;k<10;k++){const j=await ytGet("playlistItems?part=snippet,contentDetails&maxResults=50&playlistId="+encodeURIComponent(L.id)+(tok?"&pageToken="+tok:""));
+  const ids=(j.items||[]).map(it=>it.contentDetails&&it.contentDetails.videoId).filter(Boolean),info={};
+  if(ids.length){try{const v=await ytGet("videos?part=snippet,contentDetails,status&maxResults=50&id="+ids.join(","));(v.items||[]).forEach(x=>info[x.id]=x)}catch{}}
   (j.items||[]).forEach(it=>{const id=it.contentDetails&&it.contentDetails.videoId,t=it.snippet&&it.snippet.title;if(!id||have.has(id)||!t||/^(private|deleted) video$/i.test(t))return;
+   const vi=info[id];if(vi){const cat=vi.snippet&&vi.snippet.categoryId,sec=isoSecs(vi.contentDetails&&vi.contentDetails.duration),txt=t+" "+((vi.snippet&&vi.snippet.channelTitle)||"");
+    if((vi.status&&vi.status.embeddable===false)||sec<60||(cat!=="10"&&!MUSICWORD.test(txt))){skipped++;return}}
    const ttl=cleanTitle(t)||t,art=cleanArtist(it.snippet.videoOwnerChannelTitle||""),ms=moodScores(t,art),top=Object.keys(ms).sort((a,b)=>ms[b]-ms[a])[0];
    const x=S(id,ttl,art,"Hindi",top||"party",top?MOODE[top]:3,40);x.cpl=L.id;x.ms=ms;x.named=true;mine.push(x);have.add(id);n++});
   tok=j.nextPageToken||"";if(!tok)break}
  store.set("bw-mine",mine);
  const cnt=mine.filter(x=>x.cpl===L.id).length,rec=cpls.find(c=>c.id===L.id);if(rec){rec.n=cnt;rec.title=L.title}else cpls.push({id:L.id,title:L.title,n:cnt});store.set("bw-cpls",cpls);
- $("ytMsg").textContent=n?`Added ${n} songs from ${L.title}. Find it under Saved playlists and tap Play.`:"Nothing new in that playlist.";paintSaved();paintYt();return n}
+ $("ytMsg").textContent=n?`Added ${n} songs from ${L.title}${skipped?` (left out ${skipped} that were not music)`:""}. Find it under Saved playlists and tap Play.`:"Nothing new in that playlist.";paintSaved();paintYt();return n}
 /* saved playlists and the mood picker */
 function paintSaved(){
  $("ytSaved").replaceChildren(...cpls.map(c=>{const li=document.createElement("li"),sp=document.createElement("span"),sm=document.createElement("small"),ac=document.createElement("div"),pl=document.createElement("button"),rm=document.createElement("button");
