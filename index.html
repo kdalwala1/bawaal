@@ -7,10 +7,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Aaj Bawaal Hoga – Free Party Song Player</title>
-<meta name="description" content="Aaj Bawaal Hoga is a free party music app. Pick your language and occasion, and it builds a non-stop set of songs.">
-<link rel="canonical" href="https://kdalwala1.github.io/bawaal/">
-<meta property="og:title" content="Aaj Bawaal Hoga – Free Party Song Player"><meta property="og:description" content="Pick your language and occasion. Bawaal builds a non-stop party set that mixes from song to song."><meta property="og:type" content="website"><meta property="og:url" content="https://kdalwala1.github.io/bawaal/">
+<title>Bawaal – Free Party Songs Player: Hindi, Punjabi &amp; English DJ Mix</title>
+<meta name="description" content="Free party music player that mixes like a DJ. Pick Hindi, Punjabi, English or 6 more languages, then Party, Wedding, 90s or 2000s hits, and Bawaal plays non-stop. No sign-up needed.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://playbawaal.pages.dev/">
+<meta property="og:site_name" content="Bawaal"><meta property="og:title" content="Aaj Bawaal Hoga – Free Party Song Player"><meta property="og:description" content="Pick your language and mood. Bawaal builds a non-stop party set and mixes it like a DJ."><meta property="og:type" content="website"><meta property="og:url" content="https://playbawaal.pages.dev/"><meta property="og:image" content="https://playbawaal.pages.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bawaal, free party song player"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Bawaal", "alternateName": ["Aaj Bawaal Hoga", "Bawaal Party"], "url": "https://playbawaal.pages.dev/", "description": "Free party music player that mixes like a DJ. Pick Hindi, Punjabi, English or 6 more languages, then Party, Wedding, 90s or 2000s hits, and Bawaal plays non-stop. No sign-up needed.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "image": "https://playbawaal.pages.dev/og.png", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Syne:wght@600..800&display=swap">
 <style>
 /* every question is its own full page; the player is a fixed video wallpaper with a shield on top */
@@ -1054,7 +1056,18 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
 /* play and pause sit in the exact middle */
 #bPause{line-height:0!important}#bPause svg{display:block;margin:0!important;grid-area:1/1;transform:none!important}#bPause .ir{display:none}#player.held #bPause .ir{display:block!important}#player.held #bPause .ip{display:none!important}
 #paused .pbtn{display:grid!important;place-items:center;line-height:0}#paused .pbtn svg{display:block;margin:0!important}
-</style><style id="pausefix">@media(max-width:820px){#player.held .deck.next{visibility:hidden}#paused{background:#07060fb8!important}#pausedAt{display:none!important}}</style></head>
+</style><style id="pausefix">@media(max-width:820px){#player.held .deck.next{visibility:hidden}#paused{background:#07060fb8!important}#pausedAt{display:none!important}}</style><style id="roarwipe">
+#roarw{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none;contain:strict}
+#roarw[hidden]{display:none}
+#roarw i{position:absolute;border-radius:50%;will-change:transform}
+#roarw i:nth-child(1){background:color-mix(in srgb,var(--c) 45%,#0b0912)}
+#roarw i:nth-child(2){background:var(--c)}
+#roarw .rt{position:absolute;inset:0;padding:0 7vw;display:grid;align-content:center;justify-items:center;text-align:center;font-size:clamp(38px,8vw,140px);color:#fff;opacity:0;will-change:transform,opacity}
+#roarw small{font:800 .24em/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin-bottom:.5em}
+#roarw b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 1em/1.06 var(--serif)}
+#roarw span{font:700 .32em/1.3 "Bricolage Grotesque",system-ui,sans-serif;margin-top:.45em}
+@media(max-aspect-ratio:3/4){#roarw .rt{font-size:13vw}}
+</style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="l1"></span></span></div>
 
@@ -1199,6 +1212,7 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
  <div class="layer" id="l1"><div id="deck1"></div></div>
  <div id="dim"></div><div id="tone"></div><div id="pdecor" class="dcr" aria-hidden="true"></div><div id="shield"></div>
  <div id="fxp" class="fxl" aria-hidden="true"></div>
+ <div id="roarw" aria-hidden="true" hidden><i></i><i></i><div class="rt"><small>Next up</small><b></b><span></span></div></div>
  <div id="rec" aria-hidden="true"><div class="arm"></div><div class="disc"><i class="gr g1"></i><i class="gr g2"></i><i class="gr g3"></i><div class="lbl"><img alt="" id="recImg"><b></b></div><i class="hole"></i></div></div>
  <aside id="qbar" aria-label="Up next"><div class="qh"><b>Up next</b><button id="qHide" aria-label="Hide queue" title="Hide (Q)"><i class="ico i-x" aria-hidden="true"></i></button></div>
   <div class="qt"><button id="qShuf" class="mini hot" title="Shuffle the songs coming up (S)"><i class="ico i-shuffle" aria-hidden="true"></i> Shuffle now</button><button id="qAuto" class="mini" title="Keep new songs shuffled">Auto shuffle: on</button></div>
@@ -16286,15 +16300,37 @@ function buildPdecor(){
  pd.prepend(...extra);pd.classList.remove("hold","scene");noV=0;
 }
 function setPace(){const s=queue[pos];if(s)$("pdecor").style.setProperty("--pace",(1.5-(s.e||3)*.2).toFixed(2))}
-function ui(){{const cur=queue[pos]&&queue[pos].id[0];if(ui.last&&cur&&ui.last!==cur)sweep();ui.last=cur}setPace();applyStill();mediaInfo();try{renderQ()}catch{}
+function ui(){{const cur=queue[pos]&&queue[pos].id[0];ui.last=cur;if(!mix)shown=false}setPace();applyStill();mediaInfo();try{renderQ()}catch{}
  const s=queue[pos];if(!s)return;
  $("tA").textContent=songName(s);$("aA").textContent=s.a;
  const n=queue[nextAlive(pos)];$("tB").textContent=n&&n!==s?songName(n):"Same song again";$("aB").textContent=n&&n!==s?n.a:"";
  $("labA").textContent="DECK "+"AB"[live];$("labB").textContent="DECK "+"AB"[1-live];
 {const im=$("recImg"),src="https://i.ytimg.com/vi/"+s.id[0]+"/mqdefault.jpg";if(im.dataset.id!==s.id[0]){im.dataset.id=s.id[0];const lb=im.parentNode,was=im.getAttribute("src");if(was)lb.style.backgroundImage="url("+was+")";im.style.transition="none";im.style.opacity=0;im.onload=()=>{requestAnimationFrame(()=>{im.style.transition="opacity .9s ease";im.style.opacity=1})};im.onerror=()=>{im.removeAttribute("src")};im.src=src}}
  $("full").textContent=s.full?"Back to the cut":"Play full";
- document.documentElement.style.setProperty("--acc",accOf(pos));
+ document.documentElement.style.setProperty("--acc",accOf(pos));if(shown&&mix)showNext();
 }
+/* Song change, "the drop": the label of the record grows until it fills the whole screen, the next song's name lands on it, and it shrinks back into the record, which now wears the new cover.
+   Only two flat circles change size, so it stays light on phones and old computers. It runs in the middle of the real fade. */
+let shown=false,roarM=null;
+function showNext(){const s=queue[mix.to],n=queue[nextAlive(mix.to)];shown=true;
+ document.documentElement.style.setProperty("--acc",accOf(mix.to));$("tA").textContent=songName(s);$("aA").textContent=s.a;$("labA").textContent="DECK "+"AB"[mix.deck];
+ $("tB").textContent=n?songName(n):"";$("aB").textContent=n?n.a:"";$("labB").textContent="DECK "+"AB"[1-mix.deck];
+ const im=$("recImg"),src="https://i.ytimg.com/vi/"+s.id[0]+"/mqdefault.jpg";if(im.dataset.id!==s.id[0]){im.dataset.id=s.id[0];im.parentNode.style.backgroundImage="none";im.style.transition="none";im.onload=()=>{im.style.opacity=1};im.src=src}}
+function roarWipe(m){
+ roarM=m;const w=$("roarw"),s=queue[m.to],bars=[...w.querySelectorAll("i")],txt=w.querySelector(".rt"),q=m.F<4?.8:1,IN=460*q,GAP=60*q,HOLD=520*q,all=IN*2+GAP*2+HOLD+60;
+ {let c=accOf(m.to);try{const L=x=>{const[r,g,b]=hx(x).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b},[r,g,b]=hx(c);if(Math.max(r,g,b)-Math.min(r,g,b)<40)c="#ff4a47";for(let i=0;i<8&&L(c)>.27;i++)c=hexMix(c,"#0b0912",88)}catch{}w.style.setProperty("--c",c)} /* white text stays readable on every colour */w.querySelector("b").textContent=songName(s);w.querySelector("span").textContent=s.a||"";w.hidden=false;
+ const lb=document.querySelector("#rec .lbl"),rb=$("rec").getBoundingClientRect(),W0=innerWidth,H0=innerHeight,x=rb.left+rb.width/2,y=rb.top+rb.height/2,small=lb.offsetWidth+14,far=2*Math.hypot(Math.max(x,W0-x),Math.max(y,H0-y))+40,k=(small/far).toFixed(4);
+ const up="cubic-bezier(.5,0,.15,1)",down="cubic-bezier(.75,0,.25,1)";
+ bars.forEach((b,i)=>{b.style.width=b.style.height=far+"px";b.style.left=(x-far/2)+"px";b.style.top=(y-far/2)+"px";
+  const a=i*GAP*1.6,z=IN+HOLD+GAP*2-(i*GAP*1.1),S=v=>"scale("+v+")"; // the dark ring leads on the way out and closes last
+  const an=b.animate([{transform:S(k),opacity:i?0:1,offset:0},{transform:S(k),opacity:1,offset:Math.max(.0001,a/all),easing:up},{transform:S(1),opacity:1,offset:(a+IN)/all},{transform:S(1),opacity:1,offset:z/all,easing:down},{transform:S(k),opacity:1,offset:Math.min(.985,(z+IN)/all)},{transform:S(k),opacity:0,offset:1}],{duration:all,fill:"both"});if(!i)w.done=an});
+ const c0=(IN*.8)/all,c1=(IN*.8+190*q)/all,c1b=(IN*.8+300*q)/all,c2=(IN+HOLD)/all,c3=(IN+HOLD+170*q)/all;
+ txt.animate([{opacity:0,transform:"scale(1.7)",offset:0},{opacity:0,transform:"scale(1.7)",offset:c0,easing:"cubic-bezier(.3,0,.2,1)"},{opacity:1,transform:"scale(.97)",offset:c1},{opacity:1,transform:"scale(1)",offset:c1b},{opacity:1,transform:"scale(1)",offset:c2,easing:"ease-in"},{opacity:0,transform:"scale(.8)",offset:c3},{opacity:0,transform:"scale(.8)",offset:1}],{duration:all,fill:"both"});
+ setTimeout(()=>{if(mix===m)showNext()},IN+GAP*2+40); // everything is covered: change the names, colours and cover now
+ w.done.onfinish=()=>{w.hidden=true;w.querySelectorAll("i,.rt").forEach(e=>e.getAnimations().forEach(x=>x.cancel()))}}
+function roarTick(){
+ if(!mix){if(shown){shown=false;ui()}return}
+ if(mix!==roarM&&mix.t>0&&!paused&&mix.t+(performance.now()-mix.at)/1000>=Math.max(0,mix.F*.5-.7))roarWipe(mix)}
 function setSummary(){$("summary").textContent=[ans.custom?(ans.customName||"My playlist"):[...ans.lang].join(" + ")||"All languages",[ans.fn?occ().l:"",...[...ans.kind].map(k=>KINDS.find(x=>x[0]===k)[1])].filter(Boolean).join(" + "),ans.artist.size?ans.artist.size+(ans.artist.size===1?" artist":" artists"):"",NIGHT.find(n=>n[0]===ans.night)[1],CROWD.find(c=>c[0]===ans.crowd)[1]].filter(Boolean).join(" · ")}
 function startPlayer(){buildPdecor();
  if(!queue.length)return;
@@ -16340,7 +16376,6 @@ function beginMix(){
  if(to<0)return;
  if(to===pos){if(!refilling)ensureQueue();if(!beginMix.warned){beginMix.warned=1;say("Finding more songs…")}return D[live].p.seekTo(inOf(queue[pos]),true)}
  const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind};loadDeck(mix.deck,to,0);
- document.documentElement.style.setProperty("--acc",accOf(to));
  say(`Mixing into ${songName(queue[to])}: ${pl.name}`);
 }
 /* the music never ends by itself: when every queued song has failed, give them all another try and look for more, and only stop if that keeps failing (offline, or opened as a file) */
@@ -16370,6 +16405,10 @@ function tick(dt){
   if(B.adv&&mix.t===0){ // the song that is playing carries on until the next one is really ready, then they blend
    mix.adT=(mix.adT||0)+dt;mix.wait=0;const nm=songName(queue[mix.to]);if(!mix.told){mix.told=1;say(nm+" is up next. YouTube is showing an ad first, so this song keeps playing.")}
    if(mix.adT<180)return}
+  if(mix.held&&mix.t===0){
+   const due=mix.fast||A.p.getPlayerState()!==1||A.p.getCurrentTime()>=outOf(queue[pos])-mix.F-.2;
+   if(!due)return;
+   mix.held=false;mix.wait=0;if(bs!==1){try{B.p.playVideo()}catch{}return}}
   if(bs!==1&&mix.t===0){
    mix.wait+=dt;
    if(mix.wait>2.5&&!mix.kick){mix.kick=1;try{B.p.playVideo()}catch{}}
@@ -16378,6 +16417,8 @@ function tick(dt){
    return}
   if(mix.t===0&&!mix.vet){mix.vet=true;const ns=queue[mix.to];if(ns&&ns.pl&&!vetSong(mix.deck,ns)){say('Skipped a song that did not fit the mood.');mix=null;beginMix();return}}
   if(mix.t===0&&!mix.sought){mix.sought=true;const bd=B.p.getDuration();if(bd>0&&bangerSeek(B,queue[mix.to],bd,B.p.getCurrentTime())){mix.wait=0;mix.t=0;mix.sought=false;mix.seekWait=(mix.seekWait||0)+1;if(mix.seekWait<2)return}else if(ensureStart(B,queue[mix.to],B.p.getCurrentTime())&&!mix.fast){mix.wait=0;return}}
+  /* the next song may be ready early, or OUT may have been moved later: it waits, paused at its start, so the hand-over ends exactly at OUT. Skip never waits. */
+  if(mix.t===0&&!mix.fast&&A.p.getPlayerState()===1&&A.p.getCurrentTime()<outOf(queue[pos])-mix.F-.2){if(!mix.held){mix.held=true;try{B.p.pauseVideo()}catch{}}return}
   /* if the new song stalls to buffer mid-fade, hold the fade where it is instead of letting the old song die out */
   if(bs!==1&&mix.t>0){if((mix.stall=(mix.stall||0)+dt)<8)return}else mix.stall=0;
   mix.t+=dt;mix.at=performance.now();const k=Math.min(1,mix.t/mix.F);
@@ -16410,11 +16451,11 @@ function tick(dt){
 function draw(){
  const c=$("wave"),r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
- const g=c.getContext("2d"),s=queue[pos];g.clearRect(0,0,w,h);if(!s||!started)return;
- const total=dur(s),inn=dragWhich==="in"&&dragT!==null?Math.min(dragT,outOf(s)-8):inOf(s),out=s.full?total:dragWhich==="out"&&dragT!==null?Math.max(dragT,inn+8):Math.min(total,outs[s.id[0]]!==undefined?Math.max(outs[s.id[0]],inn+8):inn+lenOf());
+ const g=c.getContext("2d"),s=queue[shown&&mix?mix.to:pos];g.clearRect(0,0,w,h);if(!s||!started)return;
+ const total=dur(s),inn=dragWhich==="in"&&dragT!==null?Math.min(dragT,outOf(s)-8):inOf(s),out=dragWhich==="out"&&dragT!==null?Math.max(dragT,inn+8):s.full?total:Math.min(total,outs[s.id[0]]!==undefined?Math.max(outs[s.id[0]],inn+8):inn+lenOf());
  let seed=0;for(const ch of s.id[0])seed=(seed*31+ch.charCodeAt(0))>>>0;
  const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,N=110,bw=w/N;
- const t=D[live].p.getCurrentTime?D[live].p.getCurrentTime():0;
+ const t=D[shown&&mix?mix.deck:live].p.getCurrentTime?D[shown&&mix?mix.deck:live].p.getCurrentTime():0;
  for(let i=0;i<N;i++){const x=i/N,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.7,v=Math.max(.06,env*(.45+rnd()*.55)),ts=x*total,inCut=ts>=inn&&ts<=out;
   g.fillStyle=ts<t?"#fff":inCut?"#fffb":"#ffffff40";const bh=v*h*.9;g.fillRect(i*bw,(h-bh)/2,bw*.62,bh)}
  const mark=(ts,l,col)=>{const x=ts/total*w;g.fillStyle=col;g.fillRect(x,0,2*r,h);g.font=`800 ${14*r}px "Bricolage Grotesque",Impact,sans-serif`;g.textAlign=x>w-70*r?"right":"left";g.fillText(l+" "+fmt(ts),x+(g.textAlign==="left"?6*r:-6*r),12*r)};
@@ -16423,11 +16464,11 @@ function draw(){
 }
 function frame(){
  if(started){
-  const t=D[live].p.getCurrentTime?D[live].p.getCurrentTime():0,d=D[live].p.getDuration?D[live].p.getDuration():0;
+  const dk=shown&&mix?mix.deck:live,t=D[dk].p.getCurrentTime?D[dk].p.getCurrentTime():0,d=D[dk].p.getDuration?D[dk].p.getDuration():0;
   $("pp").innerHTML='<i class="ico i-'+(paused?"play":"pause")+'" aria-hidden="true"></i>'+fmt(t)+" / "+fmt(d||dur(queue[pos]||{}));
   $("bPause").setAttribute("aria-label",paused?"Resume":"Pause");$("bMute").textContent=muted||volume===0?"Muted":"Sound on";
   if(document.activeElement!==$("vol"))$("vol").value=Math.round(volume*100);
-  draw();
+  draw();roarTick();
  }
  requestAnimationFrame(frame);
 }
@@ -16636,12 +16677,18 @@ $("aboutclose").onclick=()=>$("about").hidden=true;$("about").addEventListener("
 $("tapPlay").onclick=()=>{$("tapPlay").hidden=true;D.forEach(d=>{try{d.p.playVideo();if(IOS&&d.p.getVolume&&d.p.getVolume()>40)d.p.unMute()}catch{}});setVol(live,1)};
 $("hint").onpointerdown=()=>{};
 const cw=e=>{const r=$("wave").getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dur(queue[pos])};
-$("wave").onpointerdown=e=>{if(!started)return;const s=queue[pos],t=cw(e);$("wave").setPointerCapture(e.pointerId);
- dragWhich=Math.abs(t-inOf(s))<=Math.abs(t-outOf(s))||s.full?"in":"out";dragT=Math.round(t)};
+$("wave").onpointerdown=e=>{if(!started||shown)return;const s=queue[pos],t=cw(e);$("wave").setPointerCapture(e.pointerId);
+ dragWhich=Math.abs(t-inOf(s))<=Math.abs(t-outOf(s))?"in":"out";dragT=Math.round(t)};
+$("wave").onpointercancel=()=>{dragT=null;dragWhich=null};
 $("wave").onpointermove=e=>{if(dragT!==null)dragT=Math.round(cw(e))};
+function setOut(s,v){const id=s.id[0],now=D[live].p.getCurrentTime()||0,i=inOf(s);
+ if(hooks[id]===undefined){hooks[id]=i;store.set("bw-hooks",hooks)} // keep the start too, so a later guess can't push OUT away
+ const was=s.full;s.full=false;outs[id]=Math.round(Math.min(Math.max(v,i+8),dur(s)-6));store.set("bw-outs",outs);if(was)ui();
+ const nx=mix?queue[mix.to]:queue[nextAlive(pos)];
+ say(mix&&mix.t>0?`Saved. ${songName(s)} will end at ${fmt(outs[id])} next time, it is already mixing now.`:now>=outs[id]?`Saved. ${songName(s)} ends at ${fmt(outs[id])}, so the next song is coming in now.`:`Saved. ${songName(s)} ends at ${fmt(outs[id])}${nx&&nx!==s?", then "+songName(nx):""}.`)}
 $("wave").onpointerup=()=>{if(dragT===null)return;const s=queue[pos],id=s.id[0];
  if(dragWhich==="in"){const o=outOf(s);if(outs[id]==null&&!s.full){outs[id]=o;store.set("bw-outs",outs)} /* moving IN must not drag OUT along */ const v=Math.min(dragT,o-8);hooks[id]=Math.max(0,v);store.set("bw-hooks",hooks);D[live].p.seekTo(hooks[id],true);say(`Learned. ${s.t} will start at ${fmt(hooks[id])} from now on.`)}
- else{outs[id]=Math.max(dragT,inOf(s)+8);store.set("bw-outs",outs);say(`Learned. ${s.t} will end at ${fmt(outs[id])}, then the next song comes in.`)}
+ else setOut(s,dragT)
  logEdit(s);store.set("bw-hint",1);$("hint").hidden=true;dragT=null;dragWhich=null};
 function inPlayer(){return !$("player").classList.contains("off")}
 function onKey(e){
@@ -16656,7 +16703,7 @@ function onKey(e){
   const hit=()=>{e.preventDefault();e.stopPropagation()};
   if(k===" "||k==="Spacebar"||k==="k"){hit();if(!e.repeat&&e.type==="keydown")setPaused(!paused);return}
   if(e.type!=="keydown")return;
-  if(k==="ArrowRight"||k==="n"){hit();if(paused)setPaused(false);if(!mix)beginMix()}
+  if(k==="ArrowRight"||k==="n"){hit();if(paused)setPaused(false);nextNow()}
   else if(k==="ArrowLeft"||k==="b"){hit();prevSong()}
   else if(k==="f"){hit();$("full").click()}
   else if(k==="p"){hit();playNext()}
@@ -16666,7 +16713,7 @@ function onKey(e){
   else if(k==="s"){hit();shuffleNow()}
   else if(k==="a"){hit();toggleStill()}
   else if(k==="h"){hit();markHere()}
-  else if(k==="o"){hit();const s0=queue[pos],t=Math.round(D[live].p.getCurrentTime());if(t>inOf(s0)+8){outs[s0.id[0]]=t;store.set("bw-outs",outs);logEdit(s0);say(`OUT set. ${s0.t} will end at ${fmt(t)}.`)}else say("OUT must be at least 8 seconds after IN.")}
+  else if(k==="o"){hit();const s0=queue[pos],t=Math.round(D[live].p.getCurrentTime());if(t>inOf(s0)+8){setOut(s0,t);logEdit(s0)}else say("OUT must be at least 8 seconds after IN.")}
   else if(k==="m"){hit();muted=!muted;D.forEach((d,i)=>d.qi!=null&&setVol(i,i===live&&!mix?1:0));say(muted?"Muted":"Sound on")}
   else if(k==="ArrowUp"||k==="ArrowDown"){hit();volume=Math.max(0,Math.min(1,volume+(k==="ArrowUp"?.1:-.1)));if(!mix)setVol(live,1);say("Volume "+Math.round(volume*100)+"%")}
   else if(k==="Escape"){hit();$("close").click()}
