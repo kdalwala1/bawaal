@@ -17085,7 +17085,7 @@ function introStep(){
  const I=intro,n=performance.now();if(!I)return;
  if(!started){endIntro();return}
  const d=D[live],s=queue[pos];let st=-1,c=0;try{st=d.p.getPlayerState();c=d.p.getCurrentTime()||0}catch{}
- const ad=!!(d.adv||d.ad),moved=mix||s!==I.q;
+ const ad=!!(d.adv||d.ad),adSure=(d.adv&&st===-1)||(!d.adv&&d.ad&&d.adT>.8),moved=mix||s!==I.q;
  /* The song is ready only when: the jump to its best part is over, it has really been moving for a moment since then, and the next seconds are already loaded. Until then it stays silent. */
  const jumps=!IOS&&!s.full&&hooks[s.id[0]]===undefined&&s.inn===40&&!s.seeked,key=s.seeked+"|"+s.started0;
  if(key!==I.key){I.key=key;I.ok=0}
@@ -17095,8 +17095,8 @@ function introStep(){
  if(!I.open&&(moved||(n-I.t>1700&&(set||ad||!$("tapPlay").hidden||n-I.t>8000))))openIntro();
  if(moved){if(!mix&&!IOS)setVol(live,1);intro=null;clearInterval(I.iv);return}
  if(IOS){if(I.open&&n-I.open>1400){intro=null;clearInterval(I.iv)}return}
- if(ad&&!I.fade){if(!I.adv){I.adv=1;setVol(live,1)}return} // an ad keeps its own sound
- if(I.adv&&!I.fade){I.adv=0;setVol(live,0)}
+ if(I.adv&&!adSure&&!I.fade){I.adv=0;setVol(live,0)}
+ if(ad&&!I.fade){if(adSure&&!I.adv){I.adv=1;setVol(live,1)}return} // a real ad keeps its own sound; a song that is still loading stays silent
  /* the volume only climbs while the song is really moving; if YouTube stops to load, it goes quiet and climbs again, so nothing pops in loud */
  const dt=Math.min(120,n-(I.ln||n));I.ln=n;
  if(I.open&&set&&!I.fade){I.fade=n;I.k=0}
@@ -17167,8 +17167,8 @@ function failed(deck,code){
  if(mix&&deck===mix.deck){mix=null;beginMix()}
  else if(deck===live){if(nextAlive(pos)<0&&!refilling)ensureQueue();let to=nextAlive(pos)>=0?nextAlive(pos):nextAlive(pos,true);if(to<0){if(!revive("None of these videos would play here. Open this page from a web address."))return;to=nextAlive(pos,true)}if(to<0||to===pos)return;if(mix){mix=null}pos=to;loadDeck(live,to,1);paintLayers(live,0);ui()}
 }
-/* While YouTube plays its own ad the player reports "not started" (-1) but its clock runs. That deck is fine, it only needs time. */
-function adWatch(){const n=Date.now();D.forEach(d=>{try{const c=d.p.getCurrentTime()||0,s=d.p.getPlayerState();if(s===-1&&c>0&&c!==d.lc)d.ac=n;if(s!==-1)d.ac=0;d.lc=c;d.adv=s===-1&&!!d.ac&&n-d.ac<2500}catch{}})}
+/* While YouTube plays its own ad the player reports "not started" (-1) but its clock runs. A song that is only loading makes one jump to its start point, and that is not an ad. That deck is fine, it only needs time. */
+function adWatch(){const n=Date.now();D.forEach(d=>{try{const c=d.p.getCurrentTime()||0,s=d.p.getPlayerState();const mv=c-(d.lc||0);if(s!==-1||mv<0||mv>1.6){d.ac=0;d.run=0}else if(mv>0){d.run=(d.run||0)+mv;if(d.run>.6)d.ac=n}d.lc=c;d.adv=s===-1&&!!d.ac&&n-d.ac<2500}catch{}})}
 function tick(dt){
  if(!started)return;adWatch();ensureQueue();$("rec").classList.toggle("stop",!!paused);
  {let st=-1;try{st=D[live].p.getPlayerState()}catch{}if(followOutside(st))return}
