@@ -121,7 +121,7 @@ form.add{display:grid;gap:12px}form.add label{display:grid;gap:6px;color:var(--d
 #player.held .meq s{animation-play-state:paused}
 .eqbars{position:absolute;left:0;right:0;bottom:0;height:36%;display:flex;align-items:flex-end;gap:5px;padding:0 8px;opacity:.3;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
 .eqbars u{flex:1;height:18%;background:linear-gradient(var(--acc),transparent);border-radius:6px 6px 0 0;animation:eqb calc(var(--d,1s)*var(--pace,1)) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
-@keyframes eqb{to{height:var(--h,80%)}}
+@keyframes eqb{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
 .pulse{position:absolute;left:50%;bottom:-18vmin;width:36vmin;height:36vmin;margin-left:-18vmin;border-radius:50%;border:3px solid var(--acc);opacity:0;animation:pulse calc(3.6s*var(--pace,1)) ease-out infinite}
 @keyframes pulse{from{transform:scale(.3);opacity:.5}to{transform:scale(3.4);opacity:0}}
 .beam{position:absolute;top:-10%;width:70vmax;height:110%;margin-left:-35vmax;background:conic-gradient(from 170deg at 50% 0,transparent 0 8deg,var(--acc) 10deg,transparent 20deg);opacity:.13;transform-origin:50% 0;animation:sweepb calc(6s*var(--pace,1)) ease-in-out infinite alternate}
@@ -1090,6 +1090,30 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
 /* room for letters that hang below the line (j g y p) */
 .deck h2,#tA,#tB,#roarw b{line-height:1.16!important;padding-bottom:.11em!important}
 @media(min-width:821px) and (max-height:800px){.deck h2,#tA,#tB{-webkit-line-clamp:2!important}}
+</style><style id="perf">
+@media(max-width:820px){.decks .deck.main{width:100%!important;max-width:100%!important;align-self:stretch}#wave{width:100%!important}}
+body.playing>#decor,body.playing>#fx,body.playing>#scene{display:none!important}
+body.playing>.page{visibility:hidden!important;height:100vh!important;min-height:0!important;max-height:100vh!important;padding-block:0!important;overflow:hidden!important}
+body.playing{overflow:hidden}
+.fxl .flake{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.meq s{height:var(--h,80%)!important;transform-origin:50% 100%}.eqbars u{height:var(--h,80%)!important;transform-origin:50% 100%}
+@media(max-width:820px),(pointer:coarse){
+ .fxl .frost:after{animation:none!important;display:none}
+ /* phones: no live blur, no shadows on moving things, fewer flakes */
+ *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .fxl .flake:nth-of-type(3n),.fxl .flake:nth-of-type(3n+1){display:none!important}
+ .fxl .emo:nth-of-type(2n),.fxl .glint:nth-of-type(2n){display:none!important}
+ .fxl .emo,.fxl .icic,.dcr .snow{filter:none!important}
+ .fxl .frost{animation:none!important;opacity:.55!important}
+ .dcr .blob{filter:none!important;animation:none!important;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+ .sidedots s{animation:none!important}
+ #rec{filter:none!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+ #rec .lbl{box-shadow:0 0 0 1.5px #000a!important}
+}
+html.lite #decor *,html.lite #pdecor *,html.lite .fxl *{animation:none!important}
+html.lite .fxl .flake,html.lite .fxl .emo,html.lite .fxl .drip,html.lite .fxl .glint,html.lite .fxl .rain,html.lite .dcr .snow,html.lite .dcr .drop,html.lite .dcr .confetti,html.lite .dcr .petal,html.lite .dcr .spark,html.lite .dcr .dash,html.lite .dcr .ring,html.lite .dcr .heart{display:none!important}
+html.lite .eqbars{display:none!important}
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="mk"><svg class="mb" viewBox="0.00 10.33 107.76 116.00"><path fill-rule="evenodd" d="M.5 124.75L46 124.5C82 124.5 106.1 112 106.1 86C106.1 69.5 95 57.8 78 57.8L72 57.4C81 52 89.1 43.5 89.1 30C89.1 19 80 11.6 67.5 11.6C62.5 11.6 58.5 12.6 54.5 13.6L19.5 21.4C13 22.8 10.5 24 9 29.3L4.35 48L27.6 42.7ZM25.9 110.1L33 78.75C44 75.4 56 71.4 65.5 71.4C75.5 71.4 80.8 75.8 80.8 83C80.8 95 71.5 103.3 57.8 105.4ZM37.3 61.9L40.2 47.5C41 43.5 39.5 42 36.3 40.2C45 37.5 53 35 59.5 35C64.5 35 67 37.2 66.8 41C66.2 47 56 53.5 46.5 58.5Z"/></svg><svg class="mr" viewBox="92.45 1.75 35.55 55.60"><path d="M94.1 34.2L95.4 35L116.5 9.3L107.55 3.4ZM96.4 41.9L97.2 42.9L126.2 33.4L122.9 25.9ZM95.1 48.7L94.9 49.9L110.7 55.8L111.7 50.9Z"/></svg></span></span></div>
@@ -16378,7 +16402,7 @@ function roarTick(){
 /* A real record, drawn once in the browser (no image to download): the grooves turn, but the light on them stays still, as it does under a lamp. */
 let vinylW=0;
 function drawVinyl(){
- const box=$("rec").offsetWidth;if(!box)return;const N=Math.round(Math.min(LITE?960:1300,box*Math.min(devicePixelRatio||1,1.5)));if(Math.abs(N-vinylW)<90)return;vinylW=N;
+ const box=$("rec").offsetWidth;if(!box)return;const N=Math.round(Math.min(PHONE?640:LITE?960:1300,box*Math.min(devicePixelRatio||1,1.5)));if(Math.abs(N-vinylW)<90)return;vinylW=N;
  const v=document.querySelector("#rec .vin"),h=document.querySelector("#rec .shn"),R=N/2;let sd=77;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  [v,h].forEach(c=>{c.width=c.height=N});
  const lab=.345,dead=.405,edge=.968,gaps=[.51,.605,.705,.79,.885],n=Math.ceil(R)+2,g=new Float32Array(n),sh=new Float32Array(n);let slow=0;
@@ -16528,19 +16552,38 @@ function draw(){
  for(let i=0;i<N;i++){const x=i/N,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.7,v=Math.max(.06,env*(.45+rnd()*.55)),ts=x*total,inCut=ts>=inn&&ts<=out;
   g.fillStyle=ts<t?"#fff":inCut?"#fffb":"#ffffff40";const bh=v*h*.9;g.fillRect(i*bw,(h-bh)/2,bw*.62,bh)}
  const mark=(ts,l,col)=>{const x=ts/total*w;g.fillStyle=col;g.fillRect(x,0,2*r,h);g.font=`800 ${14*r}px "Bricolage Grotesque",Impact,sans-serif`;g.textAlign=x>w-70*r?"right":"left";g.fillText(l+" "+fmt(ts),x+(g.textAlign==="left"?6*r:-6*r),12*r)};
- mark(inn,"IN",getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#ff4fa3");mark(out,"OUT","#ffffffaa");
+ mark(inn,"IN",accNow);mark(out,"OUT","#ffffffaa");
  const px=t/total*w;g.fillStyle="#fff";g.fillRect(px,h*.15,3*r,h*.7);
 }
-function frame(){
+/* The screen is refreshed only as often as it can be seen to change: text 4 times a second, the wave 12 (phone) or 30 (PC). Only the song-change animation runs at full speed. */
+const PHONE=matchMedia("(max-width:820px),(pointer:coarse)").matches;
+let uiAt=0,waveAt=0,accNow="#ff4fa3";const putText=(el,s,html)=>{if(el._s!==s){el._s=s;html?el.innerHTML=s:el.textContent=s}};
+function frame(now=0){
  if(started){
-  const dk=shown&&mix?mix.deck:live,t=D[dk].p.getCurrentTime?D[dk].p.getCurrentTime():0,d=D[dk].p.getDuration?D[dk].p.getDuration():0;
-  $("pp").innerHTML='<i class="ico i-'+(paused?"play":"pause")+'" aria-hidden="true"></i>'+fmt(t)+" / "+fmt(d||dur(queue[pos]||{}));
-  $("bPause").setAttribute("aria-label",paused?"Resume":"Pause");$("bMute").textContent=muted||volume===0?"Muted":"Sound on";
-  if(document.activeElement!==$("vol"))$("vol").value=Math.round(volume*100);
-  draw();roarTick();
+  if(now-uiAt>=250){uiAt=now;
+   const dk=shown&&mix?mix.deck:live,t=D[dk].p.getCurrentTime?D[dk].p.getCurrentTime():0,d=D[dk].p.getDuration?D[dk].p.getDuration():0;
+   putText($("pp"),'<i class="ico i-'+(paused?"play":"pause")+'" aria-hidden="true"></i>'+fmt(t)+" / "+fmt(d||dur(queue[pos]||{})),true);
+   const pl=paused?"Resume":"Pause";if($("bPause").getAttribute("aria-label")!==pl)$("bPause").setAttribute("aria-label",pl);
+   putText($("bMute"),muted||volume===0?"Muted":"Sound on");
+   const v=String(Math.round(volume*100));if(document.activeElement!==$("vol")&&$("vol").value!==v)$("vol").value=v;
+   accNow=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#ff4fa3"}
+  if(dragT!==null||now-waveAt>=(PHONE?80:33)){waveAt=now;draw()}
+  roarTick();
  }
+ smooth(now);
  requestAnimationFrame(frame);
 }
+/* Slow phone? Count real frames. Two slow stretches in a row and the background decorations stand still; the music, the record and the buttons carry on. Remembered for a week. */
+let fpsN=0,fpsT=0,fpsBad=0;
+function goLite(){document.documentElement.classList.add("lite");store.set("bw-calm",Date.now())}
+if(PHONE&&(LITE||Date.now()-store.get("bw-calm",0)<6048e5))document.documentElement.classList.add("lite");
+function smooth(now){
+ if(!PHONE||document.hidden||document.documentElement.classList.contains("lite")){fpsT=0;return}
+ if(!fpsT||now-fpsT>4500){fpsT=now;fpsN=0;return} // first run, or the page was asleep
+ fpsN++;if(now-fpsT<2500)return;
+ const f=fpsN*1000/(now-fpsT);fpsT=now;fpsN=0;fpsBad=f<40?fpsBad+1:0;if(fpsBad>=2)goLite()}
+/* nothing behind the open player is drawn */
+new MutationObserver(()=>document.body.classList.toggle("playing",!$("player").classList.contains("off"))).observe($("player"),{attributes:true,attributeFilter:["class"]});
 function setPaused(p){
  if(!started)return;paused=p;try{if(keeper){p?keeper.pause():keeper.play().catch(()=>{})}if("mediaSession"in navigator)navigator.mediaSession.playbackState=p?"paused":"playing"}catch{}
  [D[live],mix&&D[mix.deck]].filter(Boolean).forEach(d=>p?d.p.pauseVideo():d.p.playVideo());
