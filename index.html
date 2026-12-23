@@ -1174,7 +1174,7 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
 @media(max-width:640px){body:has(#home[hidden]) #bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
 @media(max-height:520px){#bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
 body.playing #bgmBtn,body.gating #bgmBtn,body:has(#djFrame:not([hidden])) #bgmBtn{display:none}
-</style><style id="ctacss">#player .sidedots{display:none!important}@media(min-width:900px) and (min-height:600px){.cta>.big:not(.wide){font-size:29px!important;padding:19px 40px!important}}#player .kp{outline:3px solid var(--acc)!important;outline-offset:3px;filter:brightness(1.35)}#player button.kp{transform:scale(.94)!important;transition:transform .09s!important}#player #wave.kp{outline:none!important}.cta.lift{background:none;padding-bottom:calc(14px + var(--ctaup,0px))}</style></head>
+</style><style id="bestcss">.chip.best:not([aria-pressed=true]){border-color:var(--acc);box-shadow:0 0 18px -6px var(--acc)}.chip.best::before{content:"★";margin-right:8px;font-size:.8em;color:var(--acc)}.chip.best[aria-pressed=true]::before{color:inherit}.artbest{margin:18px 0 0;font-size:18px;font-weight:700;color:var(--ink)}.card[aria-pressed=true] .bt{display:none}</style><style id="ctacss">#player .sidedots{display:none!important}@media(min-width:900px) and (min-height:600px){.cta>.big:not(.wide){font-size:29px!important;padding:19px 40px!important}}#player .kp{outline:3px solid var(--acc)!important;outline-offset:3px;filter:brightness(1.35)}#player button.kp{transform:scale(.94)!important;transition:transform .09s!important}#player #wave.kp{outline:none!important}.cta.lift{background:none;padding-bottom:calc(14px + var(--ctaup,0px))}</style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="mk"><svg class="mb" viewBox="0.00 10.33 107.76 116.00"><path fill-rule="evenodd" d="M.5 124.75L46 124.5C82 124.5 106.1 112 106.1 86C106.1 69.5 95 57.8 78 57.8L72 57.4C81 52 89.1 43.5 89.1 30C89.1 19 80 11.6 67.5 11.6C62.5 11.6 58.5 12.6 54.5 13.6L19.5 21.4C13 22.8 10.5 24 9 29.3L4.35 48L27.6 42.7ZM25.9 110.1L33 78.75C44 75.4 56 71.4 65.5 71.4C75.5 71.4 80.8 75.8 80.8 83C80.8 95 71.5 103.3 57.8 105.4ZM37.3 61.9L40.2 47.5C41 43.5 39.5 42 36.3 40.2C45 37.5 53 35 59.5 35C64.5 35 67 37.2 66.8 41C66.2 47 56 53.5 46.5 58.5Z"/></svg><svg class="mr" viewBox="92.45 1.75 35.55 55.60"><path d="M94.1 34.2L95.4 35L116.5 9.3L107.55 3.4ZM96.4 41.9L97.2 42.9L126.2 33.4L122.9 25.9ZM95.1 48.7L94.9 49.9L110.7 55.8L111.7 50.9Z"/></svg></span></span></div>
 <script id="logosound">/* The logo's own sound: two taps and one dhol hit, in time with the roar. Browsers hold sound back until the first touch, so where it cannot play with the logo it plays on the very first tap, click or key anywhere, once per visit, and never over the player or the DJ zone. The music button turns it off too. */
@@ -1240,6 +1240,7 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
  <h1>Who's on the guest list?</h1>
  <p class="sub">Optional. Pick artists you love and most of the set will be theirs. <button class="pill" id="skipArt">Skip · surprise me <i class="ico i-right" aria-hidden="true"></i></button></p>
  <input type="search" id="artQ" placeholder="Find any artist" aria-label="Find any artist">
+ <p class="artbest" id="artBest" hidden></p>
  <div class="chips" id="arts"></div>
  <p class="small">Solid chips have songs ready. Dashed chips are added to the mix and show up most when you add a YouTube key on the Unlimited songs page.</p>
  <div class="cta"><button class="big" id="n2">Next <i class="ico i-right" aria-hidden="true"></i></button></div>
@@ -1521,7 +1522,7 @@ A(["yqtGt2IjyKg"],"Main Yahaan Hoon","Udit Narayan","Hindi","throwback romantic 
 A(["tYTmGrUCjJ8"],"Humko Humise Chura Lo","Lata Mangeshkar, Udit Narayan","Hindi","sad throwback",3,45),
 A(["bovpxyXpY5o"],"Chalte Chalte","Abhijeet","Hindi","throwback romantic sad og00",3,45),
 A(["iTok4C0S7vk"],"Aankhein Khuli","Lata Mangeshkar, Udit Narayan","Hindi","sad throwback",3,45),
-A(["bdS6OoH1W2A"],"Aankhon Mein Teri Ajab Si","KK","Hindi","sad romantic",2,50),
+A(["bdS6OoH1W2A"],"Aankhon Mein Teri Ajab Si","KK","Hindi","sad romantic chill",2,50),
 A(["aG7MaqtWxT8"],"Khuda Jaane","KK, Shilpa Rao","Hindi","wedding throwback og00 tv9 sad romantic",4,40),
 A(["g3wCsN5BsaU"],"Alvida","KK","Hindi","sad og00 tv9",1,50),
 A(["rXVot29Ez6Y"],"O Meri Jaan","KK","Hindi","sad",1,50),
@@ -1555,7 +1556,7 @@ A(["_fmA1RoHbzA"],"Kun Faya Kun","A.R. Rahman, Javed Ali, Mohit Chauhan","Hindi"
 A(["AqVIQ9ymvM8"],"Tum Ho","Mohit Chauhan, Suzanne D'Mello","Hindi","chill romantic sad tv9",2,50),
 A(["OiqiOKyeO8A"],"Yeh Dooriyan","Mohit Chauhan","Hindi","romantic sad og00 tv9",2,50),
 A(["FYHKeHYlVA4"],"Pee Loon","Mohit Chauhan","Hindi","romantic roadtrip chill tv9 sad",3,45),
-A(["1q65CU2JoXg"],"Iktara","Kavita Seth, Amit Trivedi","Hindi","sad tv9",1,50),
+A(["1q65CU2JoXg"],"Iktara","Kavita Seth, Amit Trivedi","Hindi","sad tv9 chill",1,50),
 A(["VOFm2oB8t98"],"Shaam","Nikhil D'Souza, Amit Trivedi","Hindi","throwback sad",3,45),
 A(["70xrMgL395Y"],"Manmarziyan","Shilpa Rao, Amit Trivedi, Amitabh Bhattacharya","Hindi","sad",1,50),
 A(["GpLj8f2CI00"],"Sawaar Loon","Monali Thakur","Hindi","wedding sad",4,40),
@@ -1778,9 +1779,9 @@ A(["vmzbVgLShEw"],"Ladki Badi Anjani Hai","Kumar Sanu, Alka Yagnik","Hindi","roa
 A(["ktZ3TNVX7DE"],"Saajanji Ghar Aaye","Kumar Sanu, Alka Yagnik","Hindi","wedding throwback",4,40),
 A(["F8jufkW0SP8"],"Yeh Ladka Hai Deewana","Udit Narayan, Alka Yagnik","Hindi","romantic throwback",3,45),
 A(["q9a3HjLeSJM"],"Suraj Hua Maddham","Sonu Nigam, Alka Yagnik","Hindi","romantic",2,50),
-A(["bvEWX3Q80-M"],"You Are My Soniya","Sonu Nigam, Alka Yagnik","Hindi","romantic",2,50),
-A(["MbWpPuuU1Vc"],"Bole Chudiyan","Amit Kumar, Sonu Nigam, Alka Yagnik","Hindi","wedding party",5,40),
-A(["ic7dA4wYpFk"],"Shava Shava","Aadesh Shrivastava","Hindi","wedding party",5,40),
+A(["bvEWX3Q80-M"],"You Are My Soniya","Sonu Nigam, Alka Yagnik","Hindi","romantic chill",2,50),
+A(["MbWpPuuU1Vc"],"Bole Chudiyan","Amit Kumar, Sonu Nigam, Alka Yagnik","Hindi","wedding party throwback",5,40),
+A(["ic7dA4wYpFk"],"Shava Shava","Aadesh Shrivastava","Hindi","wedding party throwback",5,40),
 A(["pdZ7x_aaIqs"],"Mere Haath Mein","Sonu Nigam, Sunidhi Chauhan","Hindi","romantic wedding og00",4,40),
 A(["ZaURV4XxdPI"],"Chand Sifarish","Shaan, Kailash Kher","Hindi","throwback romantic chill og00 tv9",3,45),
 A(["4pO9pTX1568"],"Des Rangila","Mahalakshmi Iyer","Hindi","roadtrip",3,45),
@@ -1805,7 +1806,131 @@ A(["Mz2yP0A3t4o"],"Tere Mast Mast Do Nain","Rahat Fateh Ali Khan","Hindi","chill
 A(["5ZMH_SQEy9c"],"Chori Kiya Re Jiya","Sonu Nigam, Shreya Ghoshal","Hindi","romantic chill",2,50),
 A(["08ssSX67vWs"],"Munni Badnaam Hui","Mamta Sharma, Aishwarya","Hindi","party",5,40),
 A(["9CmAUpXtVFc"],"Dagabaaz Re","Rahat Fateh Ali Khan, Shreya Ghoshal","Hindi","sad romantic",2,50),
-A(["_wMsvhz8YSk"],"Subha Hone Na De","Pritam","Hindi","roadtrip party gym tv9",5,40),
+A(["FCRUrHJW468"],"Safarnama","Lucky Ali","Hindi","roadtrip chill",3,45),
+A(["4g0QivOeup0"],"Khaabon Ke Parinday","Mohit Chauhan, Alyssa Mendonsa","Hindi","roadtrip tv9 chill",3,45),
+A(["HP5NlU4TDYg"],"Sooraj Ki Baahon Mein","Dominique Cerejo, Clinton Cerejo, Loy Mendonsa","Hindi","chill",1,50),
+A(["nBcKS3dhe5U"],"Love You Zindagi","Jasleen Royal","Hindi","romantic tv9 chill",2,50),
+A(["ugm2SOScEqA"],"Aazaadiyan","A.R. Rahman, Mohit Chauhan, Clinton Cerejo","Hindi","romantic sad tv9 chill",2,50),
+A(["u_9KqtvNjFo"],"Patakha Guddi","Nooran Sisters","Hindi","chill",1,50),
+A(["vTBbi3qIC0s"],"Yun Hi Chala Chal","Udit Narayan, Hariharan, Kailash Kher","Hindi","chill throwback",3,45),
+A(["tGPOx8HUEbk"],"Aashayein","KK","Hindi","chill",1,50),
+A(["Dorfmg7buTE"],"Besabriyaan","Armaan Malik","Hindi","gym roadtrip chill",5,40),
+A(["k9vAlmEnoF4"],"Masti Ki Paathshala","Naresh Iyer, Mohammed Aslam","Hindi","roadtrip og00 tv9 chill",3,45),
+A(["FEDZUR6WLnU"],"Aal Izz Well","Shaan, Sonu Nigam, Swanand Kirkire","Hindi","chill",1,50),
+A(["SDboZSHp-VM"],"Give Me Some Sunshine","Suraj Jagan","Hindi","chill",1,50),
+A(["TIw-udUM8BU"],"Dil Dhadakne Do","Priyanka Chopra, Farhan Akhtar","Hindi","chill",1,50),
+A(["DGTlOQLQApw"],"Aaj Kal Zindagi","Shankar Mahadevan","Hindi","sad tv9 chill",1,50),
+A(["mC-rgMX5sO0"],"Wake Up Sid!","Shankar Mahadevan","Hindi","chill",1,50),
+A(["U0JYkRqU6eY"],"Aao Milo Chalo","Shaan, Ustad Sultan Khan","Hindi","romantic tv9 chill",2,50),
+A(["d_QDYIJSkB8"],"Yeh Ishq Hai","Shreya Ghoshal","Hindi","wedding og00 tv9 chill",4,40),
+A(["MzhsLzOTZNA"],"Main Hoon Na","Sonu Nigam","Hindi","romantic og00 chill",2,50),
+A(["ELZYwzTPUw4"],"Tumse Milke Dil Ka","Sonu Nigam, Aftab Sabri, Hashim Sabri","Hindi","wedding chill",4,40),
+A(["-7shFTSqU1g"],"Jaane Kyun","Udit Narayan, Alka Yagnik","Hindi","roadtrip chill",3,45),
+A(["KayWQCbGirU"],"Dil Chahta Hai","Shankar Mahadevan","Hindi","roadtrip romantic throwback og00 chill",3,45),
+A(["sLva5MIY7ZY"],"Woh Ladki Hai Kahan","Shaan, Kavita Krishnamurthy","Hindi","romantic roadtrip og00 chill",3,45),
+A(["wzOWggEF0No"],"Kaisi Hai Ye Rut","Srinivas","Hindi","chill",1,50),
+A(["MNliIHZfnA0"],"Yeh Tara Woh Tara","Udit Narayan, Master Vignesh","Hindi","chill throwback",3,45),
+A(["62ASKusrHsQ"],"Pardesiya","Lata Mangeshkar, Kishore Kumar","Hindi","romantic chill",2,50),
+A(["KPrCdP0zVec"],"Aaj Kal Tere Mere Pyar Ke Charche","Suman Kalyanpur, Mohammed Rafi","Hindi","chill throwback",3,45),
+A(["xGj2dDzOBww"],"Badan Pe Sitare","Mohammed Rafi","Hindi","romantic chill",2,50),
+A(["CkHw1q7blWQ"],"Jahan Teri Yeh Nazar Hai","Kishore Kumar","Hindi","romantic chill",2,50),
+A(["UFIV8ELiQvU"],"Matargashti","Mohit Chauhan","Hindi","roadtrip chill wedding tv9",4,40),
+A(["9MaV5vwzxTQ"],"Heer Toh Badi Sad Hai","Mika Singh","Hindi","sad tv9 chill",1,50),
+A(["8r28fYHs7-U"],"Jugni","Aastha Gill, Arjun Kanungo","Hindi","roadtrip chill",3,45),
+A(["To27sK7tSmo"],"Taake Jhanke","Arijit Singh","Hindi","wedding tv9 chill",4,40),
+A(["VggNsjeKiQg"],"Kinare","Mohit Chauhan","Hindi","chill",1,50),
+A(["_P2g7D_1f0s"],"Pehli Baar","Sukriti Kakar, Siddharth Mahadevan","Hindi","chill",1,50),
+A(["8cs10z1CzxE"],"Ullu Ka Pattha","Arijit Singh, Nikhita Gandhi","Hindi","chill",1,50),
+A(["DfKZFk32Vmg"],"Jhumritalaiyya","Arijit Singh, Mohan Kanan","Hindi","chill",1,50),
+A(["h3EuilWNquo"],"Duniya","Akhil, Dhvani Bhanushali","Hindi","romantic chill roadtrip",3,45),
+A(["U13aOFC9Oic"],"Makhna","Tanishk Bagchi, Asees Kaur, Yasser Desai","Hindi","roadtrip chill",3,45),
+A(["Kf781IbMQXk"],"Qaafirana","Arijit Singh, Nikhita Gandhi","Hindi","chill",1,50),
+A(["OQVU_cJdxxU"],"Chak De India","Sukhwinder Singh, Salim Merchant, Marianne D'Cruz","Hindi","gym",5,40),
+A(["cR-1jP33kqA"],"Lakshya","Shankar Mahadevan","Hindi","gym",5,40),
+A(["TDF_KVcC4Qg"],"Kar Har Maidaan Fateh","Sukhwinder Singh, Shreya Ghoshal","Hindi","gym",5,40),
+A(["_r8k7tXvDuQ"],"Ziddi Dil","Vishal Dadlani","Hindi","gym",5,40),
+A(["14tCx65hmXQ"],"Ainvayi Ainvayi","Salim Merchant, Sunidhi Chauhan","Hindi","wedding gym party tv9",5,40),
+A(["-rSOvmWRG4Y"],"Uff Teri Adaa","Shankar Mahadevan, Alyssa Mendonsa","Hindi","roadtrip party gym tv9",5,40),
+A(["AbtYVVtJPl4"],"Nagada Nagada","Sonu Nigam, Javed Ali","Hindi","party",5,40),
+A(["7s-uPDOEV-g"],"Aahun Aahun","Master Saleem, Neeraj Shridhar, Suzi Q","Hindi","party tv9",5,40),
+A(["qOsckoG43Vs"],"Twist","Neeraj Shridhar","Hindi","party tv9",5,40),
+A(["P_mNFy_dfn4"],"Deewangi Deewangi","Shaan, Udit Narayan, Shreya Ghoshal, Sunidhi Chauhan, Rahul Saxena","Hindi","party tv9",5,40),
+A(["DybAYiAEl3c"],"Pretty Woman","Shankar Mahadevan, Ravi Khote","Hindi","party",5,40),
+A(["hRInJW8ubYw"],"It's the Time to Disco","Vasundhara Das, KK, Shaan, Loy Mendonsa","Hindi","party romantic throwback og00",5,40),
+A(["_xQuobKhasg"],"Maahi Ve","Shankar Mahadevan, Udit Narayan, Sonu Nigam, Sadhana Sargam, Madhushree","Hindi","romantic wedding og00",4,40),
+A(["qR8FtO0o6Fg"],"Koi Kahe Kehta Rahe","Shankar Mahadevan, Shaan, KK","Hindi","party romantic gym og00",5,40),
+A(["rY8HQYf7B3I"],"Aap Jaisa Koi","Nazia Hassan","Hindi","party",5,40),
+A(["Sguo_DN2Mio"],"Disco Deewane","Nazia Hassan","Hindi","party",5,40),
+A(["hIUbxL06awY"],"Om Shanti Om (Meri Umar Ke Naujawano)","Kishore Kumar","Hindi","party throwback",5,40),
+A(["KSKd4vIj0xk"],"Bachna Ae Haseeno","Kishore Kumar","Hindi","wedding party",5,40),
+A(["BNoVO-Qmu_o"],"My Name Is Lakhan","Mohammed Aziz, Anuradha Paudwal","Hindi","party",5,40),
+A(["PzY4wV4uuJ4"],"Jumma Chumma De De","Sudesh Bhosle, Kavita Krishnamurthy","Hindi","party",5,40),
+A(["Bfam9huJY88"],"Ek Do Teen","Alka Yagnik","Hindi","party",5,40),
+A(["RQcQZEmslCI"],"Hawa Hawai","Kavita Krishnamurthy","Hindi","party",5,40),
+A(["qvqw7fK5A4Q"],"I Am a Disco Dancer","Vijay Benedict","Hindi","party",5,40),
+A(["qafDbOHOztk"],"Jimmy Jimmy Aaja Aaja","Parvati Khan","Hindi","party wedding",5,40),
+A(["2084zSI5bnE"],"Zooby Zooby","Alisha Chinai","Hindi","party",5,40),
+A(["LFv-Pew3h90"],"Made in India","Alisha Chinai","Hindi","party",5,40),
+A(["GSEcgh2IrbI"],"Aaj Rapat Jaayen","Kishore Kumar, Asha Bhosle","Hindi","party throwback",5,40),
+A(["AUY2sVaPZz0"],"Pag Ghunghroo Baandh","Kishore Kumar","Hindi","party throwback",5,40),
+A(["GKLDKhihNKY"],"Khaike Paan Banaraswala","Kishore Kumar","Hindi","party throwback",5,40),
+A(["qSlVTMCLdek"],"Are Deewano Mujhe Pehchano","Kishore Kumar","Hindi","party throwback",5,40),
+A(["ju7poZGv0yw"],"Babuji Zara Dheere Chalo","Sonu Kakkar, Sukhwinder Singh","Hindi","party",5,40),
+A(["AYyDX8DFmy0"],"Soni De Nakhre","Wajid, Labh Janjua, Sneha Pant","Hindi","party throwback",5,40),
+A(["TC57LNleCrA"],"Do You Wanna Partner","Shaan, Udit Narayan, Sajid-Wajid","Hindi","party throwback",5,40),
+A(["gOvkROOMhzs"],"Shut Up & Bounce","Sunidhi Chauhan","Hindi","party",5,40),
+A(["6IdzEmpH4dk"],"Where's the Party Tonight","Shankar Mahadevan, Shaan, Vasundhara Das, Loy Mendonsa","Hindi","party wedding og00 tv9",5,40),
+A(["_-MNI59RPIA"],"It's Rocking","Alisha Chinai","Hindi","throwback og00 party tv9",5,40),
+A(["Ddy-KpIU8xU"],"Dhoom Again","Vishal Dadlani, Dominique Cerejo","Hindi","party",5,40),
+A(["9BmKKLgp5vM"],"Crazy Kiya Re","Sunidhi Chauhan","Hindi","party romantic gym og00 tv9",5,40),
+A(["KSrHXypnbd8"],"Touch Me","KK, Alisha Chinai","Hindi","party",5,40),
+A(["PN4_aNSA1hg"],"Dhoom Machale","Sunidhi Chauhan","Hindi","party og00",5,40),
+A(["Mxx-Yu9lX-w"],"Desi Beat","Mika Singh, Amrita Kak","Hindi","party",5,40),
+A(["GvopEaPnMx8"],"Character Dheela","Neeraj Shridhar, Amrita Kak","Hindi","party tv9",5,40),
+A(["UyB-JRZYWBI"],"Dhinka Chika","Mika Singh, Amrita Kak","Hindi","party throwback tv9",5,40),
+A(["caqPIF-9yFU"],"Jalebi Bai","Ritu Pathak","Hindi","party",5,40),
+A(["_wMsvhz8YSk"],"Subha Hone Na De","Mika Singh, Shefali Alvares","Hindi","roadtrip party gym tv9",5,40),
+A(["o0ZXANjujO8"],"Make Some Noise for the Desi Boyz","KK","Hindi","gym party throwback tv9",5,40),
+A(["Kn2xniU1dJo"],"Let's Nacho","Nucleya, Benny Dayal","Hindi","party wedding romantic",5,40),
+A(["07UjanoLq_g"],"High Heels","Jaz Dhami, Aditi Singh Sharma","Hindi","party wedding roadtrip tv9",5,40),
+A(["sFBiQQpCkW4"],"Cutiepie","Pardeep Singh Sran, Nakash Aziz","Hindi","party",5,40),
+A(["d3nBjAuBmME"],"Balam Pichkari","Vishal Dadlani, Shalmali Kholgade","Hindi","party wedding tv9",5,40),
+A(["y-eC2ExeFeQ"],"Dilliwaali Girlfriend","Arijit Singh, Sunidhi Chauhan","Hindi","wedding party gym tv9",5,40),
+A(["58jgsk7i3gQ"],"Ghagra","Rekha Bhardwaj, Vishal Dadlani","Hindi","wedding throwback party tv9",5,40),
+A(["G8vzpq6OGFw"],"Chor Bazaari","Neeraj Shridhar, Sunidhi Chauhan","Hindi","party",5,40),
+A(["2aL2FgTbarI"],"Punjabi Wedding Song","Shahid Mallya, Sunidhi Chauhan","Hindi","wedding party tv9",5,40),
+A(["7Ayq6LPNISg"],"Drama Queen","Shreya Ghoshal, Vishal Dadlani","Hindi","party",5,40),
+A(["XrpfyKq9qTM"],"Shake It Like Shammi","Mohit Chauhan","Hindi","party",5,40),
+A(["S_I6Raie4aI"],"Girls Like to Swing","Sunidhi Chauhan","Hindi","party",5,40),
+A(["gZL0pXq8c2s"],"Sooraj Dooba Hain","Arijit Singh, Aditi Singh Sharma","Hindi","roadtrip tv9 party",5,40),
+A(["WoV26ozCYFc"],"Chittiyaan Kalaiyaan","Meet Bros, Kanika Kapoor","Hindi","party",5,40),
+A(["Nn7OHtgyqdE"],"Engine Ki Seeti","Sunidhi Chauhan, Resmi Sateesh","Hindi","party",5,40),
+A(["BuVYVzCsVzc"],"Sweety Tera Drama","Dev Negi, Shraddha Pandit, Pravesh Mallick","Hindi","party",5,40),
+A(["fQtfcA_wteM"],"Twist Kamariya","Harshdeep Kaur, Yasser Desai, Tanishk Bagchi, Altamash Faridi","Hindi","party",5,40),
+A(["6y7Rl6ricwk"],"Galti Se Mistake","Arijit Singh, Amit Mishra","Hindi","party wedding throwback tv9",5,40),
+A(["8mLSJ8JeGCc"],"The Goggle Song","Shankar Mahadevan, Rasika Shekar, Yasser Desai, Prakriti Kakar","Hindi","party",5,40),
+A(["ZioSRLuN9J8"],"Hawa Hawa","Mika Singh, Prakriti Kakar","Hindi","party throwback tv9",5,40),
+A(["kfIs13PvdUg"],"Aashiq Surrender Hua","Amaal Mallik, Shreya Ghoshal","Hindi","party",5,40),
+A(["2mf44RpES6w"],"Tamma Tamma Again","Bappi Lahiri, Anuradha Paudwal, Badshah","Hindi","throwback party tv9",5,40),
+A(["7gZnT8r60A4"],"Badri Ki Dulhania","Dev Negi, Neha Kakkar, Monali Thakur, Ikka","Hindi","party",5,40),
+A(["r-vK4aM2Vnw"],"High Rated Gabru","Guru Randhawa","Hindi","romantic sad tv9 party",5,40),
+A(["mDeToJRzm7o"],"Morni Banke","Guru Randhawa, Neha Kakkar","Hindi","wedding party roadtrip tv9",5,40),
+A(["PX8xRpqh5VA"],"Akh Lad Jaave","Badshah, Asees Kaur, Jubin Nautiyal","Hindi","party roadtrip tv9",5,40),
+A(["5-QuRbg2Vbw"],"Chogada","Darshan Raval, Asees Kaur","Hindi","party wedding gym tv9",5,40),
+A(["lIAo8HFnlq0"],"Kamariya","Darshan Raval","Hindi","party",5,40),
+A(["YQRZho6n9TA"],"First Class","Arijit Singh, Neeti Mohan","Hindi","romantic wedding",4,40),
+A(["OumlYgpiA88"],"Ghar More Pardesiya","Shreya Ghoshal, Vaishali Mhade","Hindi","wedding romantic",4,40),
+A(["ADUsNU1foEk"],"Aira Gaira","Antara Mitra, Javed Ali, Tushar Joshi","Hindi","party",5,40),
+A(["qllOAE1nGaw"],"The Wakhra Song","Navv Inder, Lisa Mishra, Raja Kumari","Hindi","party",5,40),
+A(["334Q6W7xhbQ"],"Coca Cola","Tony Kakkar, Neha Kakkar, Young Desi","Hindi","wedding party tv9",5,40),
+A(["CstBOuW9KC8"],"Photo","Karan Sehmbi","Hindi","party",5,40),
+A(["7ADTPEb455M"],"Poster Lagwa Do","Mika Singh, Sunanda Sharma","Hindi","party",5,40),
+A(["MB49a_BObIM"],"Sweetheart","Dev Negi","Hindi","party",5,40),
+A(["JXZHzxusjPk"],"The Hook Up Song","Neha Kakkar, Shekhar Ravjiani","Hindi","gym party",5,40),
+A(["KsKRJvHavOI"],"Mumbai Dilli Di Kudiyaan","Dev Negi, Payal Dev, Vishal Dadlani","Hindi","wedding party",5,40),
+A(["HDhDY-ympFk"],"Shaitan Ka Saala","Vishal Dadlani","Hindi","party",5,40),
+A(["MfCTa99Qdbg"],"Chammo","Sukhwinder Singh, Shreya Ghoshal, Sohail Sen","Hindi","party",5,40),
+A(["qGHDQ0JrUy0"],"Illegal Weapon 2.0","Jasmine Sandlas, Garry Sandhu","Hindi","party gym",5,40),
 A(["Y943FiZ-Uqw"],"Chammak Challo","Vishal-Shekhar","Hindi","party wedding roadtrip tv9",5,40),
 A(["bpXyk6sxsh4"],"Wang Da Naap","Ammy Virk","Punjabi","party romantic roadtrip tv9",5,40),
 A(["SSlfGCT-2Q0"],"Dil Tod Ke","B Praak","Hindi","sad throwback",3,45),
@@ -1813,7 +1938,6 @@ A(["5HZ7QBnMX34"],"Smack That","Akon","English","party gym throwback og00",5,40)
 A(["UfEQZhEXtIs"],"Raat Di Gedi","Diljit Dosanjh","Punjabi","romantic roadtrip throwback tv9",3,45),
 A(["r7DJlMBZQcE"],"Kihnu Yaad Kar Kar Hasdi","Kamal Heer","Punjabi","throwback og00",3,45),
 A(["80zh6tgMjtA"],"Chunnari Chunnari","Abhijeet Bhattacharya","Hindi","wedding party gym og90",5,40),
-A(["mDeToJRzm7o"],"Morni Banke","Guru Randhawa","Hindi","wedding party roadtrip tv9",5,40),
 A(["gPlr04DEad4"],"Chale Aana","Armaan Malik","Hindi","sad roadtrip",3,45),
 A(["N7jDUBRVQVA"],"Tum Ho Toh","Vishal Mishra","Hindi","romantic chill roadtrip",3,45),
 A(["2Bf-4z7G68o"],"Tauba Tumhare Ishare","Abhijeet","Hindi","roadtrip party wedding og00",5,40),
@@ -1821,7 +1945,6 @@ A(["Lq0S1lqEjxo"],"Born to Shine","DILJIT DOSANJH","Punjabi","gym roadtrip party
 A(["Tt8NTHwAesE"],"Duji Vaar Pyar","Sunanda Sharma","Punjabi","romantic sad",2,50),
 A(["-3un4tp4a1E"],"Sauda Khara Khara","Diljit Dosanjh","Punjabi","wedding party",5,40),
 A(["WcntPWddTCA"],"Dhol Jageero Da","Panjabi MC","Punjabi","wedding party throwback og00",5,40),
-A(["U13aOFC9Oic"],"Makhna","Tanishk Bagchi","Hindi","roadtrip chill",3,45),
 A(["eXkHvT--DBU"],"Zaalima","Arijit Singh","Hindi","romantic wedding roadtrip tv9",4,40),
 A(["kgbSl9NZ3Bo"],"Ho Jayegi Balle Balle","Daler Mehndi","Hindi","wedding party romantic og90",5,40),
 A(["fsiPzT50ZiM"],"Tum Hi Ho","Arijit Singh","Hindi","romantic sad chill tv9",2,50),
@@ -1847,7 +1970,6 @@ A(["tznwZUDjTU8"],"G.O.A.T.","DILJIT DOSANJH","Punjabi","party gym throwback",5,
 A(["ouq7j-B_OOc"],"Tera Yaar Bolda","Surjit Bindrakhia","Punjabi","party wedding roadtrip og90",5,40),
 A(["Nl4ydD4Bhk4"],"Temporary Pyar","Kaka","Punjabi","sad romantic throwback",3,45),
 A(["3hiOTdUu520"],"Mitti De Tibbe","Kaka","Punjabi","sad romantic",2,50),
-A(["5-QuRbg2Vbw"],"Chogada","Darshan Raval","Hindi","party wedding gym tv9",5,40),
 A(["nXrFeFW0YoM"],"LAAVAN","Jasmine Sandlas","Punjabi","romantic party wedding",5,40),
 A(["JZgLUEGZp1s"],"Bolo Ta Ra Ra","Daler Mehndi","Hindi","wedding party romantic og90",5,40),
 A(["YhEdDnxHZt4"],"Jo Bhi Kasmein","Alka Yagnik","Hindi","sad throwback romantic og00",3,45),
@@ -1887,8 +2009,6 @@ A(["5uzLmkgLiwM"],"Keh Len De","Kaka","Punjabi","sad throwback",3,45),
 A(["vwvHtZYA8ho"],"Aashiq Purana","Kaka","Punjabi","sad romantic throwback",3,45),
 A(["wtlNGAXKkP4"],"Saat Samundar Paar","Sadhana Sargam","Hindi","party throwback og90",5,40),
 A(["FXxuVh9KIPs"],"Laal Pari","Yo Yo Honey Singh","Hindi","party roadtrip gym",5,40),
-A(["UFIV8ELiQvU"],"MATARGASHTI","Mohit Chauhan","Hindi","roadtrip chill wedding tv9",4,40),
-A(["KayWQCbGirU"],"Dil Chahta Hai","Shankar Mahadevan","Hindi","roadtrip romantic throwback og00",3,45),
 A(["UR6I7Oi24gI"],"Sorry Song","Neha Kakkar","Hindi","roadtrip wedding",4,40),
 A(["o-5-bvi4Heo"],"Milan Abhi Aadha Adhura","Udit Narayan","Hindi","wedding throwback og00",4,40),
 A(["3XERmU07hPw"],"KUDIYAN SHAHER DIYAN","DALER MEHNDI","Hindi","gym party wedding og90",5,40),
@@ -1959,14 +2079,12 @@ A(["H9pv_BZ2PGA"],"Lat Lag Gayee","Pritam Chakraborty","Hindi","party gym roadtr
 A(["dDVpDSqZG3w"],"Mere Yaar Ki Shaadi Hai","Udit Narayan","Hindi","wedding gym roadtrip og00",5,40),
 A(["LSGpwnSvpDo"],"Mehndi Hai Rachnewali","A.R. Rahman","Hindi","wedding og00",4,40),
 A(["3T8nIOZmx50"],"Aashiq Banaya Aapne","Himesh Reshammiya","Hindi","romantic throwback party og00 tv9",5,40),
-A(["h3EuilWNquo"],"Duniyaa","Akhil","Punjabi","romantic chill roadtrip",3,45),
 A(["4882Hi-TtHM"],"GET READY TO FIGHT","BENNY DAYAL","Hindi","romantic tv9",2,50),
 A(["8-aagqHnx7M"],"HUM TUMKO NIGAHON MEIN","UDIT NARAYAN","Hindi","throwback romantic wedding og00",4,40),
 A(["tu7gxUfeRKc"],"College Ki Ladkiyon","Udit Narayan","Hindi","roadtrip throwback party og00",5,40),
 A(["Y6FWFKXu1FY"],"Aap Ki Kashish","Himesh Reshammiya","Hindi","throwback romantic og00 tv9",3,45),
 A(["uT_HXrrmHX8"],"Sitaare","Arijit Singh","Hindi","romantic sad chill",2,50),
 A(["p2YjElnxRe4"],"Mercy","Badshah","Hindi","party romantic tv9",5,40),
-A(["PX8xRpqh5VA"],"Akh Lad Jaave","Badshah","Hindi","party roadtrip tv9",5,40),
 A(["UO8D53fjxqk"],"Taaron Ke Shehar","Neha Kakkar","Hindi","romantic sad",2,50),
 A(["tIY1kJ6WSaQ"],"Do Gallan","Neha Kakkar","Hindi","sad chill",1,50),
 A(["ynMLcdY8VA4"],"Fanaa","A.R. Rahman","Hindi","gym party wedding og00",5,40),
@@ -2048,7 +2166,6 @@ A(["QL4ceagTmaE"],"Chetay Kareen","Kamal Heer","Punjabi","sad romantic og00",2,5
 A(["l8xtevUUVSw"],"REHAN DE REHAN DE","HANS RAJ HANS","Punjabi","romantic roadtrip og90",3,45),
 A(["PR9ljuVcfnM"],"Love Me Someday","Maninder Buttar","Punjabi","romantic wedding",4,40),
 A(["TakCT6l5-qQ"],"Jeena Paauni Aa","Maninder Buttar","Punjabi","romantic wedding",4,40),
-A(["o0ZXANjujO8"],"Make Some Noise For The Desi Boyz","K.K.","Hindi","gym party throwback tv9",5,40),
 A(["q_rtuBQRQfc"],"Uyi Amma","Amit Trivedi","Hindi","wedding chill",4,40),
 A(["nG60SUcmSjY"],"Hey Shona","Vishal and Sheykhar","Hindi","romantic chill throwback og00 tv9",3,45),
 A(["vl8YTnx3gso"],"Tu Chahiye","Pritam","Hindi","romantic tv9",2,50),
@@ -2066,7 +2183,6 @@ A(["4MOV2I1QVoU"],"Desi Kalakaar","Yo Yo Honey Singh","Hindi","gym romantic road
 A(["Mbz8Gox1YJk"],"Ishare Tere","Guru Randhawa","Hindi","romantic sad tv9",2,50),
 A(["TsHyFQAIDNU"],"FASHION","GURU RANDHAWA","Hindi","romantic sad tv9",2,50),
 A(["znxqvAEkpMQ"],"AZUL","Guru Randhawa","Hindi","party romantic gym",5,40),
-A(["r-vK4aM2Vnw"],"High Rated Gabru","Guru Randhawa","Hindi","romantic sad tv9",2,50),
 A(["P0qADhQ-Ixg"],"Lahore","Guru Randhawa","Hindi","sad tv9",1,50),
 A(["CwEDNbWBQRw"],"Jannat","B Praak","Hindi","romantic throwback wedding",4,40),
 A(["omzgOFPraVk"],"Mal Mal","B Praak","Hindi","romantic sad throwback",3,45),
@@ -2074,7 +2190,6 @@ A(["Thk-CR6nSKA"],"Aa Zara","Sunidhi Chauhan","Hindi","romantic sad",2,50),
 A(["T0k40HGNoEw"],"Sawan Mein Lag Gayi Aag","Mika Singh","Hindi","party wedding romantic og90",5,40),
 A(["wIQhXxzzo30"],"Something Something","Mika Singh","Hindi","party romantic og00 tv9",5,40),
 A(["L6iwRjERs0M"],"MAAHI VE","SUKHWINDER SINGH","Hindi","romantic sad og00",2,50),
-A(["qR8FtO0o6Fg"],"Koi Kahe Kehta Rahe","Shankar Mahadevan","Hindi","party romantic gym og00",5,40),
 A(["fTR98Vf9dck"],"Tootey Khaab","Armaan Malik","Hindi","sad romantic",2,50),
 A(["a4Z6fvVOtbg"],"Baithe Baithe","Meet Bros","Hindi","romantic wedding",4,40),
 A(["1AEyCiVgHA8"],"Tum Hardafa Ho","Ankit Tiwari","Hindi","romantic sad",2,50),
@@ -2155,7 +2270,6 @@ A(["K7DA52KwtAM"],"Kanthay Vala","Kamal Heer","Punjabi","party wedding romantic 
 A(["DKQ61PIsKkc"],"Sunne Sunne Rahan Vich","Hans Raj Hans","Punjabi","romantic roadtrip og90",3,45),
 A(["uhgX4sAjF7E"],"Yaari","Maninder Buttar","Punjabi","romantic party roadtrip",5,40),
 A(["WrcMt1AWAuw"],"Mombatiyaan","Maninder Buttar","Punjabi","wedding party roadtrip",5,40),
-A(["y-eC2ExeFeQ"],"Dilliwaali Girlfriend","Pritam","Hindi","wedding party gym tv9",5,40),
 A(["NwgOjWWTwyM"],"Mashooqa","Pritam","Hindi","party gym romantic",5,40),
 A(["0ol0bF2r0uI"],"Veerey Di Wedding","Sachin-Jigar","Hindi","wedding party",5,40),
 A(["HGpZJwrY6Wg"],"Mehendi Wale Haath","Guru Randhawa","Hindi","romantic sad",2,50),
@@ -2165,7 +2279,6 @@ A(["7SHohKbEKog"],"Ghungroo","Arijit Singh","Hindi","gym roadtrip party",5,40),
 A(["2LFNbp2_NNY"],"DIL KE BADLE SANAM","UDIT NARAYAN","Hindi","throwback romantic og00",3,45),
 A(["8hy7pg8wB-c"],"Kitna Haseen Chehra","Kumar Sanu","Hindi","throwback romantic roadtrip og90",3,45),
 A(["dWHIcMeAIMw"],"Wo Ajnabee","Mithoon","Hindi","throwback gym tv9",5,40),
-A(["6y7Rl6ricwk"],"Galti Se Mistake","Arijit Singh","Hindi","party wedding throwback tv9",5,40),
 A(["Wqu4MRQOgyo"],"Dhun","Arijit Singh","Hindi","chill romantic sad",2,50),
 A(["hGvP6LiZp3I"],"Tere Naal Nachna","Badshah","Hindi","party wedding roadtrip",5,40),
 A(["rrTwP_N2BN4"],"Genda Phool","Badshah","Hindi","party romantic",5,40),
@@ -2190,8 +2303,6 @@ A(["gkc6NcgVCNk"],"One Thousand Miles","Yo Yo Honey Singh","Hindi","romantic sad
 A(["-HEp9tTp2CM"],"Patola","Guru Randhawa","Hindi","party wedding romantic tv9",5,40),
 A(["1kGHtgIUB-A"],"Jhaanjar","B Praak","Hindi","wedding romantic",4,40),
 A(["SDjZWSjdrdo"],"Mukke Paye Si","B Praak","Hindi","sad chill romantic",2,50),
-A(["hRInJW8ubYw"],"It's the Time to Disco","Shankar Ehsaan Loy","Hindi","party romantic throwback og00",5,40),
-A(["9BmKKLgp5vM"],"Crazy Kiya Re","Sunidhi Chauhan","Hindi","party romantic gym og00 tv9",5,40),
 A(["tgA_no_TPc8"],"AANKH","Sunidhi Chauhan","Hindi","romantic sad",2,50),
 A(["vtfS-7VJDQM"],"Desi Girl","Vishal","Hindi","wedding party og00 tv9",5,40),
 A(["cSoSas9o2oE"],"Aapka Kya Hoga","Mika Singh","Hindi","party romantic roadtrip tv9",5,40),
@@ -2320,7 +2431,6 @@ A(["_8LPBqHRIdE"],"Kde Kde","Maninder Buttar","Punjabi","roadtrip sad",3,45),
 A(["IlsPKUrTAwM"],"Party On My Mind","Pritam Chakraborty","Hindi","party tv9",5,40),
 A(["c1xX5Qz3bBQ"],"Qubool","Vishal Mishra","Hindi","wedding romantic throwback",4,40),
 A(["waCexeCPGlw"],"Aaja Nachle","Sunidhi Chauhan","Hindi","wedding party throwback og00 tv9",5,40),
-A(["58jgsk7i3gQ"],"Ghagra","Pritam","Hindi","wedding throwback party tv9",5,40),
 A(["Jzdzi0WXaxM"],"Dance Pe Chance","Sunidhi Chauhan","Hindi","wedding gym og00 party tv9",5,40),
 A(["3DvT1TMfMdY"],"Jhumka Patola","Himesh Reshammiya","Hindi","wedding party romantic",5,40),
 A(["3E1NLVzDZ_Y"],"Tujh Mein Rab Dikhta Hai","Roop Kumar Rathod","Hindi","romantic roadtrip throwback og00 tv9",3,45),
@@ -2381,7 +2491,6 @@ A(["fHUEl3TAPOo"],"Dil Haara","Vishal and Sheykhar","Hindi","romantic tv9",2,50)
 A(["lvRDQAXX_x4"],"Layi Vi Na Gayee","Sukhwinder Singh","Hindi","romantic sad throwback og00",3,45),
 A(["AsieVqOTRs0"],"Mitwa","Shankar Ehsaan Loy","Hindi","romantic sad throwback og00 tv9",3,45),
 A(["C_sz8xoZgbo"],"Breathless","Shankar Mahadevan","Hindi","romantic sad og90",2,50),
-A(["6IdzEmpH4dk"],"Where's the Party Tonight","Shankar Ehsaan Loy","Hindi","party wedding og00 tv9",5,40),
 A(["ZUsRv6qluu0"],"Aaja Na Ferrari Mein","Armaan Malik","Hindi","throwback party roadtrip tv9",5,40),
 A(["XI3JGDHduR4"],"MUJHKO BARSAAT BANA LO","Armaan Malik","Hindi","sad romantic",2,50),
 A(["mnxPiV0g4ZE"],"DIL MEIN CHHUPA LOONGA","MEET BROS","Hindi","sad romantic throwback",3,45),
@@ -2508,7 +2617,6 @@ A(["T408yn9KIB4"],"Jithe Marzi Jah","Surjit Bindrakhia","Punjabi","sad roadtrip 
 A(["n8YyW40lEcg"],"Dila Meria","Kamal Heer","Punjabi","romantic sad chill og00",2,50),
 A(["bxSO47rrA4k"],"Ae Jo Silli Silli-Narazgi","Hans Raj Hans","Punjabi","roadtrip og90",3,45),
 A(["GHCXVJe2re4"],"Saturday Saturday","Badshah","Hindi","party roadtrip tv9",5,40),
-A(["d3nBjAuBmME"],"Balam Pichkari","Pritam","Hindi","party wedding tv9",5,40),
 A(["Hr-XuF3kJLM"],"Pyar Dilon Ka Mela Hai","Alka Yagnik","Hindi","og00 romantic",2,50),
 A(["qny5OwwoYVE"],"Lungi Dance","Yo Yo Honey Singh","Hindi","wedding party tv9",5,40),
 A(["rR1Gs1ckl_8"],"Hum Tum","Alka Yagnik","Hindi","romantic og00",2,50),
@@ -2562,12 +2670,10 @@ A(["01HR1uP4kic"],"Tune Jo Na Kaha","Mohit Chauhan","Hindi","romantic sad chill 
 A(["GdLHO0X24eI"],"KHALI SALAM DUA","MOHIT CHAUHAN","Hindi","romantic sad throwback",3,45),
 A(["GPNOGZGHJKM"],"Kamli","Sunidhi Chauhan","Hindi","sad chill tv9",1,50),
 A(["iDu5RJDltPA"],"Mehboob Mere","Sunidhi Chauhan","Hindi","romantic sad throwback og00",3,45),
-A(["ZioSRLuN9J8"],"Hawa Hawa","Mika Singh","Hindi","party throwback tv9",5,40),
 A(["hrRGNUe__sI"],"Pyaar Do Pyaar Lo","Pritam","Hindi","romantic tv9",2,50),
 A(["PdHovNGs_yY"],"Baamulaiza","Pritam","Hindi","romantic sad",2,50),
 A(["WUjaNr0JX7w"],"Piya More","Mika Singh","Hindi","romantic sad tv9",2,50),
 A(["zcfQGFY69JQ"],"Gabru","Mika Singh","Hindi","party gym throwback",5,40),
-A(["_xQuobKhasg"],"Maahi Ve","Shankar Ehsaan Loy","Hindi","romantic wedding og00",4,40),
 A(["QLCTgvDTeSk"],"SAB TERA","ARMAAN MALIK","Hindi","romantic chill tv9",2,50),
 A(["3WrO_KUNCto"],"Veham","Armaan Malik","Hindi","sad romantic throwback",3,45),
 A(["WMN5chvYWLY"],"Khali Khali Dil","Armaan Malik","Hindi","sad romantic chill",2,50),
@@ -2792,7 +2898,6 @@ A(["JvusttHsk5Q"],"Dil Lauta Do","Jubin Nautiyal","Hindi","sad romantic",2,50),
 A(["ESiY1AXXWrI"],"Bewafa Tera Masoom Chehra","Jubin Nautiyal","Hindi","sad romantic",2,50),
 A(["qKplzTFK3IY"],"Bedardi Se Pyaar Ka","Jubin Nautiyal","Hindi","sad romantic",2,50),
 A(["DRZHVrSmcWU"],"Barbaad","Jubin Nautiyal","Hindi","romantic chill",2,50),
-A(["OumlYgpiA88"],"Ghar More Pardesiya","Pritam","Hindi","wedding romantic",4,40),
 A(["rvnyVvSRAxs"],"Piyu Bole","Sonu Nigam","Hindi","throwback romantic og00",3,45),
 A(["lshhwnuUUO8"],"Allah Maaf Kare","Pritam","Hindi","wedding roadtrip",4,40),
 A(["2OKANUxGBiM"],"ANKHIYON SE GOLI MAARE","SONU NIGAM","Hindi","party wedding og90",5,40),
@@ -2873,14 +2978,12 @@ A(["F3dGni5ePuY"],"Shab Tum Ho","Darshan Raval","Hindi","romantic throwback",3,4
 A(["wNTdwlm_GlA"],"Jannat Ve","Darshan Raval","Hindi","romantic throwback",3,45),
 A(["jcoQ-37mS84"],"Jaane Kis Mod Pe","Rochak Kohli","Hindi","romantic chill",2,50),
 A(["c1ZjKD-qSFg"],"Lagan Laagi Re","Amit Trivedi","Hindi","wedding romantic",4,40),
-A(["ugm2SOScEqA"],"Aazaadiyan","Amit Trivedi","Hindi","romantic sad tv9",2,50),
 A(["IEmVZnVmyjA"],"Ajeeb-O-Gareeb","Arijit Singh","Hindi","romantic chill",2,50),
 A(["g3icG9Zywew"],"Pyaar Ki Yeh Kahani","Vishal-Shekhar","Hindi","wedding chill tv9",4,40),
 A(["AWhd6xrLtHM"],"DUS BAHANE","VISHAL-SHEKHAR","Hindi","wedding party og00 tv9",5,40),
 A(["r_hiM42nGZM"],"Bang Bang","Vishal-Shekhar","Hindi","romantic party tv9",5,40),
 A(["FVT_OFrUHbk"],"PHIR NA KEHNA","VISHAL-SHEKHAR","Hindi","romantic chill",2,50),
 A(["yr1-AxyzIGE"],"Tera Rastaa Chhodoon Na","Vishal-Shekhar","Hindi","romantic roadtrip tv9",3,45),
-A(["P_mNFy_dfn4"],"Deewangi Deewangi","Vishal-Shekhar","Hindi","party tv9",5,40),
 A(["UiGitBK3_X8"],"Char Baj Gaye","Sachin-Jigar","Hindi","party wedding tv9",5,40),
 A(["CS0cQlbrZK0"],"Johnny Johnny","Sachin-Jigar","Hindi","wedding party tv9",5,40),
 A(["eo6i8YgB5Q8"],"Aitbaar","Sachin-Jigar","Hindi","sad romantic",2,50),
@@ -2909,7 +3012,6 @@ A(["uW3XpGDNNJQ"],"JHOOM JHOOM","HIMESH RESHAMMIYA","Hindi","gym og00",5,40),
 A(["CeVT-FXcte0"],"TANHA JIYA NA JAYE","HIMESH RESHAMMIYA","Hindi","chill og00",1,50),
 A(["93YwRkgqfO0"],"Chakna Chakna","Himesh Reshammiya","Hindi","party gym og00",5,40),
 A(["Vk7gWT3yqsM"],"Bhool Ja","Shaan","Hindi","romantic sad og00",2,50),
-A(["sLva5MIY7ZY"],"Woh Ladki Hai Kahan","Shaan","Hindi","romantic roadtrip og00",3,45),
 A(["3qzos9Xgvng"],"Behti Hawa Sa Tha Woh","Shaan","Hindi","sad chill og00 tv9",1,50),
 A(["DGtorZzG4QE"],"Dil Waale Chor","Rochak Kohli","Hindi","romantic chill",2,50),
 A(["np4_775OMxU"],"Marham","Rochak Kohli","Hindi","romantic chill tv9",2,50),
@@ -3127,7 +3229,6 @@ A(["82P9aa28DoE"],"Jaan Ban Gaye","Mithoon","Hindi","romantic",2,50),
 A(["VMSNq_wtBDQ"],"TERI YAADON MEIN","K.K.","Hindi","sad og00",1,50),
 A(["iRR2xQY6S_g"],"Aaye Ho Meri Zindagi Mein","Udit Narayan","Hindi","throwback og90",3,45),
 A(["ejDDk5n7AbM"],"Pyaar Hota Kayi Baar Hai","Pritam","Hindi","romantic",2,50),
-A(["YQRZho6n9TA"],"First Class","Arijit Singh","Hindi","romantic",2,50),
 A(["flsxs6DSf4s"],"Lutt Putt Gaya","Arijit Singh","Hindi","party",5,40),
 A(["TZR-rHceNwc"],"Dance Ka Bhoot","Pritam","Hindi","party",5,40),
 A(["qY66m8UosfQ"],"SHANIVAAR RAATI","ARIJIT SINGH","Hindi","party tv9",5,40),
@@ -3152,15 +3253,12 @@ A(["GZ3EbUI6P5Q"],"Khad Tainu Main Dassa","Neha Kakkar","Hindi","wedding",4,40),
 A(["oBEz-yneP8I"],"Laal Ghaghra","Neha Kakkar","Hindi","wedding",4,40),
 A(["JlrlVKsSJww"],"Ring","Neha Kakkar","Hindi","wedding",4,40),
 A(["xXWI-rJ8nEM"],"Second Hand Jawaani","Pritam","Hindi","party tv9",5,40),
-A(["GvopEaPnMx8"],"Character Dheela","Pritam","Hindi","party tv9",5,40),
 A(["afEut0xo0MI"],"Tha Kar Ke","Pritam","Hindi","party tv9",5,40),
 A(["N7Mc8RFuFl8"],"Rajvaadi Odhni","Pritam","Hindi","wedding",4,40),
 A(["DyoFEWGSzag"],"Kahin Na Laage Mann","Mohit Chauhan","Hindi","wedding tv9",4,40),
 A(["ctLeKtGjBBQ"],"Jhak Maar Ke","Pritam","Hindi","wedding party tv9",5,40),
 A(["3chj4ooasmE"],"Mere Bina","Pritam","Hindi","romantic tv9",2,50),
-A(["_-MNI59RPIA"],"It's Rocking","Pritam","Hindi","throwback og00 party tv9",5,40),
 A(["8YNNGqJOFnM"],"Maa Tujhe Salaam","A.R. Rahman","Hindi","throwback og90",3,45),
-A(["k9vAlmEnoF4"],"Masti Ki Paathshala","A.R. Rahman","Hindi","roadtrip og00 tv9",3,45),
 A(["J0TFrOBC9Gg"],"Woh Mere Bin","Atif Aslam","Hindi","wedding tv9",4,40),
 A(["pLWe9Ub7iCU"],"Tu Jaane Na - New","Atif Aslam","Hindi","wedding",4,40),
 A(["tZ_niRfY6zA"],"Rang Jo Lagyo","Atif Aslam","Hindi","wedding",4,40),
@@ -3168,7 +3266,6 @@ A(["fq6bNzloXo0"],"O Mere Khuda","Atif Aslam","Hindi","romantic",2,50),
 A(["LcdnTmH5QFA"],"Bulandiyaan","Jubin Nautiyal","Hindi","wedding",4,40),
 A(["nNulJ_FsAiQ"],"Jahan Se Chale The","Sunidhi Chauhan","Hindi","wedding",4,40),
 A(["v80NratLtl0"],"Meri Zindagi Hai Tu","Jubin Nautiyal","Hindi","romantic",2,50),
-A(["d_QDYIJSkB8"],"Ye Ishq Hai","Pritam","Hindi","wedding og00 tv9",4,40),
 A(["9ILbMgDgpPo"],"Tui Chunli Jakhan","Arijit Singh","Hindi","wedding",4,40),
 A(["9ZPY9ZopT0k"],"Jadu Hai Nasha Hai","Shreya Ghoshal","Hindi","romantic og00",2,50),
 A(["E0dCOO9H8Ns"],"O Bekhabar","Pritam","Hindi","romantic tv9",2,50),
@@ -3180,7 +3277,6 @@ A(["QZXT21tHgao"],"Aaja Soniye","Sonu Nigam","Hindi","wedding og00",4,40),
 A(["CJt1GNgMAH4"],"Chal Pyar Karegi","Alka Yagnik","Hindi","wedding og90",4,40),
 A(["LACSm7_dESw"],"No Entry - Ishq Di Galli Vich","Sonu Nigam","Hindi","party og00 tv9",5,40),
 A(["N9IGKvBgTO8"],"Ada","Pritam","Hindi","romantic tv9",2,50),
-A(["MzhsLzOTZNA"],"MAIN HOON NA","SONU NIGAM","Hindi","romantic og00",2,50),
 A(["p4664nVBMxg"],"Saathiya","Sonu Nigam","Hindi","romantic og00",2,50),
 A(["iKGUTsjn_kE"],"Achchha Sila Diya Toone Mere Pyar Ka","Sonu Nigam","Hindi","sad og90",1,50),
 A(["_xFoazo9bl8"],"Chiggy Wiggy","Sonu Nigam","Hindi","gym og00 tv9",5,40),
@@ -3249,7 +3345,6 @@ A(["cCc_QJUoG9E"],"Kudiyee Ni Teri","Tanishk Bagchi","Hindi","romantic",2,50),
 A(["-yk3y3Tp0dM"],"Saathiya","Tanishk Bagchi","Hindi","romantic",2,50),
 A(["wfdv3iiskBk"],"Dore Dore Dil Pe Tere","Tanishk Bagchi","Hindi","romantic",2,50),
 A(["9oDRW_dcU2g"],"Bin Tere","Tanishk Bagchi","Hindi","wedding",4,40),
-A(["334Q6W7xhbQ"],"Coca Cola","Tony Kakkar","Hindi","wedding party tv9",5,40),
 A(["44JdaONr4gg"],"Haan Tu Hai","Vishal Mishra","Hindi","romantic",2,50),
 A(["-eoMTGNtjoQ"],"Naacho Naacho","Vishal Mishra","Hindi","party",5,40),
 A(["UFzBtouqWVA"],"Uff","Vishal-Shekhar","Hindi","romantic",2,50),
@@ -3278,7 +3373,6 @@ A(["9nsO785xxjI"],"Jab Tu Sajan","Rochak Kohli","Hindi","romantic",2,50),
 A(["D395bK70m3w"],"MASAKALI","Mohit Chauhan","Hindi","chill og00 tv9",1,50),
 A(["DgvUJzxppJs"],"Dekho Nashe Mein","Pritam","Hindi","wedding tv9",4,40),
 A(["usNzqofFBkM"],"Chhaliya","Vishal and Sheykhar","Hindi","romantic tv9",2,50),
-A(["PN4_aNSA1hg"],"Dhoom Machale","Sunidhi Chauhan","Hindi","party og00",5,40),
 A(["3_5VbEf3OAI"],"Thoda Thoda Pyar","Pritam","Hindi","wedding",4,40),
 A(["KcZl-Y1PZdM"],"Phullan Di Vel","Sunidhi Chauhan","Hindi","wedding",4,40),
 A(["sb8CCTgjgH4"],"Nigahon Se Tumko","Sunidhi Chauhan","Hindi","wedding",4,40),
@@ -3335,7 +3429,6 @@ A(["Nl8pdWcvGOg"],"Jhootha Tu Jhootha","Amit Trivedi","Hindi","romantic",2,50),
 A(["3d0liinZb6E"],"Laila Laila - Andhadhun","Amit Trivedi","Hindi","party tv9",5,40),
 A(["L5RGe9ds3iU"],"Dhol","Amit Trivedi","Hindi","party",5,40),
 A(["iKs0WgXjTKI"],"Gal Mitthi Mitthi","Amit Trivedi","Hindi","wedding tv9",4,40),
-A(["To27sK7tSmo"],"TAAKE JHANKE","ARIJIT SINGH","Hindi","wedding tv9",4,40),
 A(["KMQL4X7cTYU"],"Shaam Shaandaar","Amit Trivedi","Hindi","wedding tv9",4,40),
 A(["LuW1IdlPEvg"],"NAYAN TARSE","AMIT TRIVEDI","Hindi","romantic",2,50),
 A(["356IP3REotU"],"Suno Aisha","Amit Trivedi","Hindi","romantic tv9",2,50),
@@ -3350,7 +3443,6 @@ A(["e22IcRvM3Ss"],"Sheher","Amit Trivedi","Hindi","romantic",2,50),
 A(["KFoZJIcVnvw"],"Ha Raham","Amit Trivedi","Hindi","romantic tv9",2,50),
 A(["Mx0AWkJsitw"],"Dhak Dhuk","Amit Trivedi","Hindi","romantic",2,50),
 A(["bba0aXkfnBQ"],"Grey Waala Shade","Amit Trivedi","Hindi","romantic",2,50),
-A(["KsKRJvHavOI"],"Mumbai Dilli Di Kudiyaan","Vishal-Shekhar","Hindi","wedding",4,40),
 A(["q-pQmlQodjs"],"Tenu Zyada Mohabbat","Vishal-Shekhar","Hindi","wedding",4,40),
 A(["f5AM5lhuZ2E"],"Hook Up - Student Of The Year 2","Vishal-Shekhar","Hindi","wedding",4,40),
 A(["iILOQwbRnI8"],"AANKHON AANKHON MEIN","VISHAL-SHEKHAR","Hindi","romantic",2,50),
@@ -3408,7 +3500,6 @@ A(["2nywIKIy91g"],"Tere Saath Hoon Main","Himesh Reshammiya","Hindi","wedding",4
 A(["Rz4kmZi4qO8"],"Mukundha Mukundha","Himesh Reshammiya","Hindi","wedding",4,40),
 A(["aq0ZWNR8kY0"],"Shakalaka Boom Boom","Himesh Reshammiya","Hindi","gym og00 tv9",5,40),
 A(["mJ6x18RD-1A"],"Move Your Body Now","Pritam Chakraborty","Hindi","party tv9",5,40),
-A(["U0JYkRqU6eY"],"Aao Milo Chalen","Pritam","Hindi","romantic tv9",2,50),
 A(["-jIJlrhFync"],"Khamma Ghani","Sachin-Jigar","Hindi","wedding",4,40),
 A(["9OHjK18jOBQ"],"Reception Song","Ankit Tiwari","Hindi","romantic",2,50),
 A(["Jf3JNZDglvM"],"Birthday Song","Ankit Tiwari","Hindi","party",5,40),
@@ -3416,7 +3507,6 @@ A(["vrdsGKHB6ms"],"ISS QADAR PYAR HAI","ANKIT TIWARI","Hindi","romantic",2,50),
 A(["5H_9izWQICE"],"Punjabi Mast","Himesh Reshammiya","Hindi","wedding tv9",4,40),
 A(["QV_u7XJ0xJc"],"Haldi Song","Ankit Tiwari","Hindi","wedding",4,40),
 A(["0RxxrL0OuUI"],"Sunn Mere Yaar Ve","Sachin-Jigar","Hindi","romantic",2,50),
-A(["nBcKS3dhe5U"],"Love You Zindagi","Amit Trivedi","Hindi","romantic tv9",2,50),
 A(["0lladZqixyk"],"Bas Ek Pal","Mithoon","Hindi","romantic tv9",2,50),
 A(["-sW5zY3WW_g"],"Aa Jao Na","Arijit Singh","Hindi","wedding tv9",4,40),
 A(["mlDnncS2DRM"],"Ik Tu Hai","Jubin Nautiyal","Hindi","wedding",4,40),
@@ -3705,7 +3795,6 @@ A(["nyuo9-OjNNg"],"I Wanna Be Yours","Arctic Monkeys","English","romantic chill 
 A(["pRIZohFFOMo"],"Someone You Loved","Lewis Capaldi","English","sad romantic throwback",3,45),
 A(["LROh-hS2aEs"],"Kaali Activa - Pind De Gerhe","Rupinder Handa","Punjabi","wedding party roadtrip",5,40),
 A(["y1YipYh_aJ8"],"Dildarian","Amrinder Gill","Punjabi","throwback sad roadtrip",3,45),
-A(["-rSOvmWRG4Y"],"Uff Teri Adaa","Shankar Mahadevan  Alyssa Mendonca","Hindi","roadtrip party gym tv9",5,40),
 A(["pNQTYCXTD-E"],"Kisi Ki Muskurahaton Pe","Mukesh","Hindi","throwback romantic roadtrip",3,45),
 A(["IvIttRf7KFc"],"Kannae Kanmaniye","A.R. Rahman","Hindi","chill romantic sad",2,50),
 A(["VKC_hzJ3jzg"],"Se\u00f1orita","Shawn Mendes","English","romantic party wedding",5,40),
@@ -3722,7 +3811,6 @@ A(["BciS5krYL80"],"Hotel California","Eagles","English","throwback chill roadtri
 A(["FM2ykrYbzqg"],"Brown Munde","AP Dhillon","Punjabi","gym roadtrip throwback",5,40),
 A(["fsM-eXNNSSo"],"Challa","Gurdas Maan","Punjabi","throwback roadtrip chill",3,45),
 A(["51Oz0l-qR3M"],"The Humma Song","A.R. Rahman","Hindi","gym party wedding",5,40),
-A(["TDF_KVcC4Qg"],"Kar Har Maidaan Fateh","Sukhwinder Singh","Hindi","gym",5,40),
 A(["6y9_c5Qavhs"],"52 Bars","Karan Aujla","Punjabi","gym chill roadtrip",5,40),
 A(["1N0ZFQOHr-4"],"Main Na Bhoolunga - 1 - Sad","Lata Mangeshkar","Hindi","sad romantic throwback",3,45),
 A(["4aMLf4tqfGQ"],"Nan Adicha","Vijay Antony","Hindi","gym roadtrip",5,40),
@@ -3897,7 +3985,6 @@ A(["rTvXOqFZThU"],"Chala Jata Hoon","Kishore Kumar","Hindi","roadtrip throwback"
 A(["TPq1BKSXUF0"],"Dil Ko Karaar Aaya","Rajat Nagpal","Hindi","romantic sad",2,50),
 A(["h_W5YwadyRM"],"Taxi Taxi","A.R. Rahman","Hindi","gym roadtrip",5,40),
 A(["cUT8s0EBwzk"],"Kisi Raah Men Kisi Mod Par","Lata Mangeshkar","Hindi","roadtrip romantic sad",3,45),
-A(["07UjanoLq_g"],"High Heels","Jaz Dhami","Hindi","party wedding roadtrip tv9",5,40),
 A(["Io_Z3HxgJGs"],"Jee Le Zaraa","Vishal Dadlani","Hindi","roadtrip romantic",3,45),
 A(["1Ju23vNIx40"],"Dholna","Sukhwinder Singh","Hindi","wedding romantic",4,40),
 A(["f7Bi52YfmBI"],"Enna Solla Pogirai","Shankar Mahadevan","Hindi","throwback romantic",3,45),
@@ -4417,9 +4504,7 @@ A(["lKSvy2jP1gc"],"KABHI NA KABHI","ADITYA NARAYAN","Hindi","sad chill",1,50),
 A(["_zZ_2rDuDtQ"],"Raftaarein","Vishal-Shekhar","Hindi","gym",5,40),
 A(["gfiNrXUgoUQ"],"Toh Dishoom","Raftaar","Hindi","gym throwback",5,40),
 A(["xdw5aWfg5-s"],"Malang","Siddharth Mahadevan","Hindi","gym roadtrip",5,40),
-A(["Dorfmg7buTE"],"BESABRIYAAN","ARMAAN MALIK","Hindi","gym roadtrip",5,40),
 A(["qoVARB96kuM"],"Destiny - Mann Atkeya","Shashwat Sachdev","Hindi","sad",1,50),
-A(["Kn2xniU1dJo"],"Let's Nacho","Nucleya","Hindi","party wedding romantic",5,40),
 A(["MgWdbR3oNNw"],"Aaluma Doluma","Anirudh Ravichander","Hindi","throwback chill",3,45),
 A(["7Hhg6bXOZnQ"],"Param Sundari","A.R. Rahman","Hindi","party wedding gym",5,40),
 A(["XU6wuDyTQ8k"],"Anbil Avan","A.R. Rahman","Hindi","wedding romantic",4,40),
@@ -4445,7 +4530,6 @@ A(["dAfRT-ui6Ns"],"Masstaani","B Praak","Hindi","throwback sad chill",3,45),
 A(["tZGPtLyB1Ms"],"Jaat Intro","Ajay Bhagta","Hindi","roadtrip",3,45),
 A(["VwK-CwlGSJs"],"Babli Badmaash","Anu Malik","Hindi","party gym",5,40),
 A(["YKYPp7QI8Rk"],"JUMME KI RAAT","Palak Muchhal","Hindi","party gym tv9",5,40),
-A(["UyB-JRZYWBI"],"Dhinka Chika","Amrita Kak","Hindi","party throwback tv9",5,40),
 A(["GLuEN24e3TA"],"CHAL CHAL MERE SANG","SUKHWINDER SINGH","Hindi","romantic sad throwback",3,45),
 A(["ITzFSB9367w"],"Indru Netru Naalai","Hiphop Tamizha","Hindi","sad chill",1,50),
 A(["mhi0Wz7oRBw"],"Beete Lamhe","Anirudh Ravichander","Hindi","sad chill",1,50),
@@ -4784,7 +4868,6 @@ A(["0CmzfoJuer0"],"ONE BOTTLE DOWN","LIL GOLU","Hindi","party roadtrip gym",5,40
 A(["Y5FmH0hO2ac"],"Achko Machko","Yo YO Honey Singh","Hindi","sad gym throwback",5,40),
 A(["yleXPEPJIgI"],"Millionaire","Yo Yo Honey Singh","Hindi","gym roadtrip",5,40),
 A(["jK3lXh-gvsc"],"Muqabla","Yash Narvekar","Hindi","party wedding gym",5,40),
-A(["qGHDQ0JrUy0"],"Illegal Weapon 2.0","Jasmine Sandlas","Hindi","party gym",5,40),
 A(["YEp76bA-6rA"],"Teri Baaton Mein Aisa Uljha Jiya Title Song","Raghav","Hindi","romantic party gym",5,40),
 A(["J5eEIGw8zNM"],"Sher Khul Gaye","Vishal-Sheykhar","Hindi","party gym",5,40),
 A(["S9yx4Q5ZCdY"],"Kudi Nu Nachne De","Vishal Dadlani","Hindi","party",5,40),
@@ -4801,7 +4884,6 @@ A(["gyt9Fwa_iJM"],"Kaattu Sirukki","A.R. Rahman","Hindi","romantic",2,50),
 A(["V_EvOaTlM8E"],"Kattipudi Kattipudida","Deva","Hindi","gym throwback",5,40),
 A(["D4sjVEoOpII"],"Control","Armaan Malik","Hindi","roadtrip throwback gym",5,40),
 A(["oq5XS6Afhfc"],"Main Agar Kahoon-Bol Do Na Zara","Armaan Malik","Hindi","throwback chill",3,45),
-A(["lIAo8HFnlq0"],"Kamariya","Lijo George","Hindi","party",5,40),
 A(["BnsX0iMrSlk"],"Is Qadar","Tulsi Kumar","Hindi","throwback romantic",3,45),
 A(["dmrep2iOi3I"],"BEKHUDI","DARSHAN RAVAL","Hindi","sad chill",1,50),
 A(["LTAWQU2MvYg"],"Baarishon Mein","Darshan Raval","Hindi","sad throwback roadtrip",3,45),
@@ -5227,20 +5309,15 @@ A(["53k7jl4p2Y0"],"Dress Match","Deep Jandu","Punjabi","wedding chill",4,40),
 A(["jeygY7mQ3CQ"],"Aa Giya Ni Ohi Billo Time","Deep Jandu","Punjabi","sad",1,50),
 A(["IkAGOmbEkak"],"Hadd","Deep Jandu","Punjabi","roadtrip sad throwback",3,45),
 A(["ruRHmXGCpAE"],"Bandook Meri Laila","Ash King","Hindi","party",5,40),
-A(["qafDbOHOztk"],"Jimmy Jimmy Jimmy Aaja","Parvati Khan","Hindi","party wedding",5,40),
 A(["Y9TRNVeaK7o"],"Daaru Party","Millind Gaba","Hindi","party wedding tv9",5,40),
 A(["-0YEJbeTXEk"],"Laila Main Laila","Pawni Pandey","Hindi","chill tv9",1,50),
-A(["2aL2FgTbarI"],"Punjabi Wedding Song","Vishal","Hindi","wedding party tv9",5,40),
 A(["Rzs4UL7_VWM"],"EK LADKI CHAHIYE","SONU NIGAM","Hindi","wedding",4,40),
 A(["4iwTqEW5_PU"],"Mehndi","Diljit Dosanjh","Hindi","wedding",4,40),
 A(["7Iqe_yCYwvM"],"Raanjhan","Parampara Tandon","Hindi","wedding",4,40),
-A(["14tCx65hmXQ"],"Ainvayi Ainvayi","Salim Merchant","Hindi","wedding gym party tv9",5,40),
 A(["5lKv7kdzBZs"],"HANGOVER","Meet Bros Anjjan","Hindi","romantic chill tv9",2,50),
 A(["Qc0ZoCb3k78"],"Shikwa Nahin Kisi Se","Kumar Sanu","Hindi","sad",1,50),
-A(["_r8k7tXvDuQ"],"Ziddi Dil","Vishal Dadlani","Hindi","gym",5,40),
 A(["Kr-EN-wD2hU"],"O Sikander","Kailash Kher","Hindi","gym",5,40),
 A(["Hm5unW2W01E"],"Tiranga","B Praak","Hindi","gym",5,40),
-A(["FCRUrHJW468"],"SAFARNAMA","Lucky Ali","Hindi","roadtrip",3,45),
 A(["pYnZy7Zv8gU"],"Itna Na Mujhse Tu Pyar Badha","Talat Mahmood","Hindi","throwback chill",3,45),
 A(["39fdxGmYfvg"],"Gulabi Aankhen","Sanam","Hindi","throwback",3,45),
 A(["724BgFjKM08"],"Doobey","OAFF","Hindi","chill roadtrip",3,45),
@@ -5253,7 +5330,6 @@ A(["GJ4vD3guc7U"],"Jhol","Maanu","Hindi","chill",1,50),
 A(["cBLNAFozsBg"],"Dil Na Jaaneya","Arijit Singh","Hindi","chill roadtrip",3,45),
 A(["Mc1MZkvMvCk"],"Dooron Dooron - Unplugged","Paresh Pahuja","Hindi","chill",1,50),
 A(["BOo2jy21jTU"],"Phir Mohabbat","Arijit Singh","Hindi","sad throwback",3,45),
-A(["Kf781IbMQXk"],"Qaafirana","Arijit Singh","Hindi","chill",1,50),
 A(["w0pbdkrRRJM"],"Tere Ishk Mein","A.R. Rahman","Hindi","throwback sad",3,45),
 A(["HWy8xvzPyPE"],"Sooiyan","Arijit Singh","Hindi","roadtrip",3,45),
 A(["yZ9eU4sutmo"],"WAT WAT WAT","Arijit Singh","Hindi","roadtrip",3,45),
@@ -5325,7 +5401,6 @@ A(["0mnB31dGni4"],"Dil Ke Jharokhe Mein","Mohammed Rafi","Hindi","sad throwback"
 A(["6ibg5gvp5Mw"],"YE MEHADI KE BOOTE","UDIT NARAYAN","Hindi","throwback",3,45),
 A(["NWMAYw7BYlM"],"Dil Mein Dard Sa","Udit Narayan","Hindi","romantic chill",2,50),
 A(["U1WDZpmf7Uw"],"PALKEIN UTHAKE DEKHIYE","UDIT NARAYAN","Hindi","romantic",2,50),
-A(["-7shFTSqU1g"],"Jaane Kyon Log Pyar","Udit Narayan","Hindi","roadtrip chill",3,45),
 A(["QWAvkPACW7g"],"Aap Ka Aana Dil Dhadkana","Kumar Sanu","Hindi","gym",5,40),
 A(["z0RTCm4lwIA"],"Tum Se Shiqayat","Alka Yagnik","Hindi","sad",1,50),
 A(["abunO8VHddM"],"Meri Tarah Tum Bhi","Alka Yagnik","Hindi","romantic chill",2,50),
@@ -5362,7 +5437,6 @@ A(["I4Nia1KyEgA"],"Aisa Kyun Maa","Sunidhi Chauhan","Hindi","sad",1,50),
 A(["fC_ZkHc4jn0"],"Jeena Marna","Shaan","Hindi","roadtrip",3,45),
 A(["-xmi5CBm_Jw"],"ISHQ SAMUNDAR","SUNIDHI CHAUHAN","Hindi","throwback",3,45),
 A(["vsF287hPpBE"],"Pari Hoon Main","Sunidhi Chauhan","Hindi","throwback chill",3,45),
-A(["Mxx-Yu9lX-w"],"Desi Beat","Mika Singh  Amrita Kak","Hindi","party",5,40),
 A(["5rVYIMAhKyM"],"440 Volt","Vishal and Sheykhar","Hindi","party tv9",5,40),
 A(["AZiR-fWN_a0"],"Jaatta Ka Chhora","Mika Singh","Hindi","sad gym",5,40),
 A(["alUup0PSp3M"],"Billo Chala Mangdi","Mika Singh","Hindi","roadtrip throwback",3,45),
@@ -6293,7 +6367,6 @@ A(["073BbCkbyPU"],"Manma Emotion Jaage","Pritam","Hindi","gym tv9",5,40),
 A(["nPPk9Xi7KWw"],"BOSS","MEET BROS ANJJAN","Hindi","gym",5,40),
 A(["C_mTmL-Omhs"],"Main Heroine Hoon","Salim-Sulaiman","Hindi","gym",5,40),
 A(["vL14wk2cj6U"],"Ik Vaari Aa","Arijit Singh","Hindi","roadtrip tv9",3,45),
-A(["gZL0pXq8c2s"],"SOORAJ DOOBA HAIN","ARIJIT SINGH","Hindi","roadtrip tv9",3,45),
 A(["f419vqAt8PU"],"Ishq","Faheem Abdullah","Hindi","chill",1,50),
 A(["EQxEms7gnqs"],"Shayad","Pritam","Hindi","chill",1,50),
 A(["YhLImpXqE-M"],"Tum Ho Toh - Acoustic","Vishal Mishra","Hindi","chill",1,50),
@@ -6332,7 +6405,6 @@ A(["ig0IqOuWD90"],"WOH","IKKA","Hindi","sad",1,50),
 A(["r_SFe3yWv8w"],"Banger","Badshah","Hindi","gym",5,40),
 A(["AyEQFWIZsUM"],"Bad Boy","Badshah","Hindi","gym",5,40),
 A(["9r_FMcnk2Pg"],"2 MANY GIRLS","FAZILPURIAI","Hindi","throwback",3,45),
-A(["2mf44RpES6w"],"Tamma Tamma Again","Bappi Lahiri","Hindi","throwback party tv9",5,40),
 A(["cLmuFFuy3pY"],"Driving Slow","Badshah","Hindi","chill",1,50),
 A(["fk1v84z_Bj4"],"Awaara","Badshah","Hindi","chill",1,50),
 A(["kWGljtoasik"],"Slow Slow","Badshah","Hindi","chill",1,50),
@@ -6341,7 +6413,6 @@ A(["burT220N6S4"],"Ae Dilla Marjaaniyaan","Pritam","Hindi","sad",1,50),
 A(["v6CHljsD-Hc"],"12 Ladke","Tony Kakkar","Hindi","gym",5,40),
 A(["aKYnzjtVEpU"],"Balenciaga","Tony Kakkar","Hindi","gym",5,40),
 A(["7sfYujxyOys"],"Lamborghini","Neha Kakkar","Hindi","gym",5,40),
-A(["JXZHzxusjPk"],"The Hook Up Song","Vishal-Shekhar","Hindi","gym",5,40),
 A(["MyZdgoosLLg"],"Kabira-Naina","Neha Kakkar","Hindi","roadtrip",3,45),
 A(["5h9d5G93qNA"],"High Rated Gabru-Ban Ja Rani","Neha Kakkar","Hindi","throwback",3,45),
 A(["0qtxkvxlPXE"],"Manali Trance","Yo Yo Honey Singh","Hindi","throwback",3,45),
@@ -6358,8 +6429,6 @@ A(["wjX57G5qATE"],"Yaariyaan","Pritam","Hindi","sad",1,50),
 A(["fvjDz2lrrMY"],"Tu Hi Toh Hai","Pritam","Hindi","gym",5,40),
 A(["DWLk8otVgRQ"],"Jaane Kya","Pritam","Hindi","throwback",3,45),
 A(["ZzVyBV9cAXY"],"Kahani","Pritam","Hindi","chill",1,50),
-A(["qOsckoG43Vs"],"Twist","Pritam","Hindi","party tv9",5,40),
-A(["DfKZFk32Vmg"],"Jhumritalaiyya","Pritam","Hindi","chill",1,50),
 A(["Oy4p4wr0eKU"],"Kudmayi","Pritam","Hindi","chill",1,50),
 A(["FHRS12f-6vk"],"Dil","Pritam","Hindi","chill",1,50),
 A(["l28HHQGH4Tk"],"Sang Hoon Tere","Pritam","Hindi","chill",1,50),
@@ -6430,7 +6499,6 @@ A(["H0hLPH-t9Ug"],"Oru Kili Oru Kili","Satish Chakravarthy","Hindi","chill",1,50
 A(["p0MYCbAZaws"],"Sadha Ninna Kannali","V. Harikrishna","Hindi","wedding",4,40),
 A(["Vvpy0k78VCQ"],"Tumpe Hi Pyaar Aagaya","Sonu Nigam","Hindi","wedding",4,40),
 A(["3LhfGIWEpmM"],"Rab Rakha","Sonu Nigam  Shreya Ghoshal  Salim Merchant  Shraddha Pandit","Hindi","wedding",4,40),
-A(["ELZYwzTPUw4"],"TUMSE MILKE DIL KA","SONU NIGAM","Hindi","wedding",4,40),
 A(["LQNoGvkcRCk"],"Jeene Ke Hain Chaar Din","Sonu Nigam","Hindi","romantic",2,50),
 A(["5jhJEg7JOa4"],"Tu","Sonu Nigam","Hindi","romantic",2,50),
 A(["6DKja1WRJ1k"],"U.P Wala Thumka","Sonu Nigam","Hindi","party",5,40),
@@ -6456,13 +6524,11 @@ A(["RTWhH9tF7uY"],"Just Love Me - Main Akela","Sonu Nigam","Hindi","chill",1,50)
 A(["fLyxQP3uQKQ"],"JAL JAL KE DHUAN","Pritam","Hindi","chill",1,50),
 A(["TiGgOmRBap4"],"Main Ki Karaan?","Pritam","Hindi","chill",1,50),
 A(["RwU8-_SBN24"],"Halka Halka","Shreya Ghoshal","Hindi","chill",1,50),
-A(["CkHw1q7blWQ"],"Jahan Teri Yeh Nazar Hai","Kishore Kumar","Hindi","romantic",2,50),
 A(["_pt-CVFipdg"],"Gore Rang Pe Itna Gumaan Na Kar","Kishore Kumar","Hindi","romantic",2,50),
 A(["Zrd4x9qcLME"],"Aa Chal Ke Tujhe","Kishore Kumar","Hindi","wedding",4,40),
 A(["nQLH9arIUDA"],"Saji Nahin Barat To Kya","Kishore Kumar","Hindi","wedding",4,40),
 A(["m_2MucLRVjc"],"Kaaran Na Jane Koi","Kishore Kumar","Hindi","wedding",4,40),
 A(["50PwlTaNx5c"],"Aisa Kabhie Hua Nahin","Kishore Kumar","Hindi","wedding",4,40),
-A(["KSKd4vIj0xk"],"Bachna Ae Hasinon Lo Main Aa Gaya","Kishore Kumar","Hindi","wedding",4,40),
 A(["_R-am90uCh0"],"Roop Tera Mastana","Kishore Kumar","Hindi","wedding",4,40),
 A(["lQ6z8fQDhLU"],"Isse Pahle Ke Yaad Tu Aayee","Kishore Kumar","Hindi","sad",1,50),
 A(["l012qlpA7kw"],"Ghunghroo Ki Tarah Bajta Hi Raha","Kishore Kumar","Hindi","sad",1,50),
@@ -6487,7 +6553,6 @@ A(["FdcyXjhmgp8"],"Bada Dukh Dina O Ramji","Lata Mangeshkar","Hindi","romantic",
 A(["w1UgWtuB7uM"],"Ae Hawa - Jhankar Beats","Lata Mangeshkar","Hindi","romantic",2,50),
 A(["fdS4jWT_7vE"],"Rangeela Re","Lata Mangeshkar","Hindi","romantic",2,50),
 A(["msKDW4IFTUs"],"Pardesiyon Se Na Ankhiyan Milana - Jhankar Beats","Lata Mangeshkar","Hindi","romantic",2,50),
-A(["62ASKusrHsQ"],"Ho Pardesia","Lata Mangeshkar","Hindi","romantic",2,50),
 A(["EVtb3UOG53A"],"Yeh Galiyan Yeh Chaubara","Lata Mangeshkar","Hindi","wedding",4,40),
 A(["qPLBEp17eoc"],"Pankh Hote To Ud Aati","Lata Mangeshkar","Hindi","wedding",4,40),
 A(["ZITXJG5Gqq0"],"Nainon Mein Badra Chhaye","Lata Mangeshkar","Hindi","wedding",4,40),
@@ -6529,7 +6594,6 @@ A(["xMjlGq1rgls"],"Mujhse Juda Hokar","Lata Mangeshkar","Hindi","chill",1,50),
 A(["5D3iuE-b7aQ"],"Aye-dil-e-nadan","Lata Mangeshkar","Hindi","throwback",3,45),
 A(["Pdz0V0vqA4Y"],"Mera Saaya Saath Hoga","Lata Mangeshkar","Hindi","throwback",3,45),
 A(["9I5gcZ_e8xQ"],"Baharon Mera Jeevan Bhi Sanwaro","Lata Mangeshkar","Hindi","throwback",3,45),
-A(["xGj2dDzOBww"],"Badan Pe Sitare Lapete Huye","Mohammed Rafi","Hindi","romantic",2,50),
 A(["cZeK6cwOv1A"],"Salamat Rahe Dostana Hamara","Mohammed Rafi","Hindi","romantic",2,50),
 A(["I7y9JoP-uGA"],"Mujhe Duniyawalo Sharabi Na Samjho","Mohammed Rafi","Hindi","romantic",2,50),
 A(["FUBl_FrsdEs"],"Woh Hai Zara Khafa Khafa - Party Hits","Lata Mangeshkar","Hindi","romantic",2,50),
@@ -6703,7 +6767,6 @@ A(["kysjHHj5GQY"],"Rang Lageya","Mohit Chauhan","Hindi","gym",5,40),
 A(["Zf2RGKYAc-0"],"Teri Baari","Mohit Chauhan","Hindi","gym",5,40),
 A(["vsMBJdNS1WY"],"Is Jahaan Mein","Pritam","Hindi","gym",5,40),
 A(["YFpnOG6SxyA"],"Main Chala","Mohit Chauhan","Hindi","gym",5,40),
-A(["4g0QivOeup0"],"Khaabon Ke Parinday","Alyssa Mendonca  Mohit Chauhan","Hindi","roadtrip tv9",3,45),
 A(["WYZkVlR9z2s"],"Ishq Mastana","A. R. Rahman","Hindi","roadtrip",3,45),
 A(["YgLCRIH3GZk"],"KUCHH KHAAS","MOHIT CHAUHAN","Hindi","throwback",3,45),
 A(["XNb7asUbIRo"],"Pehli Nazar Mein","Mohit Chauhan","Hindi","chill",1,50),
@@ -6714,7 +6777,6 @@ A(["O25OzPNB00A"],"Raah Dikha De","Mohit Chauhan","Hindi","chill",1,50),
 A(["lcvWIGzQX_o"],"Chali Aayee","KK","Hindi","throwback",3,45),
 A(["WT1qB8SKi2s"],"Teri Yaad\u2026Yaad","KK","Hindi","throwback",3,45),
 A(["dOxU0EX-vgk"],"Dil Tod Ke","KK","Hindi","chill",1,50),
-A(["gOvkROOMhzs"],"Shut Up & Bounce","Vishal","Hindi","party",5,40),
 A(["UkGRxBaRDNI"],"MEHBOOBA","AMITABH BACHCHAN","Hindi","wedding",4,40),
 A(["O-T3J9VKudQ"],"Surili Akhiyon Wale","Sajid Wajid","Hindi","romantic",2,50),
 A(["hSq-9Wru1gs"],"Voh Tere Mere Ishq Ka","Sunidhi Chauhan","Hindi","sad",1,50),
@@ -6740,7 +6802,6 @@ A(["-s4wcxCWDXo"],"Kaun Mera","Sunidhi Chauhan","Hindi","chill",1,50),
 A(["FztUC-E1NRg"],"Ve Tu","Sunidhi Chauhan","Hindi","chill",1,50),
 A(["2Kqrs38vHfQ"],"Mere Sang","Sunidhi Chauhan","Hindi","chill",1,50),
 A(["PRjobLJLY0g"],"Ghar Aao Na","Salim-Sulaiman","Hindi","chill",1,50),
-A(["9MaV5vwzxTQ"],"HEER TOH BADI SAD HAI","Mika Singh","Hindi","sad tv9",1,50),
 A(["y8vPVU60_Jk"],"Pachtaoge","Mika Singh","Hindi","sad",1,50),
 A(["rA5NLzYaGdw"],"Beda Paar","Mika Singh","Hindi","gym",5,40),
 A(["l5fWlqakUbc"],"Gaddi Moudan Ge","Mika Singh","Hindi","roadtrip",3,45),
@@ -6800,7 +6861,6 @@ A(["9FhGG7HLXiM"],"KAHAN JAYE KOI","SHANKAR MAHADEVAN","Hindi","sad",1,50),
 A(["5abEJ53Y9A0"],"O Deva Neenilli ft. Vishnuvardan, Ramesh, Gurlin Chopra","Shankar Mahadevan,Deva,Aadarsha","Hindi","sad",1,50),
 A(["DUItjwsievk"],"Reham O Karam","Shankar Ehsaan Loy","Hindi","sad",1,50),
 A(["kqOHdJqrH7U"],"Kannamochi Ray Ray","Shankar Mahadevan","Hindi","sad",1,50),
-A(["DGTlOQLQApw"],"Aaj Kal Zindagi","Shankar Ehsaan Loy","Hindi","sad tv9",1,50),
 A(["A39M6u2_B0k"],"Sandakozhi","Shankar Mahadevan","Hindi","sad",1,50),
 A(["NMc6QVf7d0k"],"DHOOP KE SIKKE","SHANKAR MAHADEVAN","Hindi","sad",1,50),
 A(["sBWKY7TDvOM"],"Soorma Anthem","Shankar Ehsaan Loy","Hindi","gym",5,40),
@@ -6878,7 +6938,6 @@ A(["Bj-ajrkekaE"],"Pinjra","Arpit Mehta","Hindi","sad",1,50),
 A(["_lhrQBav3mM"],"Azaad Hai Tu","Arijit Singh","Hindi","sad",1,50),
 A(["zz-KzWCLDo8"],"Karle Trip","Amit Trivedi","Hindi","roadtrip",3,45),
 A(["I92X61i3_Rw"],"Ghoome Jaaye Re","Siddharth Amit Bhavsar","Hindi","roadtrip",3,45),
-A(["8r28fYHs7-U"],"JUGNI","AMIT TRIVEDI","Hindi","roadtrip",3,45),
 A(["NDFaqnuKcXY"],"Ek Lau","Amit Trivedi","Hindi","throwback",3,45),
 A(["Ye2wn4a_Q0I"],"Ajnabi","Amit Trivedi","Hindi","throwback",3,45),
 A(["PyjMeAFhrXc"],"Chale Hai","Amit Trivedi","Hindi","throwback",3,45),
@@ -9241,7 +9300,6 @@ A(["sNXfMmxOPTM"],"Shahar Gia Mein","Kamal Heer","Punjabi","roadtrip",3,45),
 A(["t6_4b8wOR_I"],"Yeh Kaise Yaaranen","Kamal Heer","Punjabi","roadtrip",3,45),
 A(["cgwPAZNQ6fo"],"Ganga Kinare","Hansraj Raghuwanshi","Punjabi","roadtrip",3,45),
 A(["SzvYmWuxUZI"],"Charkhe Di Mithi Mithi Kook","Master Sleem","Punjabi","party",5,40),
-A(["7s-uPDOEV-g"],"Aahun Aahun","Pritam","Punjabi","party tv9",5,40),
 A(["p71J9smfVPU"],"Humka Peeni Hai","Wajid  Master Saleem  Shabaab Sabri","Punjabi","party",5,40),
 A(["yJ58GCFb9p8"],"Bhole Di Baraat","Master Saleem","Punjabi","romantic",2,50),
 A(["43nuTAlvmgM"],"Dhol Jageero Da","Master Saleem","Punjabi","party",5,40),
@@ -9733,7 +9791,6 @@ A(["VZ5N1KHvUzY"],"Woh Kisi Aur Kisi Aur Se Milke","Agam Kumar Nigam","Hindi","s
 A(["OhNCUgJXgK0"],"Hass Hass","Diljit Dosanjh","Punjabi","party roadtrip",5,40),
 A(["w7Us7dFl4QE"],"Ranjha","Diljit Dosanjh","Punjabi","romantic",2,50),
 A(["5LbbuqPSDIc"],"Kudi Punjabi Returns","Rama","Punjabi","party wedding",5,40),
-A(["AYyDX8DFmy0"],"SONI DE NAKHRE","WAJID","Punjabi","party throwback",5,40),
 A(["-RQ4Xhp_vz4"],"Main Tainu Yaad Aawanga","Asa Singh Mastana","Punjabi","throwback",3,45),
 A(["HxkZsGz4pzE"],"Botlan","Veer Davinder","Punjabi","throwback",3,45),
 A(["Vftogf8pxcg"],"Nattian","Dharampreet","Punjabi","throwback",3,45),
@@ -16014,6 +16071,23 @@ const toggle=(set,v)=>set.has(v)?set.delete(v):set.add(v);
 /* the styles that suit each language best, strongest first */
 const BEST={"Hindi":["party","romantic","wedding"],"Punjabi":["party","wedding","gym"],"Haryanvi":["party","gym","roadtrip"],"Bhojpuri":["party","wedding","roadtrip"],"Tamil":["party","romantic","gym"],"Telugu":["party","gym","romantic"],"Marathi":["wedding","party","romantic"],"Garba / Gujarati":["party","wedding","throwback"],"English":["party","chill","roadtrip"]};
 const bestKinds=langs=>{const sc={};(langs.size?[...langs]:["Hindi","English"]).forEach(l=>(BEST[l]||[]).forEach((k,i)=>sc[k]=(sc[k]||0)+3-i));return Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])};
+/* Best match: what goes well with the things already picked. It updates with every pick.
+   Languages by what plays well together in one room, genres by language and by the genres picked, artists by how many songs (and how many famous ones) they have in exactly this combination. */
+const LPAIR={"Hindi":["Punjabi","English"],"Punjabi":["Hindi","Haryanvi"],"Haryanvi":["Punjabi","Hindi"],"Bhojpuri":["Hindi","Haryanvi"],"Tamil":["Telugu","English"],"Telugu":["Tamil","Hindi"],"Marathi":["Hindi","Garba / Gujarati"],"Garba / Gujarati":["Hindi","Marathi"],"English":["Hindi","Punjabi"]},
+ KPAIR={party:["tv9","wedding","og00"],wedding:["party","romantic"],romantic:["chill","sad"],sad:["romantic","chill"],gym:["party","techno"],roadtrip:["chill","throwback"],throwback:["og90","romantic"],chill:["romantic","roadtrip"],og00:["tv9","party"],og90:["romantic","throwback"],tv9:["party","og00"],techno:["gym","party"]},
+ kName=k=>KINDS.find(x=>x[0]===k)[1],join2=a=>a.length>2?a.slice(0,2).join(" + ")+" + more":a.join(" + ");
+const bestOf=(sc,skip,n)=>Object.entries(sc).filter(([k])=>!skip.has(k)).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
+function langMatch(langs){const have=LANGS.map(l=>[l,all().filter(s=>s.lang===l).length]).filter(x=>x[1]);
+ if(!langs.size)return{set:have.sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]),why:"Most songs"};
+ const sc={};langs.forEach(l=>(LPAIR[l]||[]).forEach((k,i)=>{if(have.some(x=>x[0]===k))sc[k]=(sc[k]||0)+2-i}));return{set:bestOf(sc,langs,2),why:"Best with "+join2([...langs])}}
+function kindMatch(langs,kinds){if(!kinds.size)return{set:bestKinds(langs),why:"Best match"};
+ const sc={};kinds.forEach(k=>(KPAIR[k]||[]).forEach((x,i)=>{if(eraOk(x,langs))sc[x]=(sc[x]||0)+3-i}));bestKinds(langs).forEach((k,i)=>{if(sc[k])sc[k]+=.9-i*.3});return{set:bestOf(sc,kinds,2),why:"Goes with "+join2([...kinds].map(kName))}}
+function artMatch(langs,kinds,picked,n=10){const inn=all().filter(s=>(!langs.size||langs.has(s.lang)||s.lang===TH&&kinds.has("techno"))&&(!kinds.size||s.kinds.some(k=>kinds.has(k)))),tk=Object.keys(TOPR).filter(k=>kinds.has(k)),c={},tot={},sc={};
+ inn.forEach(s=>{const as=artistsOf(s),fam=tk.some(k=>TOPR[k].has(s.id[0])),duo=as.some(a=>picked.has(a));as.forEach(a=>{const o=c[a]||(c[a]={n:0,f:0,d:0});o.n++;if(fam)o.f++;if(duo)o.d++})});
+ SONGS.forEach(s=>artistsOf(s).forEach(a=>{if(c[a])tot[a]=(tot[a]||0)+1}));
+ for(const a in c){const o=c[a];if(o.n<3)continue;sc[a]=(o.n+o.f*5+o.d*4)*(.45+Math.min(1,o.n/(tot[a]||o.n)))}
+ const u=new Set();return bestOf(sc,picked,n+6).filter(a=>!u.has(a.toLowerCase())&&u.add(a.toLowerCase())).slice(0,n)}
+function mark(c,why){c.classList.toggle("best",!!why);let b=c.querySelector(".bt");if(!why)return b&&b.remove();if(!b){b=document.createElement("i");b.className="bt";c.append(b)}b.textContent=why}
 function card(b,s,pressed,fn){const c=document.createElement("button");c.className="card";c.setAttribute("aria-pressed",pressed);c.innerHTML="<b></b><span></span>";c.firstChild.textContent=b;c.lastChild.textContent=s;c.onclick=()=>{fn();c.setAttribute("aria-pressed",!(c.getAttribute("aria-pressed")==="true"))};return c}
 
 
@@ -16038,8 +16112,9 @@ function gate(hit){
 /* keep "Pro DJ zone" clear of the fixed Back button at any window width */
 function fitPro(){const p=$("proBtn"),s=$("s0");if(s.hidden||innerWidth<1000)return;s.style.setProperty("--backgap","0px");const g=p.getBoundingClientRect(),b=$("toHome").getBoundingClientRect();if(g.bottom>b.top&&g.top<b.bottom&&g.right>b.left-14)s.style.setProperty("--backgap",Math.ceil(g.right-b.left+14)+"px")}
 addEventListener("resize",fitPro);
+function markLangs(){const m=langMatch(ans.lang);[...$("langs").children].forEach(c=>mark(c,m.set.includes(c.dataset.l)?m.why:""))}
 function page0(){ans.surprise=false;
- $("langs").replaceChildren(...LANGS.map(l=>{const n=all().filter(s=>s.lang===l).length;if(!n)return"";return card(l,"∞ Endless songs",ans.lang.has(l),()=>toggle(ans.lang,l))}).filter(Boolean));
+ $("langs").replaceChildren(...LANGS.map(l=>{const n=all().filter(s=>s.lang===l).length;if(!n)return"";const c=card(l,"∞ Endless songs",ans.lang.has(l),()=>{toggle(ans.lang,l);markLangs()});c.dataset.l=l;return c}).filter(Boolean));markLangs();
  const sh=ans.mode==="shaadi";$("langH").textContent=ans.seasonal?"Which languages for "+LOOK_NAMES[ans.seasonal]+" songs?":sh?"Which languages for the shaadi?":"What are we playing?";$("langSub").textContent=sh?"Step 1 of 5. Pick every language the families want, then choose the function next.":(ans.seasonal?"Only "+LOOK_NAMES[ans.seasonal]+" songs play, no genres. Pick at least one language.":"Pick at least one language. You can pick more than one.");
  $("langNote").textContent="Coming soon: Rajasthani, Kannada, Malayalam. Add your own songs on the set page.";
 
@@ -16053,22 +16128,22 @@ function page1(){
  const refresh=()=>{[...fnG.children].forEach((c,i)=>c.setAttribute("aria-pressed",ans.fn===OCC[i].k));applyTheme(themeNow(),ans.mode!=="shaadi")};
  OCC.forEach(o=>{const c=card(o.l,o.d,ans.fn===o.k,()=>{ans.fn=ans.fn===o.k?null:o.k;refresh()});c.classList.add("fn");c.style.setProperty("--fc",THEMES[o.k][1]);
   c.onclick=()=>{ans.fn=ans.fn===o.k?null:o.k;refresh()};fnG.append(c)});
- const bestSet=ans.lang.size||!ans.seasonal?bestKinds(ans.lang):[];
  eraOn().forEach(k=>{if(!eraOk(k,ans.lang))ans.kind.delete(k)});
  KINDS.filter(x=>eraOk(x[0],ans.lang)).forEach(([k,label])=>{
   const c=card(label,ERA[k]?ERA[k].d:k==="techno"?"Bass. Sweat. Repeat.":"∞ Endless",ans.kind.has(k),()=>{});
   c.style.setProperty("--fc",THEMES[k][1]);
-  if(bestSet.includes(k)){c.classList.add("best");c.insertAdjacentHTML("beforeend",'<i class="bt">Best match</i>')}
+  c.dataset.k=k;
   if(KI[k]){c.classList.add("kc");c.insertAdjacentHTML("beforeend",KI[k])}
   if(k==="sad"){c.classList.add("sad");
    c.insertAdjacentHTML("beforeend",`<svg class="bh" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="40"/><g class="hl"><path d="M50 20 C46 13 38 8 29 8 C17 8 6 18 6 32 C6 50 20 68 50 90 L53 74 L43 60 L54 46 L44 34 Z"/></g><g class="hr"><path d="M50 20 C54 13 62 8 71 8 C83 8 94 18 94 32 C94 50 80 68 50 90 L53 74 L43 60 L54 46 L44 34 Z"/></g><path class="hf" d="M50 90 C20 68 6 50 6 32 C6 18 17 8 29 8 C38 8 46 13 50 20 C54 13 62 8 71 8 C83 8 94 18 94 32 C94 50 80 68 50 90 Z"/></svg>`);
    const lab=c.firstChild,heal=()=>{lab.textContent="Heal your heart";c.classList.add("healing")},back=()=>{lab.textContent=label;c.classList.remove("healing")};
    c.addEventListener("pointerenter",heal);c.addEventListener("pointerleave",back);c.addEventListener("focus",heal);c.addEventListener("blur",back)}
-  c.onclick=()=>{toggle(ans.kind,k);ans.last=k;if(k==="techno"&&ans.kind.has(k))loadTechno().catch(()=>{});c.setAttribute("aria-pressed",ans.kind.has(k));applyTheme(themeNow(),true)};kG.append(c)});
+  c.onclick=()=>{toggle(ans.kind,k);ans.last=k;if(k==="techno"&&ans.kind.has(k))loadTechno().catch(()=>{});c.setAttribute("aria-pressed",ans.kind.has(k));markKinds();applyTheme(themeNow(),true)};kG.append(c)});
+ const langs=ans.lang.size?[...ans.lang].join(" + "):"All languages";
+ const markKinds=()=>{const m=kindMatch(ans.lang,ans.kind);[...kG.children].forEach(c=>mark(c,m.set.includes(c.dataset.k)?m.why:""));if(ans.mode!=="shaadi")$("kindSub").textContent=ans.kind.size?langs+" + "+[...ans.kind].map(kName).join(" + ")+"."+(m.set.length?" Goes well with it: "+m.set.map(kName).join(", ")+".":""):langs+". Best with it: "+m.set.map(kName).join(", ")+". Pick at least one."};
  const sh=ans.mode==="shaadi";root.append(sh?fnG:kG);$("occH").textContent=sh?"Which function?":"What's the occasion?";
  $("kinds").replaceChildren(root);gate();
- const langs=ans.lang.size?[...ans.lang].join(" + "):"All languages";
- $("kindSub").textContent=ans.mode==="shaadi"?"Pick the function. Songs come in every language.":langs+". Best with it: "+bestSet.map(k=>KINDS.find(x=>x[0]===k)[1]).join(", ")+". Pick at least one.";
+ if(sh)$("kindSub").textContent="Pick the function. Songs come in every language.";else markKinds();
  applyTheme(themeNow());show(1);
 }
 function renderArts(){
@@ -16077,7 +16152,11 @@ function renderArts(){
  const have=Object.keys(map).sort((a,b)=>map[b]-map[a]||a.localeCompare(b));have.forEach(a=>seen.add(a.toLowerCase()));
  const extra=[];(ans.lang.size?[...ans.lang]:LANGS).forEach(l=>(ARTISTS[l]||"").split(",").filter(Boolean).forEach(a=>{if(!seen.has(a.toLowerCase())){seen.add(a.toLowerCase());extra.push(a)}}));
  ans.artist.forEach(a=>{if(!seen.has(a.toLowerCase())){seen.add(a.toLowerCase());extra.push(a)}});
- const mk=(a,isNew)=>{const c=document.createElement("button");c.className="chip"+(isNew?" new":"");c.textContent=a;c.setAttribute("aria-pressed",ans.artist.has(a));c.onclick=()=>{toggle(ans.artist,a);c.setAttribute("aria-pressed",ans.artist.has(a))};return c};
+ /* the best artists for this language and genre come first with a star; picking one also stars the artists who sing with them. Nothing moves while tapping. */
+ const starNow=()=>new Set(artMatch(ans.lang,ans.kind,ans.artist)),st0=starNow(),front=new Set([...ans.artist,...st0]);if(!q){const pos=[...front];have.sort((a,b)=>(front.has(a)?pos.indexOf(a):1e6)-(front.has(b)?pos.indexOf(b):1e6))}
+ const restar=()=>{const s=starNow();[...$("arts").children].forEach(c=>c.classList.toggle("best",s.has(c.textContent)))};
+ {const w=[...ans.lang].concat([...ans.kind].map(kName),ans.fn?[occ().l]:[]).join(" + ");$("artBest").hidden=!st0.size;$("artBest").textContent="★ Best for "+(w||"this mix")+". Pick two or three for the best result."}
+ const mk=(a,isNew)=>{const c=document.createElement("button");c.className="chip"+(isNew?" new":"")+(st0.has(a)?" best":"");c.textContent=a;c.setAttribute("aria-pressed",ans.artist.has(a));c.onclick=()=>{toggle(ans.artist,a);c.setAttribute("aria-pressed",ans.artist.has(a));restar()};return c};
  const list=[...have.map(a=>[a,0]),...extra.map(a=>[a,1])].filter(([a])=>a.toLowerCase().includes(q));
  $("arts").replaceChildren(...list.map(([a,n])=>mk(a,n)));
  if(!list.length)$("arts").textContent="No artist with that name here. Press Enter to add them.";
@@ -16172,10 +16251,10 @@ function openWith(){const o=ans.mode==="shaadi"&&OPENER[ans.fn];if(!o||ans.artis
  queue=queue.filter(x=>wkey(x.t)!==o[0]);queue.unshift({...s,full:false,dead:false})}
 /* Famous songs first: Karan's lists of the best known sad and love songs lead those moods, in the languages picked. Every other song stays and follows after them.
    A new party always opens with them, unheard ones first; while it plays, the unheard ones come first, then the rest, so nothing repeats early. */
-const TOPS={"sad": "jglVv0JfZUc TAuR6aXULFA NUo8CKI34o4 -YT-PUXH_yI zV7pfxeh5dY 1nrKhy0z6JI FFtyFrei6ts o-9VdyXZKsQ q1uPPBJ2tcI 0QXHXqhKfUA zrsGCyX9WAc Gef1KePPRoI YAmSm4IXMlA WKv07mnKVEE PVDPkS4v8FQ Jkj8c3kvpBo vKITrWUNpjQ Ih24MPuvdhs _nJI4VcxF70 amWKXh9_EQE OnomKR46aP4 EUC7Phj7ngE bWNRmJMMVUg pq10eEUszSs CSxLkZ4VJaU JVVs-qR7IrU KjBYB_zFYUc FeXU_hfmQe4 92qjo_iBWwU g_4wE-jgFP8 D5VMLZjZ5iU CyTecJYollY aaHpT70bGoE rp1vkdsc4FM 8wRX93nSsOQ G49WWhvu2N0 PSn9mLj1Z7k POiLQ_nxScQ cgm10EKpF2A GAHlAcsLlJY 7jbqQi5XSP4 -xjhuuVXcF0 fAW7o94QwXg j4WUfUDn5hc swcCuuQKGJ4 AsLPGPs5iQk EEvIj7GhB6c tjsckg5t1k8 oeYgD5w3NQo E74V-X9AtAg t4J4-K-90Ok yyYpmJx8zuU ERiB-3wZaNw _TJZaE0FkKs YU2ZRXxWRxQ pJZiO24nYEc D49nMgP7Vzc eY34Z5OHUFI DrAHWIBAiVE hHZqggIcTDU WAe4nOOy3l4 98MGT9JStKk lU6L-v2n3bc eC5riDNidOg wFYj1XpqlmE 58VwkROgWGI Mf_0pDqZi50 KraIQ85y68s FSI1y2Ti5fA FAPuQDOasj4 8m1E-RF3Yz4 FK2d8GDac3A yqtGt2IjyKg tYTmGrUCjJ8 bovpxyXpY5o iTok4C0S7vk bdS6OoH1W2A aG7MaqtWxT8 g3wCsN5BsaU rXVot29Ez6Y zv-tbc4F818 1kcCk4YRJdo IgITZfS7L_8 cGNcjqXe87U 8pMiuAXNBf8 6NjEobhb0Qc ndU9kBk3UWI EkZGKGolYlI pv-Uio2sDBU _FWiJf2uuvM MbhRoTVxhZc 8PEqEh1lnNE 9sthJUHkzgI KtUZ9xTsCBM XA_uBJjutgc L0FzCiuTVEw Xz0fMH6ClKY mR2Ddymicow nqkzO3n2DVc pqBKTLnowdM 3R-q79a7n98 8ZLFwzPPk7Q I94fhjQ-U30 mb7-qmKLoe0 FS7fbMl-h10 waHJsPu_fmU _fmA1RoHbzA AqVIQ9ymvM8 OiqiOKyeO8A FYHKeHYlVA4 1q65CU2JoXg VOFm2oB8t98 70xrMgL395Y GpLj8f2CI00 BifUBP3gv5I 7ZgkN5lI904 B0p-iL_WbcA WxXbLnBq0n0 BDTee709trU wH_PMkcGoNs cG4ME1stMS4 lSPNH_rYKIg pnJriqNxpcc 4ZfATiCxsmw r-nqmWGidmk ZULyCk8MaKs lTzL4Sx8c-o Aokj-w3COw0 Jkwxxf1y4BQ SPK9W-vcBqo p8eD8PQcC8I M2CZaOwOeQo lOBmToX9gr8 i-EXgX279wU _eZnQzneuKs eA7V16oogFA Z_Pr3Z9jz8I AXv4iFF7Tss io9O4vpx4f4 68Xh6j__cSM xerLyYe2rR8 6q3NVJYAJdY Fi3GovijpWA ZqXoSU5_bNc D9zidy7SxPE DSMneXn238o c6cHxi2eLQ4 KgPoWxY1Fis s5gQRvZXRno pHBjkRtWDxg sRuqY4avjiQ z30aULXvV2w DBfEDGxjTnk Gmmc9nELKV0 SfkBPc3DNBI YY8AGoK9MsQ pcapMQmnGwc 5S4P14QX9Z4 cvufRrCg5f8 zLO8h-qApwU ENldwXBdkcQ Bx7MVDxR1S0 X8IscPbiceQ ywx4J0e7ZFY GbP0ba_Zf_E bbsLUe8FusI VATfbq_116I ZKn5o98Q4uQ nLpJq5wusV4 kr2F_HtQNPA gNDYha89m1U qVJFEJKOjQY mcwKE-1UOio WVCIoneRZ80 mp-8LUOHr0Q 0Y__pzCmLvk tg4TF8Si7I0 KcDXv-FU4dA WUiCqS8odMQ Z1wzLAgCsCE 9z6EEprP4rA bxgwVjW5SQE ApuUDU8cfmY odrhc32fiLo zS39p-lJBdA 5WIndyfT6ZQ 88jdRlGmypQ 5GRkGqfhw6Q T5hv0Fgi88s 0YT_qhlq-JY W0wgqdJIFOs P9lQYZh2aN4 8RKIkxIPdyo YjW-OB1S32s kbqLkWtNTpA", "romantic": "I94fhjQ-U30 1R8MGdgZDns Mf_0pDqZi50 gIMdl2q2x3E 8Gw7KYsYJPQ IYccJAezwYk Xz3iO93cOMw DsWmEF-NjWU piUHBTXsoiY ii9KLQoV78I 9bDYGM9AcEw P6eiJQZwZv0 YALvuUpY_b0 oeYgD5w3NQo fAW7o94QwXg swcCuuQKGJ4 AsLPGPs5iQk 9a26mBBK4jE u5DCgnh8S9M SRPvngN3Uws hMRIC-pT82Y 3M3o3Ak1qBY TLEPzT8jrUU cE4atI_v-Z0 b8VXFul_Tzs NUo8CKI34o4 NPC-9hYbkLE 1If9aw74Tj4 Des4vM1U7MA SPK9W-vcBqo p8eD8PQcC8I SDQdGibJ9mE Rg6OGGp7PhY MEjnFgMh3qE Vf5eUm0Jvz8 CrL3h1Bq0Iw i-EXgX279wU _eZnQzneuKs Z_Pr3Z9jz8I eA7V16oogFA 3QB_uvSY5OI VrIf8Rxssgc ykWgSGsZyeo SsrEMToEyJQ jbtF5YR6hNU AQ5qWopu_uU 2pBZQ927u40 5U5Ru0nTiUM jy-jA5erDEU FmMAkGeUl0w ejK-F8_NxYc BLNHOgy_HCI 2CAiycLVy7s C0S0PMpNybM IgITZfS7L_8 LPYutSWiG4c GlMExeJMAGs XPu9ZE4Onzc cGNcjqXe87U _RZwGzElnIs r7TVnh8DqBs ReRBW9hTSY0 cr4Tz4JEP40 iJtVLgLFtOw Fi3GovijpWA lVyc2564rDs 1NqkxdNQPtE ztyNRnWd7cc olabzVOyzt0 s_GR_TDK07I lel1CQF15Rw RjJZ0u63E-c Ih24MPuvdhs zqr0oqI_WPQ -N9-GPJ38PI WRUGxF2cQ8Q KLBtgOzNAgI pdSbXTiL7tI SW2C3ie0GDI 09EOWqaU-NI wScs3JNn8Lg x18b0D8sTwo 5DlJJbkXQe0 t5IzCyDZmes _deqdZmKzyg Kh49Zqa84IE tYqZK7bq5Bs NWDOrQ1hGBE usvVGXFIpTM VK71Gp0uvdQ 5Y6x1UHCpJk iAQcOfKO8CM JZnwa4HBysg cMOPAD7KrbM 9TwPZYt33tI opwZ_PJ-F_E 79Yc9gN3TPM 0l8qP_JvNOk 4LLMtAV_C4w zP9n2ZAS28Q aaYtQCmn_HQ tNc2coVC2aw Y5m3FAxatX4 -3KT1f7WZIo uWUyk6tzUv0 9cHq63r1vHQ YCwP7X42wfw 65-VQkyE72I iphTneTGXBQ pEeLw837Kjg amWKXh9_EQE UXJA-7mQUmc Dm6YRJHy64c CqS9O-6ok64 WKv07mnKVEE Pm0Ga7R-vrM 0HoQoPuNjAs 39BOqZO8xaM iY4x5QZcGZA FcZ0ybJmWdQ PVDPkS4v8FQ laDxzq2qEmI IUeMomykm60 8W-pRnIe7UM 2Y3Wsdq-MN8 UmPOgOI5B-Y L_11_TqiTFw Gg3Xz89Q2UU utU4laPPKls 3EL2iZPYn2U LmMzgIvIJCE z5guTJVx8Bw oUNlGdij-JI cgm10EKpF2A EDB5ybkPiFc LA4hGKsaGRE IClYb-89-Fw vmzbVgLShEw F8jufkW0SP8 q9a3HjLeSJM bvEWX3Q80-M pdZ7x_aaIqs ZaURV4XxdPI JkLwI5A8BzM wr2xFauvGys bdS6OoH1W2A 8PEqEh1lnNE aG7MaqtWxT8 P0YdL4p7aWc 1kcCk4YRJdo zv-tbc4F818 _yOrZ9dKAzI 6LU2MI7VPuc m7EdGlUYfQs 6uPC2W6Mh78 VzXPGIFDde8 FYHKeHYlVA4 LQzByGZHiQ8 mxi3ZvH_zew ooH9UqewI7A efO4TmRZn1E puA0dL13f_Q Mz2yP0A3t4o 5ZMH_SQEy9c 9CmAUpXtVFc"},TOPR=Object.fromEntries(Object.entries(TOPS).map(([k,v])=>[k,new Map(v.split(" ").map((id,i)=>[id,i]))]));
+const TOPS={"sad": "jglVv0JfZUc TAuR6aXULFA NUo8CKI34o4 -YT-PUXH_yI zV7pfxeh5dY 1nrKhy0z6JI FFtyFrei6ts o-9VdyXZKsQ q1uPPBJ2tcI 0QXHXqhKfUA zrsGCyX9WAc Gef1KePPRoI YAmSm4IXMlA WKv07mnKVEE PVDPkS4v8FQ Jkj8c3kvpBo vKITrWUNpjQ Ih24MPuvdhs _nJI4VcxF70 amWKXh9_EQE OnomKR46aP4 EUC7Phj7ngE bWNRmJMMVUg pq10eEUszSs CSxLkZ4VJaU JVVs-qR7IrU KjBYB_zFYUc FeXU_hfmQe4 92qjo_iBWwU g_4wE-jgFP8 D5VMLZjZ5iU CyTecJYollY aaHpT70bGoE rp1vkdsc4FM 8wRX93nSsOQ G49WWhvu2N0 PSn9mLj1Z7k POiLQ_nxScQ cgm10EKpF2A GAHlAcsLlJY 7jbqQi5XSP4 -xjhuuVXcF0 fAW7o94QwXg j4WUfUDn5hc swcCuuQKGJ4 AsLPGPs5iQk EEvIj7GhB6c tjsckg5t1k8 oeYgD5w3NQo E74V-X9AtAg t4J4-K-90Ok yyYpmJx8zuU ERiB-3wZaNw _TJZaE0FkKs YU2ZRXxWRxQ pJZiO24nYEc D49nMgP7Vzc eY34Z5OHUFI DrAHWIBAiVE hHZqggIcTDU WAe4nOOy3l4 98MGT9JStKk lU6L-v2n3bc eC5riDNidOg wFYj1XpqlmE 58VwkROgWGI Mf_0pDqZi50 KraIQ85y68s FSI1y2Ti5fA FAPuQDOasj4 8m1E-RF3Yz4 FK2d8GDac3A yqtGt2IjyKg tYTmGrUCjJ8 bovpxyXpY5o iTok4C0S7vk bdS6OoH1W2A aG7MaqtWxT8 g3wCsN5BsaU rXVot29Ez6Y zv-tbc4F818 1kcCk4YRJdo IgITZfS7L_8 cGNcjqXe87U 8pMiuAXNBf8 6NjEobhb0Qc ndU9kBk3UWI EkZGKGolYlI pv-Uio2sDBU _FWiJf2uuvM MbhRoTVxhZc 8PEqEh1lnNE 9sthJUHkzgI KtUZ9xTsCBM XA_uBJjutgc L0FzCiuTVEw Xz0fMH6ClKY mR2Ddymicow nqkzO3n2DVc pqBKTLnowdM 3R-q79a7n98 8ZLFwzPPk7Q I94fhjQ-U30 mb7-qmKLoe0 FS7fbMl-h10 waHJsPu_fmU _fmA1RoHbzA AqVIQ9ymvM8 OiqiOKyeO8A FYHKeHYlVA4 1q65CU2JoXg VOFm2oB8t98 70xrMgL395Y GpLj8f2CI00 BifUBP3gv5I 7ZgkN5lI904 B0p-iL_WbcA WxXbLnBq0n0 BDTee709trU wH_PMkcGoNs cG4ME1stMS4 lSPNH_rYKIg pnJriqNxpcc 4ZfATiCxsmw r-nqmWGidmk ZULyCk8MaKs lTzL4Sx8c-o Aokj-w3COw0 Jkwxxf1y4BQ SPK9W-vcBqo p8eD8PQcC8I M2CZaOwOeQo lOBmToX9gr8 i-EXgX279wU _eZnQzneuKs eA7V16oogFA Z_Pr3Z9jz8I AXv4iFF7Tss io9O4vpx4f4 68Xh6j__cSM xerLyYe2rR8 6q3NVJYAJdY Fi3GovijpWA ZqXoSU5_bNc D9zidy7SxPE DSMneXn238o c6cHxi2eLQ4 KgPoWxY1Fis s5gQRvZXRno pHBjkRtWDxg sRuqY4avjiQ z30aULXvV2w DBfEDGxjTnk Gmmc9nELKV0 SfkBPc3DNBI YY8AGoK9MsQ pcapMQmnGwc 5S4P14QX9Z4 cvufRrCg5f8 zLO8h-qApwU ENldwXBdkcQ Bx7MVDxR1S0 X8IscPbiceQ ywx4J0e7ZFY GbP0ba_Zf_E bbsLUe8FusI VATfbq_116I ZKn5o98Q4uQ nLpJq5wusV4 kr2F_HtQNPA gNDYha89m1U qVJFEJKOjQY mcwKE-1UOio WVCIoneRZ80 mp-8LUOHr0Q 0Y__pzCmLvk tg4TF8Si7I0 KcDXv-FU4dA WUiCqS8odMQ Z1wzLAgCsCE 9z6EEprP4rA bxgwVjW5SQE ApuUDU8cfmY odrhc32fiLo zS39p-lJBdA 5WIndyfT6ZQ 88jdRlGmypQ 5GRkGqfhw6Q T5hv0Fgi88s 0YT_qhlq-JY W0wgqdJIFOs P9lQYZh2aN4 8RKIkxIPdyo YjW-OB1S32s kbqLkWtNTpA", "romantic": "I94fhjQ-U30 1R8MGdgZDns Mf_0pDqZi50 gIMdl2q2x3E 8Gw7KYsYJPQ IYccJAezwYk Xz3iO93cOMw DsWmEF-NjWU piUHBTXsoiY ii9KLQoV78I 9bDYGM9AcEw P6eiJQZwZv0 YALvuUpY_b0 oeYgD5w3NQo fAW7o94QwXg swcCuuQKGJ4 AsLPGPs5iQk 9a26mBBK4jE u5DCgnh8S9M SRPvngN3Uws hMRIC-pT82Y 3M3o3Ak1qBY TLEPzT8jrUU cE4atI_v-Z0 b8VXFul_Tzs NUo8CKI34o4 NPC-9hYbkLE 1If9aw74Tj4 Des4vM1U7MA SPK9W-vcBqo p8eD8PQcC8I SDQdGibJ9mE Rg6OGGp7PhY MEjnFgMh3qE Vf5eUm0Jvz8 CrL3h1Bq0Iw i-EXgX279wU _eZnQzneuKs Z_Pr3Z9jz8I eA7V16oogFA 3QB_uvSY5OI VrIf8Rxssgc ykWgSGsZyeo SsrEMToEyJQ jbtF5YR6hNU AQ5qWopu_uU 2pBZQ927u40 5U5Ru0nTiUM jy-jA5erDEU FmMAkGeUl0w ejK-F8_NxYc BLNHOgy_HCI 2CAiycLVy7s C0S0PMpNybM IgITZfS7L_8 LPYutSWiG4c GlMExeJMAGs XPu9ZE4Onzc cGNcjqXe87U _RZwGzElnIs r7TVnh8DqBs ReRBW9hTSY0 cr4Tz4JEP40 iJtVLgLFtOw Fi3GovijpWA lVyc2564rDs 1NqkxdNQPtE ztyNRnWd7cc olabzVOyzt0 s_GR_TDK07I lel1CQF15Rw RjJZ0u63E-c Ih24MPuvdhs zqr0oqI_WPQ -N9-GPJ38PI WRUGxF2cQ8Q KLBtgOzNAgI pdSbXTiL7tI SW2C3ie0GDI 09EOWqaU-NI wScs3JNn8Lg x18b0D8sTwo 5DlJJbkXQe0 t5IzCyDZmes _deqdZmKzyg Kh49Zqa84IE tYqZK7bq5Bs NWDOrQ1hGBE usvVGXFIpTM VK71Gp0uvdQ 5Y6x1UHCpJk iAQcOfKO8CM JZnwa4HBysg cMOPAD7KrbM 9TwPZYt33tI opwZ_PJ-F_E 79Yc9gN3TPM 0l8qP_JvNOk 4LLMtAV_C4w zP9n2ZAS28Q aaYtQCmn_HQ tNc2coVC2aw Y5m3FAxatX4 -3KT1f7WZIo uWUyk6tzUv0 9cHq63r1vHQ YCwP7X42wfw 65-VQkyE72I iphTneTGXBQ pEeLw837Kjg amWKXh9_EQE UXJA-7mQUmc Dm6YRJHy64c CqS9O-6ok64 WKv07mnKVEE Pm0Ga7R-vrM 0HoQoPuNjAs 39BOqZO8xaM iY4x5QZcGZA FcZ0ybJmWdQ PVDPkS4v8FQ laDxzq2qEmI IUeMomykm60 8W-pRnIe7UM 2Y3Wsdq-MN8 UmPOgOI5B-Y L_11_TqiTFw Gg3Xz89Q2UU utU4laPPKls 3EL2iZPYn2U LmMzgIvIJCE z5guTJVx8Bw oUNlGdij-JI cgm10EKpF2A EDB5ybkPiFc LA4hGKsaGRE IClYb-89-Fw vmzbVgLShEw F8jufkW0SP8 q9a3HjLeSJM bvEWX3Q80-M pdZ7x_aaIqs ZaURV4XxdPI JkLwI5A8BzM wr2xFauvGys bdS6OoH1W2A 8PEqEh1lnNE aG7MaqtWxT8 P0YdL4p7aWc 1kcCk4YRJdo zv-tbc4F818 _yOrZ9dKAzI 6LU2MI7VPuc m7EdGlUYfQs 6uPC2W6Mh78 VzXPGIFDde8 FYHKeHYlVA4 LQzByGZHiQ8 mxi3ZvH_zew ooH9UqewI7A efO4TmRZn1E puA0dL13f_Q Mz2yP0A3t4o 5ZMH_SQEy9c 9CmAUpXtVFc", "chill": "lSPNH_rYKIg FCRUrHJW468 4g0QivOeup0 HP5NlU4TDYg nBcKS3dhe5U ugm2SOScEqA mb7-qmKLoe0 u_9KqtvNjFo vTBbi3qIC0s tGPOx8HUEbk Dorfmg7buTE DSMneXn238o k9vAlmEnoF4 FEDZUR6WLnU SDboZSHp-VM TIw-udUM8BU DGTlOQLQApw mC-rgMX5sO0 1q65CU2JoXg U0JYkRqU6eY d_QDYIJSkB8 bdS6OoH1W2A MzhsLzOTZNA ELZYwzTPUw4 -7shFTSqU1g KayWQCbGirU sLva5MIY7ZY wzOWggEF0No MNliIHZfnA0 62ASKusrHsQ KPrCdP0zVec xGj2dDzOBww CkHw1q7blWQ bvEWX3Q80-M pnJriqNxpcc UFIV8ELiQvU 9MaV5vwzxTQ 8r28fYHs7-U To27sK7tSmo VggNsjeKiQg _P2g7D_1f0s 8cs10z1CzxE DfKZFk32Vmg h3EuilWNquo U13aOFC9Oic Kf781IbMQXk", "party": "14tCx65hmXQ 97k_BD4XkFE jCEdTq3j-0U -rSOvmWRG4Y AbtYVVtJPl4 PaDaoNnOQaM 7s-uPDOEV-g qOsckoG43Vs P_mNFy_dfn4 DybAYiAEl3c hRInJW8ubYw qR8FtO0o6Fg rY8HQYf7B3I Sguo_DN2Mio hIUbxL06awY KSKd4vIj0xk BNoVO-Qmu_o PzY4wV4uuJ4 Bfam9huJY88 RQcQZEmslCI qvqw7fK5A4Q qafDbOHOztk 2084zSI5bnE LFv-Pew3h90 GSEcgh2IrbI AUY2sVaPZz0 GKLDKhihNKY qSlVTMCLdek ju7poZGv0yw AYyDX8DFmy0 TC57LNleCrA l9aHkjx5MEY gOvkROOMhzs 6IdzEmpH4dk _-MNI59RPIA Ddy-KpIU8xU 9BmKKLgp5vM KSrHXypnbd8 PN4_aNSA1hg ic7dA4wYpFk MbWpPuuU1Vc Mxx-Yu9lX-w GvopEaPnMx8 UyB-JRZYWBI caqPIF-9yFU _wMsvhz8YSk o0ZXANjujO8 Kn2xniU1dJo -sWXx1mbgtU 07UjanoLq_g ph4i-C8UC1w HgIW7P4dsXU AJL_aVxqMEc sFBiQQpCkW4 II2EO3Nw4m0 d3nBjAuBmME y-eC2ExeFeQ 58jgsk7i3gQ G8vzpq6OGFw 2aL2FgTbarI 7Ayq6LPNISg XrpfyKq9qTM udra3Mfw2oo S_I6Raie4aI gZL0pXq8c2s WoV26ozCYFc 8LZgzAZ2lpQ Nn7OHtgyqdE BuVYVzCsVzc fQtfcA_wteM 6y7Rl6ricwk 8mLSJ8JeGCc ZioSRLuN9J8 kfIs13PvdUg 2mf44RpES6w 7gZnT8r60A4 r-vK4aM2Vnw mDeToJRzm7o PX8xRpqh5VA 5-QuRbg2Vbw lIAo8HFnlq0 ADUsNU1foEk qllOAE1nGaw 334Q6W7xhbQ CstBOuW9KC8 7ADTPEb455M MB49a_BObIM JXZHzxusjPk KsKRJvHavOI HDhDY-ympFk MfCTa99Qdbg qGHDQ0JrUy0"},TOPR=Object.fromEntries(Object.entries(TOPS).map(([k,v])=>[k,new Map(v.split(" ").map((id,i)=>[id,i]))]));
 function topsFirst(ranked,pool,exclude,prev){
  const ks=Object.keys(TOPR).filter(k=>ans.kind.has(k));if(!ks.length||ans.custom||ans.seasonal||ans.mode==="shaadi"||ans.surprise)return ranked;
- const rk=s=>Math.min(...ks.map(k=>TOPR[k].get(s.id[0])??1e9)),T=pool.filter(s=>rk(s)<1e9&&!s.dead&&tasteOf(s)>-3.5&&(!ans.artist.size||artistsOf(s).some(a=>ans.artist.has(a))));if(!T.length)return ranked;
+ const w=winOf(),okP=s=>ans.crowd!=="solo"&&s.e>=w[0]&&s.e<=w[1]&&!(ans.crowd==="small"&&s.e>4),rk=s=>Math.min(...ks.map(k=>k==="party"&&!okP(s)?1e9:TOPR[k].get(s.id[0])??1e9)),T=pool.filter(s=>rk(s)<1e9&&!s.dead&&tasteOf(s)>-3.5&&(!ans.artist.size||artistsOf(s).some(a=>ans.artist.has(a))));if(!T.length)return ranked;
  const heard=s=>!!exclude&&exclude.has(s.id[0]),ago=s=>seen.indexOf(s.id[0]),ids=new Set(T.map(s=>s.id[0])),names=new Map(T.map(s=>[wkey(s.t),s]));
  const key=new Map(T.map(s=>[s,rk(s)+Math.random()*60])),fresh=T.filter(s=>!heard(s)).sort((a,b)=>key.get(a)-key.get(b)),old=T.filter(heard).sort((a,b)=>ago(a)-ago(b));
  /* another upload of the same song would sound like a repeat; a different song with the same name stays */
@@ -16206,7 +16285,8 @@ function pickSongs(exclude,prev){
  }
  let pool=byKind(),note="";if(!pool.length)pool=byLang();
  let picked=pool.filter(s=>!ans.artist.size||artistsOf(s).some(a=>ans.artist.has(a)));
- const solo=ans.crowd==="solo";if(solo&&!ans.artist.size)picked=soloPool(picked);const era=eraOn().length>0||solo||thOnly();let fit=era?picked.slice():picked.filter(s=>s.lang===TH||s.e>=win[0]&&s.e<=win[1]);
+ const solo=ans.crowd==="solo";if(solo&&!ans.artist.size){const left=a=>a.filter(s=>!exclude||!exclude.has(s.id[0])).length,sp=soloPool(picked),hp=picked.filter(HEART);picked=left(sp)>=8?sp:left(hp)>=8?hp:picked} /* the most personal ones first; before anything repeats, the circle gets wider */
+ const era=eraOn().length>0||solo||thOnly();let fit=era?picked.slice():picked.filter(s=>s.lang===TH||s.e>=win[0]&&s.e<=win[1]);
  if(ans.artist.size&&fit.length<6){const have=fit.length,more=pool.filter(s=>!fit.includes(s)&&s.e>=win[0]&&s.e<=win[1]);fit=fit.concat(more);note=`Only ${have} song${have===1?"":"s"} by your artists fit this vibe. Added more like them.`}
  if(!fit.length){fit=picked.length?picked:(byLang().length?byLang():all());note="Nothing matched exactly, so here is the closest set."}
  if(fit.length<8){ // a thin language: add the same kind at any energy, then any song in the language
@@ -17129,12 +17209,12 @@ function renderVibe(){
  sec("How many people",CROWD.map(([k,l])=>vChip(l,vb.crowd===k,()=>{vb.crowd=k;renderVibe()})));
  {const c=(l,v)=>vChip(l,longCut===v,()=>{setLong(v);renderVibe()});sec("Song length",[c("Quick mix",false),c("Longer songs, fewer ads",true)])}
  if(!ans.fn){
-  if(!ans.custom)sec("Languages",LANGS.map(l=>vChip(l,vb.lang.has(l),()=>tog(vb.lang,l))));
+  if(!ans.custom){const m=langMatch(vb.lang);sec("Languages",LANGS.map(l=>{const b=vChip(l,vb.lang.has(l),()=>tog(vb.lang,l));if(m.set.includes(l)){b.classList.add("best");b.title=m.why}return b}))}
   if(!ans.seasonal){
-   const bk=ans.custom?[]:bestKinds(vb.lang);
-   sec(ans.custom?"Mood":"Style",KINDS.filter(([k])=>ans.custom?MOODS.includes(k):eraOk(k,vb.lang)).map(([k,l])=>{const b=vChip(l,vb.kind.has(k),()=>tog(vb.kind,k));if(bk.includes(k)){b.classList.add("best");b.title="Best match for your languages"}return b}));
-   const ar=[...new Set((vb.lang.size?[...vb.lang]:["Hindi"]).flatMap(l=>(ARTISTS[l]||"").split(",").filter(Boolean)))].slice(0,36);
-   if(ar.length&&!ans.custom)sec("Artists (optional)",ar.map(a=>vChip(a,vb.artist.has(a),()=>tog(vb.artist,a))));
+   const km=ans.custom?{set:[]}:kindMatch(vb.lang,vb.kind),bk=km.set;
+   sec(ans.custom?"Mood":"Style",KINDS.filter(([k])=>ans.custom?MOODS.includes(k):eraOk(k,vb.lang)).map(([k,l])=>{const b=vChip(l,vb.kind.has(k),()=>tog(vb.kind,k));if(bk.includes(k)){b.classList.add("best");b.title=km.why}return b}));
+   const as=ans.custom?[]:artMatch(vb.lang,vb.kind,vb.artist),ar=[...new Set([...vb.artist,...as,...(vb.lang.size?[...vb.lang]:["Hindi"]).flatMap(l=>(ARTISTS[l]||"").split(",").filter(Boolean))])].slice(0,36);
+   if(ar.length&&!ans.custom)sec("Artists (optional)",ar.map(a=>{const b=vChip(a,vb.artist.has(a),()=>tog(vb.artist,a));if(as.includes(a)){b.classList.add("best");b.title="Best for this mix"}return b}));
   }
  }
  const ok=vChanged();
