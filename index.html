@@ -1030,7 +1030,7 @@ body:not(.scn) #wish{display:none}#wish.o{opacity:0;transform:translateY(8px)}@k
 @media(max-width:700px){.logo:not(.solid) .l1{--lh:30px}.logo:not(.solid){min-width:124px!important}}
 #bPause{line-height:0!important}#bPause svg{display:block;margin:0!important;grid-area:1/1;transform:none!important}#bPause .ir{display:none}#player.held #bPause .ir{display:block!important}#player.held #bPause .ip{display:none!important}
 #paused .pbtn{display:grid!important;place-items:center;line-height:0}#paused .pbtn svg{display:block;margin:0!important}
-</style><style id="pausefix">@media(max-width:820px){#player.held .deck.next{visibility:hidden}#paused{background:#07060fb8!important}#pausedAt{display:none!important}}</style><style id="roarwipe">
+</style><style id="pausefix">@media(max-width:820px){#player.held .deck.next{visibility:hidden}#paused{background:#07060fb8!important}}@media(max-width:820px),(max-height:520px){#pausedAt,#paused .pbtn,#paused br{display:none!important}#paused>div{position:absolute;left:0;right:0;transform:translateY(-50%)}#paused b{display:inline-block;max-width:88vw;line-height:1}}</style><style id="roarwipe">
 #roarw{position:absolute;inset:0;z-index:20;overflow:hidden;pointer-events:none;contain:strict}
 #roarw[hidden]{display:none}
 #roarw i{position:absolute;border-radius:50%;will-change:transform}
@@ -17187,9 +17187,14 @@ function followOutside(st){
 function setPaused(p){
  if(!started)return;paused=p;heldAt=performance.now();wasOn=false;try{if(keeper){if(p)restKeeper();else keeper.play().catch(()=>{})}if("mediaSession"in navigator)navigator.mediaSession.playbackState=p?"paused":"playing"}catch{}
  [D[live],mix&&D[mix.deck]].filter(Boolean).forEach(d=>p?d.p.pauseVideo():d.p.playVideo());
- $("pdecor").classList.toggle("hold",p);$("player").classList.toggle("held",p);$("paused").hidden=!p;if(p){const W=["Ruk jao","Hold up","Thehro zara","Beat on hold","Aux down","Ek minute"];$("pausedW").textContent=W[Math.floor(Math.random()*W.length)];$("pausedAt").textContent=`Frozen at ${fmt(D[live].p.getCurrentTime())}. Tap or press Space to drop it back in.`}else $("pausedAt").textContent="";
+ $("pdecor").classList.toggle("hold",p);$("player").classList.toggle("held",p);$("paused").hidden=!p;if(p){const W=["Ruk jao","Hold up","Thehro zara","Beat on hold","Aux down","Ek minute"];$("pausedW").textContent=W[Math.floor(Math.random()*W.length)];$("pausedAt").textContent=`Frozen at ${fmt(D[live].p.getCurrentTime())}. Tap or press Space to drop it back in.`;requestAnimationFrame(pauseFit)}else $("pausedAt").textContent="";
  say(p?`Paused at ${fmt(D[live].p.getCurrentTime())}. Resume picks up exactly here`:"Back on.");
 }
+function pauseFit(){const box=$("paused"),el=box.firstElementChild,b=$("pausedW");el.style.top=b.style.fontSize=el.style.visibility="";if(box.hidden||innerWidth>820&&innerHeight>520)return;
+ const o=box.getBoundingClientRect().top,a=$("wave").getBoundingClientRect().bottom-o,z=document.querySelector("#player .nav").getBoundingClientRect().top-o,gap=z-a;let f=Math.min(76,innerWidth*.17);
+ for(;f>=20;f-=2){b.style.fontSize=f+"px";if(b.scrollWidth<=b.clientWidth+1&&b.offsetWidth<=innerWidth*.89&&b.offsetHeight+b.offsetWidth*.08<=gap-22)break}
+ if(f<20)el.style.visibility="hidden";el.style.top=(a+z)/2+"px"}
+addEventListener("resize",pauseFit);
 $("pp").onclick=()=>setPaused(!paused);
 $("bPause").onclick=()=>setPaused(!paused);$("bPrev").onclick=()=>prevSong();
 $("bNext").onclick=()=>{if(!started)return;if(paused)setPaused(false);nextNow()};
