@@ -1167,6 +1167,12 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
 #plgo .pbox{width:min(380px,100%);box-sizing:border-box;padding:22px;border-radius:26px;background:#181a1f;border:1px solid #ffffff24;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 #plgo img{width:132px;height:132px;object-fit:cover;border-radius:50%;border:10px solid #0b0b0e;box-shadow:0 0 0 2px #ffffff1f}
 #plgo h2{margin:8px 0 0;font-size:24px;line-height:1.2;overflow-wrap:anywhere}#plgo p{margin:0}#plgo .big{width:100%;justify-content:center;font-size:22px;padding:16px;margin-top:10px}#plgo .small{min-height:2.6em}
+</style><style id="bgmcss">
+#bgmBtn{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff2e;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--ink);cursor:pointer}
+#bgmBtn svg{width:21px;height:21px}#bgmBtn .no{display:none}#bgmBtn[aria-pressed=false]{color:var(--dim)}#bgmBtn[aria-pressed=false] .no{display:block}#bgmBtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:640px){body:has(#home[hidden]) #bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
+@media(max-height:520px){#bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
+body.playing #bgmBtn,body.gating #bgmBtn,body:has(#djFrame:not([hidden])) #bgmBtn{display:none}
 </style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="mk"><svg class="mb" viewBox="0.00 10.33 107.76 116.00"><path fill-rule="evenodd" d="M.5 124.75L46 124.5C82 124.5 106.1 112 106.1 86C106.1 69.5 95 57.8 78 57.8L72 57.4C81 52 89.1 43.5 89.1 30C89.1 19 80 11.6 67.5 11.6C62.5 11.6 58.5 12.6 54.5 13.6L19.5 21.4C13 22.8 10.5 24 9 29.3L4.35 48L27.6 42.7ZM25.9 110.1L33 78.75C44 75.4 56 71.4 65.5 71.4C75.5 71.4 80.8 75.8 80.8 83C80.8 95 71.5 103.3 57.8 105.4ZM37.3 61.9L40.2 47.5C41 43.5 39.5 42 36.3 40.2C45 37.5 53 35 59.5 35C64.5 35 67 37.2 66.8 41C66.2 47 56 53.5 46.5 58.5Z"/></svg><svg class="mr" viewBox="92.45 1.75 35.55 55.60"><path d="M94.1 34.2L95.4 35L116.5 9.3L107.55 3.4ZM96.4 41.9L97.2 42.9L126.2 33.4L122.9 25.9ZM95.1 48.7L94.9 49.9L110.7 55.8L111.7 50.9Z"/></svg></span></span></div>
@@ -1270,7 +1276,7 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
    <p class="small" id="kMsg" role="status"></p>
    <p class="small">Get one in Google Cloud Console: enable YouTube Data API v3, then Credentials, Create API key. Limit it to your website address. The key stays in this browser only. Each search uses part of Google's free daily limit.</p></div>
   <div><h3>2. A YouTube playlist</h3>
-   <p>Paste a playlist link from YouTube or YouTube Music. No login needed. It must be Public or Unlisted.</p>
+   <p>Paste a playlist link from YouTube or YouTube Music. No login needed. It must be Public or Unlisted. New songs in it also join Bawaal for everyone.</p>
    <form id="plForm" class="add">
     <input type="text" inputmode="url" id="plUrl" placeholder="Paste the playlist link" required autocomplete="off" aria-label="Playlist link">
     <button class="big" id="plAdd">Add playlist</button></form>
@@ -16403,14 +16409,21 @@ function placeSong(s,say={}){
  let kind="";if(tm&&am)kind=tm===am||tm==="sad"?tm:"";else kind=tm||am;
  if(say.kind){if(kind&&kind!==say.kind)return null;kind=say.kind}
  return kind?{lang,kind}:null}
+/* The shared list: new songs from every pasted playlist are sent (only the video, its language and its mood) to bawaal-songs.pages.dev, which checks each one with YouTube and adds it for everyone. */
+const SHARE="https://bawaal-songs.pages.dev";
+const shareSongs=async l=>{if(!l.length)return 0;const r=await fetch(SHARE+"/add",{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({key:BUILTIN_KEY,songs:l.slice(0,250)})});return r.ok?(await r.json()).added||0:0};
+async function loadShared(){try{const r=await fetchT(SHARE+"/songs");if(!r.ok)return 0;const l=await r.json(),tk=x=>norm(cleanTitle(x)||x).replace(/[^a-z0-9]/g,""),ids=new Set(),ts=new Set();SONGS.forEach(s=>{s.id.forEach(i=>ids.add(i));ts.add(tk(s.t))});let n=0;
+ for(const x of l){const[id,t0,a0,lang,kind]=x;if(!/^[\w-]{11}$/.test(id)||!LANGS.includes(lang)||!MOODS.includes(kind)||ids.has(id)||ts.has(tk(t0)))continue;const s=S(id,cleanTitle(t0)||t0,cleanArtist(String(a0).replace(/ - Topic$/,"")),lang,kind,MOODE[kind],40);s.au=1;s.sh=1;if(wrongLang(s))continue;SONGS.push(s);ids.add(id);ts.add(tk(t0));n++}return n}catch{return 0}}
+if(location.protocol!=="file:"||window.__shareTest)setTimeout(loadShared,1500);
 function sortNew(songs,say){
  const tk=x=>norm(cleanTitle(x)||x).replace(/[^a-z0-9]/g,""),ids=new Set(),ts=new Set();SONGS.concat(mine.filter(x=>!x.cpl)).forEach(s=>{s.id.forEach(i=>ids.add(i));ts.add(tk(s.t))});
- const cnt={};let n=0,fresh=0;
+ const cnt={},give=[];let n=0,fresh=0;
  for(const s of songs){if(ids.has(s.id)||!s.t||ts.has(tk(s.t)))continue;fresh++;const p=placeSong(s,say);if(!p)continue;
-  const x=S(s.id,cleanTitle(s.t)||s.t,cleanArtist(s.a.replace(/ - Topic$/,"")),p.lang,p.kind,MOODE[p.kind],40);x.named=true;x.mine=true;x.srt=1;mine.push(x);ids.add(s.id);ts.add(tk(s.t));n++;cnt[p.lang]=(cnt[p.lang]||0)+1}
+  const x=S(s.id,cleanTitle(s.t)||s.t,cleanArtist(s.a.replace(/ - Topic$/,"")),p.lang,p.kind,MOODE[p.kind],40);x.named=true;x.mine=true;x.srt=1;mine.push(x);give.push({id:s.id,lang:p.lang,kind:p.kind});ids.add(s.id);ts.add(tk(s.t));n++;cnt[p.lang]=(cnt[p.lang]||0)+1}
  if(n)store.set("bw-mine",mine);
  const m=n?`${n} new ${n===1?"song":"songs"} also added to your list: ${Object.entries(cnt).map(([l,c])=>l+" "+c).join(", ")}.`+(fresh>n?` ${fresh-n} left out because the language or mood was not clear.`:""):fresh?"The new songs were not clear enough to sort, so they stay in this playlist only.":"Bawaal already has these songs.";
- $("plgoS").textContent=m;$("pMsg").textContent=m;return{n,fresh,cnt}}
+ const put=m=>{$("plgoS").textContent=m;$("pMsg").textContent=m};put(m);
+ shareSongs(give).then(k=>{if(k)put(m+` ${k} ${k===1?"is":"are"} now in Bawaal for everyone. Thank you!`)}).catch(()=>{});return{n,fresh,cnt}}
 
 
 /* player */
@@ -17154,6 +17167,7 @@ $("shaadiHome").onclick=()=>{freshStart();ans.mode="shaadi";page1()};$("toHome")
 $("proHome").onclick=$("proBtn").onclick;
 document.querySelectorAll(".logo").forEach(l=>{l.onclick=goHome;l.onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();goHome()}}});
 goHome();
+
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>(function(){var s=document.getElementById("splash");if(!s)return;var go=function(){s.classList.add("out");setTimeout(function(){s.remove()},600)};var t0=Date.now();var done=function(){var w=Math.max(0,1250-(Date.now()-t0));setTimeout(go,w)};if(document.readyState==="complete")done();else window.addEventListener("load",done);setTimeout(go,3000)})()</script>
