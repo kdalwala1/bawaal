@@ -17175,8 +17175,8 @@ goHome();
 const BGM=(()=>{
  const LOUD=.055,EDGE=.25,AC=window.AudioContext||window.webkitAudioContext,ALIAS={default:"winter",wedding:"shaadi"},
   T=new Set("shaadi mehendi haldi sangeet cocktail baraat afterparty spring summer monsoon autumn winter christmas newyear republic independence valentine holi diwali sankranti navratri dussehra ganesh".split(" "));
- const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=2");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
- const LEN={"shaadi":33.6842,"haldi":32,"christmas":54,"mehendi":35.55556,"sangeet":30.96773,"cocktail":33.10345,"baraat":30.47619,"afterparty":30,"spring":45.71429,"summer":40,"monsoon":54.85714,"autumn":50.5263,"winter":56.47057,"newyear":50.5263,"republic":49.23075,"independence":41.73912,"valentine":53.33333,"holi":40,"diwali":50.5263,"sankranti":41.73912,"navratri":34.28571,"dussehra":53.33333,"ganesh":33.10345};
+ const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=3");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
+ const LEN={"shaadi":45.71429,"haldi":45.71429,"christmas":55.3846,"mehendi":48,"sangeet":30.96773,"cocktail":46.82925,"baraat":30.47619,"afterparty":30,"spring":51.89188,"summer":48,"monsoon":58.18181,"autumn":54.85714,"winter":58.18181,"newyear":53.33333,"republic":51.89188,"independence":50.5263,"valentine":56.47057,"holi":48,"diwali":53.33333,"sankranti":48,"navratri":34.28571,"dussehra":54.85714,"ganesh":33.10345};
  /* ---- playing it ---- */
  let ctx=null,out=null,shut=true,now=null,nowKey="",busy="",sleep=0,rest=0,on=store.get("bw-bgm",1)!==0;const kept=new Map();
  const want=()=>{if(!on||document.hidden||!$("djFrame").hidden||!$("player").classList.contains("off")||document.getElementById("splash"))return"";let k=ans.mode==="shaadi"&&$("home").hidden?(ans.fn||"shaadi"):themeKey;k=ALIAS[k]||k;return T.has(k)?k:"winter"};
