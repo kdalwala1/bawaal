@@ -883,7 +883,7 @@ button.go,.cta,.big{border-radius:999px}
 body:has(#home:not([hidden])) #acct{display:inline-flex!important}
 @media(max-width:1239px){body:has(#home:not([hidden])) #acct{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}}
 </style>
-<style id="wishcss">#wish{text-shadow:none!important;font-family:var(--serif);font-size:clamp(19px,5.6vw,40px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em;max-width:none;width:fit-content;background:linear-gradient(100deg,var(--acc) 35%,#fff 50%,var(--acc) 65%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--acc) 55%,transparent));animation:wsh 5s ease-in-out infinite;transition:opacity .45s,transform .45s}
+<style id="wishcss">#ytAdd{margin-top:16px}#wish{text-shadow:none!important;font-family:var(--serif);font-size:clamp(19px,5.6vw,40px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em;max-width:none;width:fit-content;background:linear-gradient(100deg,var(--acc) 35%,#fff 50%,var(--acc) 65%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--acc) 55%,transparent));animation:wsh 5s ease-in-out infinite;transition:opacity .45s,transform .45s}
 body:not(.scn) #wish{display:none}#wish.o{opacity:0;transform:translateY(8px)}@keyframes wsh{0%,30%{background-position:100% 0}80%,100%{background-position:0 0}}@media(prefers-reduced-motion:reduce){#wish{animation:none}}</style>
 <style id="h1gap">.page h1{line-height:1.12!important;margin-bottom:12px!important;padding-bottom:.06em}.page h1+.cards,.page h1+.grid,.page h1+div{margin-top:10px}.page h1+p{margin-top:2px}
 @media(max-width:700px){.page h1{margin-bottom:10px!important}}</style>
@@ -1204,7 +1204,7 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
   <div><b>2</b><h3>Approve the set</h3><p>See every song and where it starts. Remove or add any.</p></div>
   <div><b>3</b><h3>Let it run</h3><p>It never stops, and it plays something new every time, until you stop it. Skip, pause or play a song in full anytime.</p></div>
  </div>
- <button class="pro more" id="ytHome" hidden><b>My playlists</b><span>Load your own YouTube playlists and play them by mood. Needs Google login to load.</span></button>
+ <button class="pro more" id="ytHome" hidden><b>My playlists</b><span>Play your saved playlists by mood. Add one with a YouTube link.</span></button>
  <button class="pro more" id="moreHome"><b>Unlimited songs</b><span>Add a YouTube key or a playlist so a language never runs out.</span></button>
  <button class="pro" id="proHome" hidden><b>Pro DJ zone</b><span>Got songs on your computer? Pick a folder and get real mixing with bass, mids and highs, beat matched.</span></button>
 <footer class="legal" id="legal"><div class="fme"><span class="logo solid" aria-hidden="true"><span class="l1"><b class="wm"></b></span></span><p>The DJ your party forgot to book.</p><a class="mkr" href="https://www.instagram.com/karan.dalwala10/" target="_blank" rel="noopener" aria-label="Made by Karan. Opens @karan.dalwala10 on Instagram">Made by <b>@karan.dalwala10</b><i aria-hidden="true">Instagram ↗</i></a></div>
@@ -1363,12 +1363,13 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
 
 <div id="plgo" hidden role="dialog" aria-modal="true" aria-labelledby="plgoT"><div class="pbox"><img id="plgoI" alt="" onerror="this.style.visibility='hidden'" onload="this.style.visibility=''"><h2 id="plgoT"></h2><p id="plgoN"></p><button class="big" id="plgoP" type="button"><i class="ico i-play" aria-hidden="true"></i> Play</button><button class="link" id="plgoX" type="button">Later</button><p class="small" id="plgoS" role="status"></p></div></div>
 <div id="endask" hidden role="alertdialog" aria-modal="true" aria-labelledby="endh" aria-describedby="endp"><div class="ebox"><svg viewBox="0 0 120 84" aria-hidden="true"><g class="edisc"><circle cx="60" cy="42" r="38" fill="#111114" stroke="#fff3" stroke-width="2"/><circle cx="60" cy="42" r="29" fill="none" stroke="#fff2" stroke-width="1.5"/><circle cx="60" cy="42" r="21" fill="none" stroke="#fff2" stroke-width="1.5"/><circle cx="60" cy="42" r="14" fill="#ff4a4a"/><path d="M60 28a14 14 0 0 1 12 7l-12 7Z" fill="#fff"/><circle cx="60" cy="42" r="3.4" fill="#111114"/></g></svg><h3 id="endh">End the party?</h3><p id="endp">The music stops and you go back to your set.</p><button type="button" id="endno">Keep playing</button><button type="button" id="endyes">End party</button></div></div>
-<div id="gate" hidden role="dialog" aria-modal="true" aria-label="Sign in"><div class="gbox"><span class="logo solid" aria-hidden="true"><span class="l1"><b class="wm" aria-hidden="true"></b></span></span><h2>Who's on<br>the aux?</h2><p>Play as a guest with nothing to set up, or sign in with Google so the party knows it's you. Your songs and settings stay on this device either way.</p><button class="big wide gg" id="ggoogle" type="button"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.200.8-4.700l-7.900-6.100C.9 16.400 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button><button class="big wide" id="gguest" type="button">Continue as guest</button><small id="gnote">Google shares your name, email and photo, plus view-only access to your YouTube playlists if you allow it.</small><small class="ghelp">Trouble signing in? <a class="smail" href="mailto:bawaal.support@gmail.com?subject=Bawaal%20sign-in%20problem">bawaal.support@gmail.com</a><br><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></small></div></div>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-label="Sign in"><div class="gbox"><span class="logo solid" aria-hidden="true"><span class="l1"><b class="wm" aria-hidden="true"></b></span></span><h2>Who's on<br>the aux?</h2><p>Play as a guest with nothing to set up, or sign in with Google so the party knows it's you. Your songs and settings stay on this device either way.</p><button class="big wide gg" id="ggoogle" type="button"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.200.8-4.700l-7.900-6.100C.9 16.400 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.600-5.900c-2.100 1.400-4.900 2.300-8.300 2.300-6.300 0-11.600-4.100-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg>Continue with Google</button><button class="big wide" id="gguest" type="button">Continue as guest</button><small id="gnote">Google shares only your name, email and photo.</small><small class="ghelp">Trouble signing in? <a class="smail" href="mailto:bawaal.support@gmail.com?subject=Bawaal%20sign-in%20problem">bawaal.support@gmail.com</a><br><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a></small></div></div>
 <div id="sweep" aria-hidden="true"><i></i></div>
 
 <div id="ytm" hidden role="dialog" aria-modal="true" aria-label="My playlists"><div class="vbox"><div class="vhead"><div><h3>My playlists</h3><p>Play a playlist by mood. Only its own songs play.</p></div><button class="x" id="ytclose" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div>
  <div id="ytbody"><h4 class="ytsub">Saved playlists</h4><ul id="ytSaved" class="ytl"></ul><p class="small" id="ytSavedNote"></p>
-  <div id="ytLoadBox"><h4 class="ytsub">Add from your YouTube</h4><button class="link" id="ytLoad" type="button">Load my playlists</button>
+  <button class="link" id="ytAdd" type="button">Add a playlist by link</button>
+  <div id="ytLoadBox" hidden><h4 class="ytsub">Add from your YouTube</h4><button class="link" id="ytLoad" type="button">Load my playlists</button>
   <p class="small" id="ytMsg" role="status"></p><ul id="ytLists" class="ytl"></ul></div></div></div></div>
 <div id="about" hidden role="dialog" aria-modal="true" aria-label="About Bawaal"><div class="vbox"><div class="vhead"><div><h3 aria-label="Bawaal"><span class="logo solid" aria-hidden="true"><span class="l1"><b class="wm" aria-hidden="true"></b></span></span></h3><p>Party music that mixes itself.</p></div><button class="x" id="aboutclose" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div>
  <div id="aboutbody"><p><a class="mkr" href="https://www.instagram.com/karan.dalwala10/" target="_blank" rel="noopener" aria-label="Made by Karan. Opens @karan.dalwala10 on Instagram">Made by <b>@karan.dalwala10</b><i aria-hidden="true">Instagram ↗</i></a></p><p class="srow">Need help, or found a problem? Write to <a class="smail" href="mailto:bawaal.support@gmail.com?subject=Bawaal%20help">bawaal.support@gmail.com</a> <button type="button" id="mailcopy">Copy</button></p><p>© 2026 Bawaal. All rights reserved.</p>
@@ -16748,7 +16749,7 @@ let loadingMore=false;
 async function loadMoreSongs(){
  const out=t=>{$("lmMsg").textContent=t;if(started)say(t)};
  if(loadingMore)return;
- if(ans.custom)return out("This set plays only your playlist. Add more songs to the playlist on YouTube, then tap Update in My playlists.");
+ if(ans.custom)return out("This set plays only your playlist. Add more songs to the playlist on YouTube, then paste its link again.");
  loadingMore=true;[$("loadMore"),$("qMore")].forEach(b=>{if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent="Finding songs…"}});
  try{
   const before=all().length,fBefore=found.length;finder.err="";finder.trace=[];finder.raw=0;finder.skip=0;
@@ -17291,16 +17292,16 @@ function paintAcct(){const b=$("acct");if(!b)return;b.replaceChildren();
 function closeGate(){$("gate").hidden=true;document.body.classList.remove("gating")}
 function setUser(u){user=u;store.set("bw-user",u);paintAcct();try{wishUI()}catch{}closeGate();try{paintYt()}catch{}}
 let gsiTried=0;
-const G_SCOPE="openid profile email https://www.googleapis.com/auth/youtube.readonly",G_BASIC="openid profile email";
-async function googleSignIn(basic){
- const note=$("gnote"),only=basic===true;
+/* Signing in asks for name, email and photo only. Reading someone's own YouTube playlists needs Google's approval first, so "Load my playlists" stays hidden
+   until YT_LIVE is true; ?yttest opens it in one tab for testing and for the video Google asks for. */
+const YT_LIVE=false,YT_ON=YT_LIVE||(()=>{try{if(/[?&]yttest\b/.test(location.search))sessionStorage.setItem("bw-yttest","1");return sessionStorage.getItem("bw-yttest")==="1"}catch{return false}})();
+async function googleSignIn(){
+ const note=$("gnote");
  if(location.protocol==="file:"){note.textContent="Google sign-in works on the live website, not from a saved file.";return}
  if(!(window.google&&google.accounts&&google.accounts.oauth2)){note.textContent="Google is still loading. Try again in a second, or continue as a guest.";return}
- google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:only?G_BASIC:G_SCOPE,callback:async r=>{
-  if(r&&r.error==="invalid_scope"&&!only){note.textContent="Asking again without the YouTube permission…";googleSignIn(true);return}
+ google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"openid profile email",include_granted_scopes:false,callback:async r=>{
   if(!r||!r.access_token){note.textContent="Google sign-in was cancelled. You can try again or continue as a guest.";return}
   try{const u=await (await fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+r.access_token}})).json();
-   if(r.scope&&r.scope.includes("youtube.readonly"))ytTok={t:r.access_token,exp:Date.now()+((r.expires_in||3600)-60)*1000};
    if(u&&(u.name||u.email))setUser({name:u.name||u.email.split("@")[0],email:u.email||"",pic:u.picture||""});else note.textContent="Google did not return a profile. Try again or continue as a guest."}
   catch{note.textContent="Could not reach Google. Check your connection or continue as a guest."}},
   error_callback:()=>{note.textContent="Google sign-in was closed or blocked. Allow pop-ups, or continue as a guest."}}).requestAccessToken({prompt:"select_account"})}
@@ -17533,7 +17534,7 @@ async function ytAuth(){
  if(ytTok&&ytTok.exp>Date.now())return ytTok.t;
  if(location.protocol==="file:")throw new Error("This works on the live website, not from a saved file.");
  await loadGsi();if(!(window.google&&google.accounts&&google.accounts.oauth2))throw new Error("Google is still loading. Try again in a second.");
- return new Promise((res,rej)=>{google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"https://www.googleapis.com/auth/youtube.readonly",hint:(user&&user.email)||undefined,
+ return new Promise((res,rej)=>{google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:"https://www.googleapis.com/auth/youtube.readonly",include_granted_scopes:false,hint:(user&&user.email)||undefined,
   callback:r=>{if(!r||!r.access_token)return rej(new Error((r&&(r.error_description||r.error))||"Permission was not given."));ytTok={t:r.access_token,exp:Date.now()+((r.expires_in||3600)-60)*1000};res(ytTok.t)},
   error_callback:()=>rej(new Error("Google closed or blocked the window. Allow pop-ups and try again."))}).requestAccessToken()})}
 async function ytGet(path){const r=await fetch("https://www.googleapis.com/youtube/v3/"+path,{headers:{Authorization:"Bearer "+await ytAuth()}}),j=await r.json();if(j.error)throw new Error(j.error.message||"YouTube refused the request");return j}
@@ -17553,8 +17554,8 @@ const ytLoadLists=async()=>{
    li.append(sp,b);return li}));
  }catch(err){msg(err.message)}};
 $("ytLoad").onclick=ytLoadLists;
-function paintYt(){const on=!!(user&&user.email);$("ytHome").hidden=!(on||cpls.length);if(on)loadGsi()}
-$("ytHome").onclick=()=>{$("ytm").hidden=false;paintSaved();const on=!!(user&&user.email);$("ytLoadBox").hidden=!on;if(on&&!$("ytLists").children.length&&!cpls.length)ytLoadLists()};
+function paintYt(){const on=!!(user&&user.email);$("ytHome").hidden=!(on||cpls.length);if(on&&YT_ON)loadGsi()}
+$("ytHome").onclick=()=>{$("ytm").hidden=false;paintSaved();$("ytLoadBox").hidden=!(YT_ON&&user&&user.email)};$("ytAdd").onclick=()=>{$("ytm").hidden=true;openPl("home")};
 $("ytclose").onclick=()=>$("ytm").hidden=true;$("ytm").addEventListener("click",e=>{if(e.target===$("ytm"))$("ytm").hidden=true});
 async function ytAddList(L){
  const have=new Set(mine.filter(x=>x.cpl===L.id).map(x=>x.id[0]));let tok="",n=0;
@@ -17579,7 +17580,7 @@ function paintSaved(){
   rm.className="link";rm.type="button";rm.textContent="Remove";rm.onclick=()=>{if(rm.dataset.ask!=="1"){rm.dataset.ask="1";rm.textContent="Sure?";setTimeout(()=>{rm.dataset.ask="";rm.textContent="Remove"},3000);return}
    mine=mine.filter(x=>x.cpl!==c.id);store.set("bw-mine",mine);cpls=cpls.filter(x=>x.id!==c.id);store.set("bw-cpls",cpls);paintSaved();paintYt()};
   ac.append(pl,rm);li.append(sp,ac);return li}));
- $("ytSavedNote").textContent=cpls.length?"":"None yet. Load one from your YouTube below.";
+ $("ytSavedNote").textContent=cpls.length?"":"None yet. Paste a YouTube playlist link to add one.";
 }
 let cpPick=null,cpMoods=new Set();
 function openMood(c){cpPick=c;cpMoods=new Set();$("cpSub").textContent=c.title+". Pick one or more, or play everything.";paintMood();$("cpm").hidden=false}
