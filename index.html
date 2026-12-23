@@ -1050,7 +1050,7 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
 @media(hover:hover){
  .page:not(#home) .logo:not(.solid):hover,.page:not(#home) .logo:not(.solid):focus-visible,#player .logo:hover,#player .logo:focus-visible{background:var(--acc)!important;padding:0 10px!important;border-radius:14px!important;box-shadow:none!important}
  .page:not(#home) .logo:not(.solid):hover .l1,.page:not(#home) .logo:not(.solid):focus-visible .l1,#player .logo:hover .l1,#player .logo:focus-visible .l1{opacity:0!important}
- .page:not(#home) .logo:not(.solid):hover .l2,.page:not(#home) .logo:not(.solid):focus-visible .l2,#player .logo:hover .l2,#player .logo:focus-visible .l2{visibility:visible!important}
+ .page:not(#home) .logo:not(.solid):hover .l2,.page:not(#home) .logo:not(.solid):focus-visible .l2,#player:not(.off) .logo:hover .l2,#player:not(.off) .logo:focus-visible .l2{visibility:visible!important}#player.off .logo *{visibility:hidden!important}
 }
 .logo:not(.solid):active{transform:none!important}
 #home .logo:hover{padding:0 10px!important}
