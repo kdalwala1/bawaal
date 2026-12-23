@@ -16003,6 +16003,10 @@ function wedMix(ranked,exclude){
   const s=L[n].shift();if(s){miss=0;out.push(s)}else miss++}
  return out.length>=8?out:ranked}
 const shuffleRaw=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* the song a function always opens with */
+const OPENER={mehendi:["mehndi laga ke rakhna","udit"]};
+function openWith(){const o=ans.mode==="shaadi"&&OPENER[ans.fn];if(!o||ans.artist.size||ans.crowd==="solo"||!queue.length)return;const s=byLang().find(x=>wkey(x.t)===o[0]&&wkey(x.a).includes(o[1])&&!banned.has(x.id[0]));if(!s)return;
+ queue=queue.filter(x=>wkey(x.t)!==o[0]);queue.unshift({...s,full:false,dead:false})}
 function pickSongs(exclude,prev){
  const win=winOf(),crowd=ans.crowd;
  if(ans.custom){ // custom playlist mode: only this playlist, songs that fit the chosen moods first, the rest after
@@ -16065,7 +16069,7 @@ async function buildSet(){
  else if(!ans.custom&&thin()){$("setNote").textContent="Finding new songs on YouTube…";await fetchMore();await fetchMore()}
  if(!apiKey()){const tm=new Promise(r=>setTimeout(r,ans.lang.size>1?26000:14000));
   for(let k=0;k<(ans.lang.size>1?5:3)&&thin();k++){$("setNote").textContent=`Finding songs… ${byKind().length} so far`;await Promise.race([harvestMix(harvestSeed()),tm])}}
- const r=pickSongs(new Set(seen));queue=r.list;if(!ans.custom&&!ans.seasonal&&(ans.surprise||queue.length<20))queue=topUp(queue,ans.surprise?60:30);if(ans.surprise)queue=shuffleList(queue,null);queue.forEach(s=>played.add(s.id[0]));
+ const r=pickSongs(new Set(seen));queue=r.list;openWith();if(!ans.custom&&!ans.seasonal&&(ans.surprise||queue.length<20))queue=topUp(queue,ans.surprise?60:30);if(ans.surprise)queue=shuffleList(queue,null);queue.forEach(s=>played.add(s.id[0]));
  if(ans.seasonal){const nm=LOOK_NAMES[ans.seasonal];r.note=(queue.length?`Only ${nm} songs play here, and more related ones are found as it goes. `:`No ${nm} songs found yet. Add a ${nm} playlist from Unlimited songs. `)+r.note}
  if(ans.custom){$("setNote").textContent=`Only songs from ${ans.customName||"your playlist"} play here. It loops when they run out.`+(r.note?" "+r.note:"");renderSet();return}
  $("setNote").textContent=((finder.err?"YouTube search problem. "+explainErr(finder.err)+" ":"")+r.note+" "+(audioMode()?"Endless. Audio-only songs from YouTube Music, no video clips.":apiKey()?"Endless: it keeps finding new songs.":"Endless: it keeps pulling fresh songs from YouTube Mix, so it never runs out.")).trim();
@@ -17197,7 +17201,7 @@ goHome();
 const BGM=(()=>{
  const LOUD=.03,EDGE=.25,AC=window.AudioContext||window.webkitAudioContext,ALIAS={default:"winter",wedding:"shaadi"},
   T=new Set("shaadi mehendi haldi sangeet cocktail baraat afterparty spring summer monsoon autumn winter christmas newyear republic independence valentine holi diwali sankranti navratri dussehra ganesh".split(" "));
- const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=10");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
+ const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=11");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
  const LEN={"shaadi":40,"haldi":35.55556,"christmas":57.14286,"mehendi":38.4,"sangeet":30.96773,"cocktail":40.85104,"baraat":30.47619,"afterparty":30,"spring":41.73912,"summer":38.4,"monsoon":50.5263,"autumn":48,"winter":50.5263,"newyear":34.28571,"republic":51.89188,"independence":50.5263,"valentine":58.18181,"holi":36.92306,"diwali":43.63635,"sankranti":38.4,"navratri":34.28571,"dussehra":45.71429,"ganesh":33.10345};
  /* ---- playing it ---- */
  let ctx=null,out=null,shut=true,now=null,nowKey="",busy="",sleep=0,rest=0,on=store.get("bw-bgm",1)!==0;const kept=new Map();
