@@ -1114,7 +1114,13 @@ html.lite #decor *,html.lite #pdecor *,html.lite .fxl *{animation:none!important
 html.lite .fxl .flake,html.lite .fxl .emo,html.lite .fxl .drip,html.lite .fxl .glint,html.lite .fxl .rain,html.lite .dcr .snow,html.lite .dcr .drop,html.lite .dcr .confetti,html.lite .dcr .petal,html.lite .dcr .spark,html.lite .dcr .dash,html.lite .dcr .ring,html.lite .dcr .heart{display:none!important}
 html.lite .eqbars{display:none!important}
 html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-</style><style id="gatelinks">.ghelp{line-height:1.9}.ghelp a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style></head>
+</style><style id="gatelinks">.ghelp{line-height:1.9}.ghelp a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style><style id="swapcss">#player.swap,#player.swap *:not(#roarw):not(#roarw *){transition:none!important}</style><style id="steady">
+/* a moving page drags its fixed logo and Back button with it, so the page itself never moves: only the content under the top bar slides in */
+.page{animation:none!important}
+.page>*:not(.logo):not(.back):not(.top):not(:has(.logo,.back,#proBtn)){animation:pgin .38s ease backwards}
+@keyframes pgin{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.page>*{animation:none!important}}
+</style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="mk"><svg class="mb" viewBox="0.00 10.33 107.76 116.00"><path fill-rule="evenodd" d="M.5 124.75L46 124.5C82 124.5 106.1 112 106.1 86C106.1 69.5 95 57.8 78 57.8L72 57.4C81 52 89.1 43.5 89.1 30C89.1 19 80 11.6 67.5 11.6C62.5 11.6 58.5 12.6 54.5 13.6L19.5 21.4C13 22.8 10.5 24 9 29.3L4.35 48L27.6 42.7ZM25.9 110.1L33 78.75C44 75.4 56 71.4 65.5 71.4C75.5 71.4 80.8 75.8 80.8 83C80.8 95 71.5 103.3 57.8 105.4ZM37.3 61.9L40.2 47.5C41 43.5 39.5 42 36.3 40.2C45 37.5 53 35 59.5 35C64.5 35 67 37.2 66.8 41C66.2 47 56 53.5 46.5 58.5Z"/></svg><svg class="mr" viewBox="92.45 1.75 35.55 55.60"><path d="M94.1 34.2L95.4 35L116.5 9.3L107.55 3.4ZM96.4 41.9L97.2 42.9L126.2 33.4L122.9 25.9ZM95.1 48.7L94.9 49.9L110.7 55.8L111.7 50.9Z"/></svg></span></span></div>
 
@@ -16354,7 +16360,7 @@ function nextAlive(from,wrap){for(let k=1;k<=queue.length;k++){const j=from+k;if
 function paintLayers(from,k){$("l"+from).style.opacity=1-k;$("l"+(1-from)).style.opacity=k}
 let noV=0;const stillMap=store.get("bw-still",{});
 const stillOf=s=>stillMap[s.id[0]]??!!s.autoStill;
-function applyStill(){const s=queue[pos];$("player").classList.toggle("still",!!s&&stillOf(s));$("aniBtn").innerHTML='<i class="ico i-spark" aria-hidden="true"></i> Picture moves: '+(s&&stillOf(s)?"on":"off")}
+function applyStill(){const s=queue[shown&&mix?mix.to:pos];$("player").classList.toggle("still",!!s&&stillOf(s));$("aniBtn").innerHTML='<i class="ico i-spark" aria-hidden="true"></i> Picture moves: '+(s&&stillOf(s)?"on":"off")}
 function toggleStill(){const s=queue[pos];if(!s)return;stillMap[s.id[0]]=!stillOf(s);store.set("bw-still",stillMap);applyStill();say(stillOf(s)?"Slow movement on for this picture.":"Picture left still.")}
 function buildPdecor(){
  const pd=$("pdecor");scatter(pd,true);
@@ -16367,7 +16373,7 @@ function buildPdecor(){
  const g=document.createElement("b");g.className="ghost";wrap.append(g);
  pd.prepend(...extra);pd.classList.remove("hold","scene");noV=0;
 }
-function setPace(){const s=queue[pos];if(s)$("pdecor").style.setProperty("--pace",(1.5-(s.e||3)*.2).toFixed(2))}
+function setPace(){const s=queue[shown&&mix?mix.to:pos];if(s)$("pdecor").style.setProperty("--pace",(1.5-(s.e||3)*.2).toFixed(2))}
 function ui(){{const cur=queue[pos]&&queue[pos].id[0];ui.last=cur;if(!mix)shown=false}setPace();applyStill();mediaInfo();try{renderQ()}catch{}
  const s=queue[pos];if(!s)return;
  $("tA").textContent=songName(s);$("aA").textContent=s.a;
@@ -16383,7 +16389,8 @@ let shown=false,roarM=null;
 function showNext(){const s=queue[mix.to],n=queue[nextAlive(mix.to)];shown=true;
  document.documentElement.style.setProperty("--acc",accOf(mix.to));$("tA").textContent=songName(s);$("aA").textContent=s.a;$("labA").textContent="DECK "+"AB"[mix.deck];
  $("tB").textContent=n?songName(n):"";$("aB").textContent=n?n.a:"";$("labB").textContent="DECK "+"AB"[1-mix.deck];
- const im=$("recImg"),src="https://i.ytimg.com/vi/"+s.id[0]+"/mqdefault.jpg";if(im.dataset.id!==s.id[0]){im.dataset.id=s.id[0];im.parentNode.style.backgroundImage="none";im.style.transition="none";im.onload=()=>{im.style.opacity=1};im.src=src}}
+ const im=$("recImg"),src="https://i.ytimg.com/vi/"+s.id[0]+"/mqdefault.jpg";if(im.dataset.id!==s.id[0]){im.dataset.id=s.id[0];im.parentNode.style.backgroundImage="none";im.style.transition="none";im.onload=()=>{im.style.opacity=1};im.src=src}
+ setPace();applyStill();try{renderQ()}catch{}uiAt=waveAt=0}
 function roarWipe(m){
  roarM=m;const w=$("roarw"),s=queue[m.to],bars=[...w.querySelectorAll("i")],txt=w.querySelector(".rt"),q=m.F<4?.8:1,IN=460*q,GAP=60*q,HOLD=520*q,all=IN*2+GAP*2+HOLD+60;
  {let c=accOf(m.to);try{const L=x=>{const[r,g,b]=hx(x).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b},[r,g,b]=hx(c);if(Math.max(r,g,b)-Math.min(r,g,b)<40)c="#ff4a47";for(let i=0;i<8&&L(c)>.27;i++)c=hexMix(c,"#0b0912",88)}catch{}w.style.setProperty("--c",c)} /* white text stays readable on every colour */w.querySelector("b").textContent=songName(s);w.querySelector("span").textContent=s.a||"";w.hidden=false;
@@ -16394,7 +16401,7 @@ function roarWipe(m){
   const an=b.animate([{transform:S(k),opacity:i?0:1,offset:0},{transform:S(k),opacity:1,offset:Math.max(.0001,a/all),easing:up},{transform:S(1),opacity:1,offset:(a+IN)/all},{transform:S(1),opacity:1,offset:z/all,easing:down},{transform:S(k),opacity:1,offset:Math.min(.985,(z+IN)/all)},{transform:S(k),opacity:0,offset:1}],{duration:all,fill:"both"});if(!i)w.done=an});
  const c0=(IN*.8)/all,c1=(IN*.8+190*q)/all,c1b=(IN*.8+300*q)/all,c2=(IN+HOLD)/all,c3=(IN+HOLD+170*q)/all;
  txt.animate([{opacity:0,transform:"scale(1.7)",offset:0},{opacity:0,transform:"scale(1.7)",offset:c0,easing:"cubic-bezier(.3,0,.2,1)"},{opacity:1,transform:"scale(.97)",offset:c1},{opacity:1,transform:"scale(1)",offset:c1b},{opacity:1,transform:"scale(1)",offset:c2,easing:"ease-in"},{opacity:0,transform:"scale(.8)",offset:c3},{opacity:0,transform:"scale(.8)",offset:1}],{duration:all,fill:"both"});
- setTimeout(()=>{if(mix===m)showNext()},IN+GAP*2+40); // everything is covered: change the names, colours and cover now
+ const P=$("player");P.classList.add("swap");setTimeout(()=>{if(mix===m)showNext()},IN+GAP*2+40);setTimeout(()=>P.classList.remove("swap"),IN+HOLD+GAP); // everything is covered: change the names, colours and cover now
  w.done.onfinish=()=>{w.hidden=true;w.querySelectorAll("i,.rt").forEach(e=>e.getAnimations().forEach(x=>x.cancel()))}}
 function roarTick(){
  if(!mix){if(shown){shown=false;ui()}return}
@@ -16468,7 +16475,7 @@ function beginMix(){
  if(to<0){revive("None of these videos would play here.");to=nextAlive(pos,true)}
  if(to<0)return;
  if(to===pos){if(!refilling)ensureQueue();if(!beginMix.warned){beginMix.warned=1;say("Finding more songs…")}return D[live].p.seekTo(inOf(queue[pos]),true)}
- const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind};loadDeck(mix.deck,to,0);
+ const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind};{const im=new Image();im.src="https://i.ytimg.com/vi/"+queue[to].id[0]+"/mqdefault.jpg";beginMix.im=im} /* next cover is ready before it is needed */loadDeck(mix.deck,to,0);
  say(`Mixing into ${songName(queue[to])}: ${pl.name}`);
 }
 /* the music never ends by itself: when every queued song has failed, give them all another try and look for more, and only stop if that keeps failing (offline, or opened as a file) */
@@ -16644,11 +16651,11 @@ $("rmNext").onclick=removeNext;$("swapNext").onclick=playNext;
 const qBase=()=>Math.max(pos,mix?mix.to:pos);
 function renderQ(){
  const L=$("qList");if(!L)return;
- const rows=[];for(let k=0,j=pos;k<16&&j<queue.length;k++,j++)rows.push(j);
- L.replaceChildren(...rows.map(j=>{const s=queue[j],li=document.createElement("li");if(j===pos)li.className="now";
-  li.innerHTML='<span class="n"></span><div><div class="t"></div><div class="a"></div></div>'+(j===pos?'<span></span>':'<button class="x" aria-label="Remove"><i class="ico i-x" aria-hidden="true"></i></button>');
-  li.querySelector(".n").textContent=j===pos?"▶":j-pos;li.querySelector(".t").textContent=songName(s);li.querySelector(".a").textContent=(s.a||"")+(s.lang&&ans.lang.size>1?" · "+s.lang:"");
-  if(j!==pos){li.title="Play this next";li.onclick=ev=>{if(ev.target.closest(".x")){const s=dropSong(j);if(s)say("Removed "+songName(s));return}jumpTo(j)}}
+ const p0=shown&&mix?mix.to:pos,rows=[];for(let k=0,j=p0;k<16&&j<queue.length;k++,j++)rows.push(j);
+ L.replaceChildren(...rows.map(j=>{const s=queue[j],li=document.createElement("li");if(j===p0)li.className="now";
+  li.innerHTML='<span class="n"></span><div><div class="t"></div><div class="a"></div></div>'+(j===p0?'<span></span>':'<button class="x" aria-label="Remove"><i class="ico i-x" aria-hidden="true"></i></button>');
+  li.querySelector(".n").textContent=j===p0?"▶":j-p0;li.querySelector(".t").textContent=songName(s);li.querySelector(".a").textContent=(s.a||"")+(s.lang&&ans.lang.size>1?" · "+s.lang:"");
+  if(j!==p0){li.title="Play this next";li.onclick=ev=>{if(ev.target.closest(".x")){const s=dropSong(j);if(s)say("Removed "+songName(s));return}jumpTo(j)}}
   return li}));
  $("qAuto").textContent="Auto shuffle: "+(autoShuf()?"on":"off");
  const qf=$("qFind");if(qf)qf.textContent=audioMode()?"Audio-only songs from YouTube Music.":apiKey()?(finder.tries?"Song finder: on. "+finder.n+" new songs found this session.":"Song finder: on, waiting for the queue to run low."):"Song finder: using YouTube Mix"+(finder.err?". Key problem: "+finder.err:". Add a free YouTube key if songs repeat.");
