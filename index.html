@@ -15619,13 +15619,15 @@ let ACCS=ACCS_DEFAULT;
 /* The mix planner. It reads the energy (1 to 5) of the song ending and the song coming, plus the crowd size, and picks how to move between them:
    high into high is a quick cut on the beat; a jump up is a build; a drop in energy dips the old song first; two calm songs get a long slow blend. */
 const SM=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(x*6-15)+10)};
+/* a slow song: low energy, or a romantic, sad or chill song that is not also a dance song */
+const slowSong=s=>!!s&&s.lang!==TH&&((s.e||3)<=2||((s.e||3)===3&&!!s.kinds&&s.kinds.some(k=>k==="romantic"||k==="sad"||k==="chill")&&!s.kinds.some(k=>k==="party"||k==="gym"||k==="wedding")));
 function planFade(a,b){
  const ea=a&&a.e||3,eb=b&&b.e||3,sc=ans.crowd==="big"?.8:ans.crowd==="small"?1.2:1;
  let kind="blend",F=9,name="smooth blend";
- const dance=ans.mode==="shaadi"&&["haldi","sangeet","baraat","afterparty"].includes(ans.fn),soft=ans.mode==="shaadi"&&["mehendi","cocktail"].includes(ans.fn);
+ const dance=ans.mode==="shaadi"&&["haldi","sangeet","baraat","afterparty"].includes(ans.fn),softFn=ans.mode==="shaadi"&&["mehendi","cocktail"].includes(ans.fn);
  /* shaadi: dance functions keep the floor full, so songs hand over fast on the beat, and a language change never blends two vocals */
  if(dance&&(ea>=3&&eb>=3||(a&&b&&a.lang!==b.lang))){if(a&&b&&a.lang!==b.lang){kind="dip";F=6.5;name="smooth dip, new language"}else{kind="blend";F=7.5;name="smooth dance-floor blend"}}
- else if(soft&&Math.abs(ea-eb)<2){kind="blend";F=11;name="soft shaadi blend"}
+ else if(softFn&&Math.abs(ea-eb)<2){kind="blend";F=11;name="soft shaadi blend"}
  else if(ea>=3&&eb>=3){kind="blend";F=7.5;name="smooth party blend"}
  else if(eb-ea>=2){kind="blend";F=7;name="build-up"}
  else if(ea-eb>=2){kind="dip";F=7;name="dip, then bring it in"}
@@ -15634,7 +15636,9 @@ function planFade(a,b){
  if(!IOS&&a&&b&&(a.lang===TH||b.lang===TH))return a.lang===b.lang?{kind:"club",F:11,name:"long club blend"}:{kind:"club",F:9,name:"smooth club blend"};
  if(IOS)return{kind:"cut",F:3.6,name:"clean overlap (iPhone cannot fade volume)"};
  if(calmSet()&&!dance){kind="blend";F=10;name="long slow blend"}
- return{kind,F:Math.max(kind==="cut"?3:4,F*sc),name}
+ /* slow songs melt into each other: a longer, softer hand-over. Next to a dance song it is half as soft. */
+ let soft=0;if(!dance){const n=(slowSong(a)?1:0)+(slowSong(b)?1:0);soft=n===2||calmSet()?1:n?.5:0;if(soft===1){kind="blend";F=Math.max(F,11);name="long soft blend"}else if(soft){kind="blend";F=Math.max(F,8.5);name="soft blend"}}
+ return{kind,F:Math.max(kind==="cut"?3:4,F*sc),name,soft}
 }
 
 /* BEST_PARTS: id -> [IN, OUT] seconds, learned from what people tuned by hand. Your own edits always win over these. */
@@ -17041,7 +17045,7 @@ function roarWipe(m){
  w.done.onfinish=()=>{w.hidden=true;w.querySelectorAll("i,.rt").forEach(e=>e.getAnimations().forEach(x=>x.cancel()))}}
 function roarTick(){
  if(!mix){if(shown){shown=false;ui()}return}
- if(mix!==roarM&&mix.t>0&&!paused&&mix.t+(performance.now()-mix.at)/1000>=Math.max(0,IOS?mix.F*.5-.7:mix.F-(mix.F<4?1.5:1.85)))roarWipe(mix)} /* the cover change ends as the old song closes: once the new song is on screen, only the new song is heard */
+ if(mix!==roarM&&mix.t>0&&!paused&&mix.t+(performance.now()-mix.at)/1000>=Math.max(0,IOS?mix.F*.5-.7:mix.F-(mix.F<4?1.5:1.85)-(mix.soft?Math.max(0,(handLen(mix)-3)*.42):0)))roarWipe(mix)} /* the cover change ends as the old song closes: once the new song is on screen, only the new song is heard */
 /* A real record, drawn once in the browser (no image to download): the grooves turn, but the light on them stays still, as it does under a lamp. */
 let vinylW=0;
 function drawVinyl(){
@@ -17130,6 +17134,7 @@ function bangerSeek(deck,s,d,t){
 }
 /* The volume moves every 40 ms along a smooth curve, not in 250 ms steps, so the swap has no audible stairs.
    The old song gives way slowly at first and the new one rises under it, then they trade places in the middle. */
+const handLen=m=>Math.min(m.kind==="club"?3.8:3+3*(m.soft||0),m.F*(.6+.1*(m.soft||0))); /* seconds the two songs take to trade places */
 function fadeTo(k){
  const kd=mix.kind;let o,n;
  /* iPhone ignores programmatic volume, so a crossfade is impossible. Do a clean swap instead: the old song plays to the cut, then the new one takes over in the same instant, never both at once. */
@@ -17137,7 +17142,7 @@ function fadeTo(k){
   const tt=k*mix.F;setVol(mix.deck,tt>=.4?1:0);setVol(live,tt>=2?0:1);return}
  if(kd==="cut"){o=SM(k/.5);n=SM((k-.34)/.42);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
  /* A clean hand-over: the new song is silent until just before the cover changes, then the two trade places in about two seconds, so the ear and the eye notice the new song together. */
- const F=mix.F,tt=k*F,H=Math.min(kd==="club"?3.8:3,F*.6),h=F-H,bed=kd==="club"?.12:.06,lead=Math.min(h,kd==="club"?3:1.2),u=SM((tt-h+lead)/lead),q=SM((tt-h)/(H-.25));
+ const F=mix.F,tt=k*F,sf=mix.soft||0,H=handLen(mix),h=F-H,bed=kd==="club"?.12:.06+.03*sf,lead=Math.min(h,kd==="club"?3:1.2+2*sf),u=SM((tt-h+lead)/lead),q=SM((tt-h)/(H-.25));
  setVol(mix.deck,tt<h?bed*u:bed+(1-bed)*Math.sin(q*Math.PI/2)**1.2);setVol(live,(1-.06*u)*Math.cos(q*Math.PI/2)**1.1)}
 setInterval(()=>{if(!mix||paused||!started||!mix.at||mix.t<=0)return;const k=Math.min(1,(mix.t+(D[mix.deck].p.getPlayerState()===1?(performance.now()-mix.at)/1000:0))/mix.F);fadeTo(k)},40);
 function beginMix(){
@@ -17150,7 +17155,7 @@ function beginMix(){
  if(to<0){revive("None of these videos would play here.");to=nextAlive(pos,true)}
  if(to<0)return;
  if(to===pos){if(!refilling)ensureQueue();if(!beginMix.warned){beginMix.warned=1;say("Finding more songs…")}return D[live].p.seekTo(inOf(queue[pos]),true)}
- const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind};{const im=new Image();im.src="https://i.ytimg.com/vi/"+queue[to].id[0]+"/mqdefault.jpg";beginMix.im=im} /* next cover is ready before it is needed */loadDeck(mix.deck,to,0);
+ const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind,soft:pl.soft||0};{const im=new Image();im.src="https://i.ytimg.com/vi/"+queue[to].id[0]+"/mqdefault.jpg";beginMix.im=im} /* next cover is ready before it is needed */loadDeck(mix.deck,to,0);
  say(`Mixing into ${songName(queue[to])}: ${pl.name}`);
 }
 /* the music never ends by itself: when every queued song has failed, give them all another try and look for more, and only stop if that keeps failing (offline, or opened as a file) */
@@ -17319,7 +17324,7 @@ function nextNow(){
   const B=D[mix.deck].p;
   if(B.getPlayerState()!==1){try{B.playVideo()}catch{}}
   mix.F=Math.min(mix.F,mix.t>0?Math.max(mix.t+.8,1.5):2.4);mix.fast=true;return}
- beginMix();if(mix){mix.F=Math.min(mix.F,3.2);mix.fast=true}
+ beginMix();if(mix){mix.F=Math.min(mix.F,3.2+1.8*(mix.soft||0));mix.fast=true}
  ui();flash&&flash();
 }
 function playNext(){
@@ -17332,7 +17337,7 @@ function playNext(){
  if(!pool.length)return say("No other songs to add. Add one from the set page.");
  learn(nxt,-.6);const song={...wpick(pool),full:false,dead:false},at=pos+1;
  queue.splice(at,0,song);shiftAt(at,1);played.add(song.id[0]);
- beginMix();if(mix){mix.F=Math.min(mix.F,3.2);mix.fast=true}ui();flash();
+ beginMix();if(mix){mix.F=Math.min(mix.F,3.2+1.8*(mix.soft||0));mix.fast=true}ui();flash();
 }
 $("rmNext").onclick=removeNext;$("swapNext").onclick=playNext;
 /* side queue */
@@ -17352,7 +17357,7 @@ function jumpTo(j){
  if(!started||j<=pos)return;if(paused)setPaused(false);
  if(mix){D[mix.deck].p.stopVideo();mix=null;setVol(live,1);paintLayers(live,0)}
  const song=queue.splice(j,1)[0];shiftAt(j,-1);const at=pos+1;queue.splice(at,0,song);shiftAt(at,1);
- beginMix();if(mix){mix.F=Math.min(mix.F,3.2);mix.fast=true}ui();flash();
+ beginMix();if(mix){mix.F=Math.min(mix.F,3.2+1.8*(mix.soft||0));mix.fast=true}ui();flash();
 }
 function shuffleNow(){
  if(!started)return;const b=qBase()+1,tail=queue.slice(b);
