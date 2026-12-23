@@ -17450,7 +17450,7 @@ $("acct").onclick=()=>user&&user.name?openProf():openGate();$("profX").onclick=c
 $("prof").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")closeProf();else if(e.key==="Tab"){const f=[...$("prof").querySelectorAll("button,a")].filter(x=>!x.hidden),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
 $("profOut").onclick=signOut;$("profPl").onclick=()=>{closeProf();$("ytHome").click()};
 /* "Who's on the aux?" comes first on every visit until someone signs in with Google; after that it only returns when they sign out. A guest skips it only when coming back from one of our own pages or from a "Play this set" link. */
-const ownPage=(()=>{try{return new URLSearchParams(location.search).has("l")||(document.referrer&&new URL(document.referrer).origin===location.origin&&performance.getEntriesByType("navigation")[0]?.type!=="reload")}catch{return false}})();
+const ownPage=(()=>{try{return new URLSearchParams(location.search).has("l")||(document.referrer&&new URL(document.referrer).origin===location.origin&&performance.getEntriesByType("navigation")[0]?.type!=="reload")||performance.getEntriesByType("navigation")[0]?.type==="back_forward"}catch{return false}})();
 paintAcct();if(user)try{paintYt()}catch{}if(!user||(!user.name&&!ownPage))openGate();
 try{history.replaceState({v:"home"},"")}catch{}
 addEventListener("popstate",e=>{
