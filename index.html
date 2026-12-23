@@ -1176,7 +1176,14 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
 @media(max-width:640px){body:has(#home[hidden]) #bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
 @media(max-height:520px){#bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
 body.playing #bgmBtn,body.gating #bgmBtn,body:has(#djFrame:not([hidden])) #bgmBtn{display:none}
-</style><style id="bestcss">.chip.best:not([aria-pressed=true]){border-color:var(--acc);box-shadow:0 0 18px -6px var(--acc)}.chip.best::before{content:"★";margin-right:8px;font-size:.8em;color:var(--acc)}.chip.best[aria-pressed=true]::before{color:inherit}.artbest{margin:18px 0 0;font-size:18px;font-weight:700;color:var(--ink)}.card[aria-pressed=true] .bt{display:none}</style><style id="ctacss">#player .sidedots{display:none!important}@media(min-width:900px) and (min-height:600px){.cta>.big:not(.wide){font-size:29px!important;padding:19px 40px!important}}#player .kp{outline:3px solid var(--acc)!important;outline-offset:3px;filter:brightness(1.35)}#player button.kp{transform:scale(.94)!important;transition:transform .09s!important}#player #wave.kp{outline:none!important}.cta.lift{background:none;padding-bottom:calc(14px + var(--ctaup,0px))}</style></head>
+</style><style id="bestcss">.chip.best:not([aria-pressed=true]){border-color:var(--acc);box-shadow:0 0 18px -6px var(--acc)}.chip.best::before{content:"★";display:inline-block;margin-right:8px;font-size:.8em;color:var(--acc);animation:starin .5s cubic-bezier(.3,1.5,.5,1) var(--pd,0ms) backwards}
+@keyframes starin{from{opacity:0;transform:scale(0) rotate(-140deg);margin-right:-.9em}}
+.card,.card.best{transition:transform .12s,background .12s,border-color .35s ease,box-shadow .45s ease}.chip{transition:border-color .35s ease,box-shadow .45s ease}
+.card .bt{transform-origin:100% 100%;white-space:nowrap;opacity:0}
+.card .bt.in{opacity:1;animation:btin .58s cubic-bezier(.2,.8,.3,1) var(--pd,0ms) backwards}
+@keyframes btin{0%{opacity:0;transform:translateY(16px) scale(.3) rotate(9deg);clip-path:inset(0 0 0 78% round 99px)}45%{opacity:1;transform:translateY(-6px) scale(1.12) rotate(-3deg);clip-path:inset(0 0 0 0 round 99px)}70%{transform:translateY(1px) scale(.97) rotate(1deg)}100%{transform:none;clip-path:inset(0 0 0 0 round 99px)}}
+.card .bt.bye{animation:btout .22s ease-in forwards}@keyframes btout{from{opacity:1}to{opacity:0;transform:translateY(8px) scale(.6)}}
+@media(prefers-reduced-motion:reduce){.card .bt.in,.chip.best::before{animation:btfade .25s ease var(--pd,0ms) backwards}@keyframes btfade{from{opacity:0}}}.chip.best[aria-pressed=true]::before{color:inherit}.artbest{margin:18px 0 0;font-size:18px;font-weight:700;color:var(--ink)}.card[aria-pressed=true] .bt{display:none}</style><style id="ctacss">#player .sidedots{display:none!important}@media(min-width:900px) and (min-height:600px){.cta>.big:not(.wide){font-size:29px!important;padding:19px 40px!important}}#player .kp{outline:3px solid var(--acc)!important;outline-offset:3px;filter:brightness(1.35)}#player button.kp{transform:scale(.94)!important;transition:transform .09s!important}#player #wave.kp{outline:none!important}.cta.lift{background:none;padding-bottom:calc(14px + var(--ctaup,0px))}</style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="mk"><svg class="mb" viewBox="0.00 10.33 107.76 116.00"><path fill-rule="evenodd" d="M.5 124.75L46 124.5C82 124.5 106.1 112 106.1 86C106.1 69.5 95 57.8 78 57.8L72 57.4C81 52 89.1 43.5 89.1 30C89.1 19 80 11.6 67.5 11.6C62.5 11.6 58.5 12.6 54.5 13.6L19.5 21.4C13 22.8 10.5 24 9 29.3L4.35 48L27.6 42.7ZM25.9 110.1L33 78.75C44 75.4 56 71.4 65.5 71.4C75.5 71.4 80.8 75.8 80.8 83C80.8 95 71.5 103.3 57.8 105.4ZM37.3 61.9L40.2 47.5C41 43.5 39.5 42 36.3 40.2C45 37.5 53 35 59.5 35C64.5 35 67 37.2 66.8 41C66.2 47 56 53.5 46.5 58.5Z"/></svg><svg class="mr" viewBox="92.45 1.75 35.55 55.60"><path d="M94.1 34.2L95.4 35L116.5 9.3L107.55 3.4ZM96.4 41.9L97.2 42.9L126.2 33.4L122.9 25.9ZM95.1 48.7L94.9 49.9L110.7 55.8L111.7 50.9Z"/></svg></span></span></div>
 <script id="logosound">/* The logo's own sound: two taps and one dhol hit, in time with the roar. Browsers hold sound back until the first touch, so where it cannot play with the logo it plays on the very first tap, click or key anywhere, once per visit, and never over the player or the DJ zone. The music button turns it off too. */
@@ -16284,7 +16291,12 @@ function artMatch(langs,kinds,picked,n=10){const inn=all().filter(s=>(!langs.siz
  SONGS.forEach(s=>artistsOf(s).forEach(a=>{if(c[a])tot[a]=(tot[a]||0)+1}));
  for(const a in c){const o=c[a];if(o.n<3)continue;sc[a]=(o.n+o.f*5+o.d*4)*(.45+Math.min(1,o.n/(tot[a]||o.n)))}
  const u=new Set();return bestOf(sc,picked,n+6).filter(a=>!u.has(a.toLowerCase())&&u.add(a.toLowerCase())).slice(0,n)}
-function mark(c,why){c.classList.toggle("best",!!why);let b=c.querySelector(".bt");if(!why)return b&&b.remove();if(!b){b=document.createElement("i");b.className="bt";c.append(b)}b.textContent=why}
+/* the badge pops up out of the corner of its card and unrolls, the next one a beat later; when the pick changes it folds away again, never just blinks */
+function mark(c,why,i=0,wait=0){let b=c.querySelector(".bt:not(.bye)");c.classList.toggle("best",!!why);
+ if(!why){if(b){b.classList.remove("in");b.classList.add("bye");setTimeout(()=>b.remove(),240)}return}
+ if(b&&b.textContent===why)return;c.querySelectorAll(".bt.bye").forEach(x=>x.remove());
+ if(!b){b=document.createElement("i");c.append(b)}b.className="bt";b.textContent=why;b.style.setProperty("--pd",(wait+i*130)+"ms");void b.offsetWidth;b.classList.add("in");c.style.setProperty("--pd",(wait+i*130)+"ms")}
+function markAll(box,key,m){const w=box._seen?0:330;box._seen=1;let n=0;[...box.children].forEach(c=>{const on=m.set.includes(c.dataset[key]);mark(c,on?m.why:"",on?n++:0,w)})}
 function card(b,s,pressed,fn){const c=document.createElement("button");c.className="card";c.setAttribute("aria-pressed",pressed);c.innerHTML="<b></b><span></span>";c.firstChild.textContent=b;c.lastChild.textContent=s;c.onclick=()=>{fn();c.setAttribute("aria-pressed",!(c.getAttribute("aria-pressed")==="true"))};return c}
 
 
@@ -16309,9 +16321,9 @@ function gate(hit){
 /* keep "Pro DJ zone" clear of the fixed Back button at any window width */
 function fitPro(){const p=$("proBtn"),s=$("s0");if(s.hidden||innerWidth<1000)return;s.style.setProperty("--backgap","0px");const g=p.getBoundingClientRect(),b=$("toHome").getBoundingClientRect();if(g.bottom>b.top&&g.top<b.bottom&&g.right>b.left-14)s.style.setProperty("--backgap",Math.ceil(g.right-b.left+14)+"px")}
 addEventListener("resize",fitPro);
-function markLangs(){const m=langMatch(ans.lang);[...$("langs").children].forEach(c=>mark(c,m.set.includes(c.dataset.l)?m.why:""))}
+function markLangs(){const m=langMatch(ans.lang);markAll($("langs"),"l",m)}
 function page0(){ans.surprise=false;
- $("langs").replaceChildren(...LANGS.map(l=>{const n=all().filter(s=>s.lang===l).length;if(!n)return"";const c=card(l,"∞ Endless songs",ans.lang.has(l),()=>{toggle(ans.lang,l);markLangs()});c.dataset.l=l;return c}).filter(Boolean));markLangs();
+$("langs")._seen=0;$("langs").replaceChildren(...LANGS.map(l=>{const n=all().filter(s=>s.lang===l).length;if(!n)return"";const c=card(l,"∞ Endless songs",ans.lang.has(l),()=>{toggle(ans.lang,l);markLangs()});c.dataset.l=l;return c}).filter(Boolean));markLangs();
  const sh=ans.mode==="shaadi";$("langH").textContent=ans.seasonal?"Which languages for "+LOOK_NAMES[ans.seasonal]+" songs?":sh?"Which languages for the shaadi?":"What are we playing?";$("langSub").textContent=sh?"Step 1 of 5. Pick every language the families want, then choose the function next.":(ans.seasonal?"Only "+LOOK_NAMES[ans.seasonal]+" songs play, no genres. Pick at least one language.":"Pick at least one language. You can pick more than one.");
  $("langNote").textContent="Coming soon: Rajasthani, Kannada, Malayalam. Add your own songs on the set page.";
 
@@ -16337,7 +16349,7 @@ function page1(){
    c.addEventListener("pointerenter",heal);c.addEventListener("pointerleave",back);c.addEventListener("focus",heal);c.addEventListener("blur",back)}
   c.onclick=()=>{toggle(ans.kind,k);ans.last=k;if(k==="techno"&&ans.kind.has(k))loadTechno().catch(()=>{});c.setAttribute("aria-pressed",ans.kind.has(k));markKinds();applyTheme(themeNow(),true)};kG.append(c)});
  const langs=ans.lang.size?[...ans.lang].join(" + "):"All languages";
- const markKinds=()=>{const m=kindMatch(ans.lang,ans.kind);[...kG.children].forEach(c=>mark(c,m.set.includes(c.dataset.k)?m.why:""));if(ans.mode!=="shaadi")$("kindSub").textContent=ans.kind.size?langs+" + "+[...ans.kind].map(kName).join(" + ")+"."+(m.set.length?" Goes well with it: "+m.set.map(kName).join(", ")+".":""):langs+". Best with it: "+m.set.map(kName).join(", ")+". Pick at least one."};
+ const markKinds=()=>{const m=kindMatch(ans.lang,ans.kind);markAll(kG,"k",m);if(ans.mode!=="shaadi")$("kindSub").textContent=ans.kind.size?langs+" + "+[...ans.kind].map(kName).join(" + ")+"."+(m.set.length?" Goes well with it: "+m.set.map(kName).join(", ")+".":""):langs+". Best with it: "+m.set.map(kName).join(", ")+". Pick at least one."};
  const sh=ans.mode==="shaadi";root.append(sh?fnG:kG);$("occH").textContent=sh?"Which function?":"What's the occasion?";
  $("kinds").replaceChildren(root);gate();
  if(sh)$("kindSub").textContent="Pick the function. Songs come in every language.";else markKinds();
@@ -16351,11 +16363,11 @@ function renderArts(){
  ans.artist.forEach(a=>{if(!seen.has(a.toLowerCase())){seen.add(a.toLowerCase());extra.push(a)}});
  /* the best artists for this language and genre come first with a star; picking one also stars the artists who sing with them. Nothing moves while tapping. */
  const starNow=()=>new Set(artMatch(ans.lang,ans.kind,ans.artist)),st0=starNow(),front=new Set([...ans.artist,...st0]);if(!q){const pos=[...front];have.sort((a,b)=>(front.has(a)?pos.indexOf(a):1e6)-(front.has(b)?pos.indexOf(b):1e6))}
- const restar=()=>{const s=starNow();[...$("arts").children].forEach(c=>c.classList.toggle("best",s.has(c.textContent)))};
+ const restar=()=>{const s=starNow();let n=0;[...$("arts").children].forEach(c=>{const on=s.has(c.textContent);if(on&&!c.classList.contains("best"))c.style.setProperty("--pd",n++*70+"ms");c.classList.toggle("best",on)})};
  {const w=[...ans.lang].concat([...ans.kind].map(kName),ans.fn?[occ().l]:[]).join(" + ");$("artBest").hidden=!st0.size;$("artBest").textContent="★ Best for "+(w||"this mix")+". Pick two or three for the best result."}
  const mk=(a,isNew)=>{const c=document.createElement("button");c.className="chip"+(isNew?" new":"")+(st0.has(a)?" best":"");c.textContent=a;c.setAttribute("aria-pressed",ans.artist.has(a));c.onclick=()=>{toggle(ans.artist,a);c.setAttribute("aria-pressed",ans.artist.has(a));restar()};return c};
  const list=[...have.map(a=>[a,0]),...extra.map(a=>[a,1])].filter(([a])=>a.toLowerCase().includes(q));
- $("arts").replaceChildren(...list.map(([a,n])=>mk(a,n)));
+ {let k=0;$("arts").replaceChildren(...list.map(([a,n])=>{const c=mk(a,n);if(!q&&st0.has(a))c.style.setProperty("--pd",330+k++*55+"ms");return c}))}
  if(!list.length)$("arts").textContent="No artist with that name here. Press Enter to add them.";
 }
 $("artQ").addEventListener("keydown",e=>{if(e.key==="Enter"&&$("artQ").value.trim()){e.stopPropagation();ans.artist.add($("artQ").value.trim().replace(/\b\w/g,c=>c.toUpperCase()));$("artQ").value="";renderArts()}});
