@@ -15983,6 +15983,26 @@ const MOODRX={party:/remix|\bdj\b|party|dance|club|banger|bhangra|nachde|naach|t
  gym:/gym|workout|beast|power|motivat|sultan|zinda|sher|warrior|insane|hustle|rise|maidan/i};
 const MOODART={party:/badshah|honey singh|diljit|guru randhawa|mika|ap dhillon|karan aujla|sidhu|jasmine|raftaar|nora/i,romantic:/arijit|atif|jubin|darshan raval|armaan|shreya|sonu nigam|vishal mishra|sid sriram|b praak/i,chill:/prateek kuhad|anuv jain|ritviz/i,sad:/mohit chauhan|\bkk\b/i,gym:/divine|emiway/i};
 function moodScores(title,artist){const o={};MOODS.forEach(m=>{const v=(MOODRX[m].test(title)?2:0)+(MOODART[m].test(artist)?1:0);if(v)o[m]=v});return o}
+/* Shaadi functions: real wedding songs mixed with party songs. Three lanes: famous songs for that function, songs that are plainly about a wedding, and dance songs that fit the function. */
+const WEDT={"sangeet": ["London Thumakda", "Gallan Goodiyaan", "Kala Chashma", "Nachde Ne Saare", "Ainvayi Ainvayi", "Desi Girl", "Sauda Khara Khara", "Maahi Ve", "Mehndi Laga Ke Rakhna", "Dola Re Dola", "Dilliwaali Girlfriend", "Badtameez Dil", "The Breakup Song", "Morni Banke", "Chogada", "Nagada Sang Dhol", "Jhoome Jo Pathaan", "Kar Gayi Chull", "Tamma Tamma Again", "Dhol Jageero Da", "Aankh Marey", "Ghungroo", "Chammak Challo", "Punjabi Wedding Song", "Patola"], "baraat": ["Aaj Mere Yaar Ki Shaadi Hai", "Mundian To Bach Ke", "Tunak Tunak Tun", "Bolo Ta Ra Ra", "Ho Jayegi Balle Balle", "Sadi Gali", "Mauja Hi Mauja", "Dhol Jageero Da", "Jugni", "Gallan Goodiyaan", "Kala Chashma", "Abhi Toh Party Shuru Hui Hai", "Desi Girl", "Proper Patola", "Lak 28 Kudi Da", "High Rated Gabru", "Soni De Nakhre", "Bom Diggy Diggy", "Malhari", "Dhoom Machale", "Lungi Dance", "Zingaat", "Aankh Marey", "Suit Suit", "Dard-E-Disco"], "mehendi": ["Mehndi Laga Ke Rakhna", "Mehndi Hai Rachnewali", "Din Shagna Da", "Kudmayi", "Kabira", "Chitta Kukkad", "Navrai Majhi", "Nit Khair Manga", "Ranjha", "Raataan Lambiyan", "Kesariya", "Rang Lageya", "Dheere Dheere Se", "Saathiya", "Pehla Nasha", "Dil Diyan Gallan", "Tum Hi Ho Bandhu", "Maahi Ve", "Nachde Ne Saare"], "haldi": ["Mehndi Laga Ke Rakhna", "Mehndi Hai Rachnewali", "Din Shagna Da", "Kudmayi", "Kabira", "Chitta Kukkad", "Navrai Majhi", "Nit Khair Manga", "Ranjha", "Rang Lageya", "Maahi Ve", "Nachde Ne Saare", "London Thumakda", "Balam Pichkari", "Gallan Goodiyaan", "Gallan Goodiyaan", "Maahi Ve", "Nachde Ne Saare", "Morni Banke", "Desi Girl", "Navrai Maajhi", "Zingaat", "Sauda Khara Khara"]};
+const WEDRX=/\b(shaa?di|byah?|biyah|vivah\w*|dulh[ae]n?|dulhaniya|baa?raat\w*|barati|baraati|meh[ea]?ndi|mehandi|haldi|halad\w*|sangeet|sehra|ghodi|ghunghat|bann[ao]|banni|sajan\w*|saajan\w*|jaimala|varmala|kangan\w*|chudiyan?|choodi\w*|bindiya|jhumka|payal\w*|lehenga|shagna\w*|kudmayi|wedding|marriage|kalyanam|pelli\w*|navr[iae]\w*|bhangra|giddha|dhol|dholna|thumka\w*|nach|nachle|nachde|naach|balle|patola|lagn\w*|varghodo|sasural|jhanjar\w*)\b/i;
+const WEDNO=/\b(vid+aa?i|bidaa?i|doli|judaai|bewafa|alvida|bhole|shiv|mata|maa|mai|sheronwali|sherawali|jai|jay|ganpati|ganesha?|devi|chhath|sai|allah|khuda|rula\w*|ro|krishna|kanhaiya|ram|bhajan|aarti|pt|nagin|chudail|sad|dard|jihad|death)\b/i;
+const wkey=x=>norm(x).replace(/[^a-z0-9 ]/g," ").replace(/ +/g," ").trim();
+const wedFam=fn=>{const c=wedFam.c||(wedFam.c={});if(c[fn])return c[fn];const S1=new Set((WEDT[fn]||[]).map(wkey)),P=[];const F=FNSONGS[fn]||{};for(const l in F)for(const x of F[l])P.push([l,wkey(x)+" "]);return c[fn]={S1,P}};
+const wedLane=s=>{const{S1,P}=wedFam(ans.fn),k=wkey(s.t);if(k.length<4)return 2;if((S1.has(k)&&["Hindi","Punjabi","Marathi"].includes(s.lang))||P.some(([l,x])=>l===s.lang&&x.startsWith(k+" ")&&(k.includes(" ")||x.trim()===k||artistsOf(s).some(a=>x.includes(wkey(a).split(" ").pop())))))return 0;return s.lang!=="English"&&WEDRX.test(s.t)&&!WEDNO.test(s.t)&&!s.kinds.includes("sad")?1:2};
+function wedMix(ranked,exclude){
+ const fn=ans.fn,o=OCC.find(x=>x.k===fn);if(!o)return ranked;const engOk=ans.lang.has("English")||fn==="cocktail"||fn==="afterparty",old=s=>exclude&&exclude.has(s.id[0]);
+ const L=[[],[],[]],have=new Set(),tt=new Set(),dance=fn!=="mehendi"&&fn!=="cocktail";
+ const put=(s,n)=>{const k=wkey(s.t);if(have.has(s.id[0])||tt.has(k))return;have.add(s.id[0]);tt.add(k);L[n].push(s)};
+ const pool=shuffleRaw(byLang().filter(s=>!DERIV.test(s.t)));
+ pool.forEach(s=>{const n=wedLane(s);if(n===0||(n===1&&(dance?s.e>=3:s.e<=4)))put(s,n)});
+ ranked.forEach(s=>{if((s.lang!=="English"||engOk)&&!WEDNO.test(s.t)&&!SADW.test(s.t)&&!s.kinds.includes("sad")&&(!dance||s.kinds.includes("party")))put(s,2)});
+ L.forEach((a,i)=>{L[i]=a.filter(s=>!old(s)).concat(a.filter(old).sort((x,y)=>seen.indexOf(x.id[0])-seen.indexOf(y.id[0])))});
+ const turn=fn==="cocktail"||fn==="afterparty"?[0,2,0,2,2]:[0,1,2,0,2],out=[];let i=0,miss=0;
+ while(out.length<120&&miss<5){let n=turn[i++%5];if(!L[n].length||old(L[n][0])){const f=[1,0,2].find(q=>(q!==1||turn.includes(1))&&L[q].length&&!old(L[q][0]));if(f!==undefined)n=f} // a song nobody has heard yet comes before a repeat
+  const s=L[n].shift();if(s){miss=0;out.push(s)}else miss++}
+ return out.length>=8?out:ranked}
+const shuffleRaw=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function pickSongs(exclude,prev){
  const win=winOf(),crowd=ans.crowd;
  if(ans.custom){ // custom playlist mode: only this playlist, songs that fit the chosen moods first, the rest after
@@ -16026,6 +16046,7 @@ function pickSongs(exclude,prev){
   if(fresh.length<4&&old.length>fresh.length)note=note||"You have heard most songs in this set, so the oldest ones come back. More are found while it plays.";
  }
  if(!ans.custom&&!ans.seasonal){const od=ranked.filter(s=>!DERIV.test(s.t));ranked=od.concat(ranked.filter(s=>DERIV.test(s.t)))} // originals first, other versions only after
+ if(ans.mode==="shaadi"&&ans.fn&&!ans.artist.size&&ans.crowd!=="solo")ranked=wedMix(ranked,exclude);
  let top=ranked.slice(0,40);
  if(ans.lang.size>1){ // several languages picked: take turns between them so the set is a true shuffle
   const lanes=[...ans.lang].map(l=>ranked.filter(s=>s.lang===l)).filter(a=>a.length);top=[];
@@ -17176,8 +17197,8 @@ goHome();
 const BGM=(()=>{
  const LOUD=.03,EDGE=.25,AC=window.AudioContext||window.webkitAudioContext,ALIAS={default:"winter",wedding:"shaadi"},
   T=new Set("shaadi mehendi haldi sangeet cocktail baraat afterparty spring summer monsoon autumn winter christmas newyear republic independence valentine holi diwali sankranti navratri dussehra ganesh".split(" "));
- const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=7");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
- const LEN={"shaadi":40,"haldi":35.55556,"christmas":38.4,"mehendi":38.4,"sangeet":30.96773,"cocktail":40.85104,"baraat":30.47619,"afterparty":30,"spring":41.73912,"summer":38.4,"monsoon":50.5263,"autumn":48,"winter":50.5263,"newyear":34.28571,"republic":51.89188,"independence":50.5263,"valentine":58.18181,"holi":36.92306,"diwali":43.63635,"sankranti":38.4,"navratri":34.28571,"dussehra":45.71429,"ganesh":33.10345};
+ const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=8");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
+ const LEN={"shaadi":40,"haldi":35.55556,"christmas":34.78261,"mehendi":38.4,"sangeet":30.96773,"cocktail":40.85104,"baraat":30.47619,"afterparty":30,"spring":41.73912,"summer":38.4,"monsoon":50.5263,"autumn":48,"winter":50.5263,"newyear":34.28571,"republic":51.89188,"independence":50.5263,"valentine":58.18181,"holi":36.92306,"diwali":43.63635,"sankranti":38.4,"navratri":34.28571,"dussehra":45.71429,"ganesh":33.10345};
  /* ---- playing it ---- */
  let ctx=null,out=null,shut=true,now=null,nowKey="",busy="",sleep=0,rest=0,on=store.get("bw-bgm",1)!==0;const kept=new Map();
  const want=()=>{if(!on||document.hidden||!$("djFrame").hidden||!$("player").classList.contains("off")||document.getElementById("splash"))return"";let k=ans.mode==="shaadi"&&$("home").hidden?(ans.fn||"shaadi"):themeKey;k=ALIAS[k]||k;return T.has(k)?k:"winter"};
