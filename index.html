@@ -17175,8 +17175,8 @@ goHome();
 const BGM=(()=>{
  const LOUD=.055,EDGE=.25,AC=window.AudioContext||window.webkitAudioContext,ALIAS={default:"winter",wedding:"shaadi"},
   T=new Set("shaadi mehendi haldi sangeet cocktail baraat afterparty spring summer monsoon autumn winter christmas newyear republic independence valentine holi diwali sankranti navratri dussehra ganesh".split(" "));
- const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=4");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
- const LEN={"shaadi":45.71429,"haldi":45.71429,"christmas":55.3846,"mehendi":62.60868,"sangeet":30.96773,"cocktail":46.82925,"baraat":30.47619,"afterparty":30,"spring":51.89188,"summer":48,"monsoon":58.18181,"autumn":54.85714,"winter":58.18181,"newyear":53.33333,"republic":51.89188,"independence":50.5263,"valentine":56.47057,"holi":48,"diwali":53.33333,"sankranti":48,"navratri":34.28571,"dussehra":54.85714,"ganesh":33.10345};
+ const file=async k=>{const r=await fetch("bgm/"+k+".mp3?v=6");if(!r.ok)throw new Error("no file");const a=await r.arrayBuffer();return new Promise((y,n)=>{const p=ctx.decodeAudioData(a,y,n);if(p&&p.then)p.then(y,n)})};
+ const LEN={"shaadi":40,"haldi":35.55556,"christmas":38.4,"mehendi":38.4,"sangeet":30.96773,"cocktail":40.85104,"baraat":30.47619,"afterparty":30,"spring":41.73912,"summer":38.4,"monsoon":50.5263,"autumn":48,"winter":50.5263,"newyear":34.28571,"republic":51.89188,"independence":50.5263,"valentine":51.89188,"holi":36.92306,"diwali":43.63635,"sankranti":38.4,"navratri":34.28571,"dussehra":45.71429,"ganesh":33.10345};
  /* ---- playing it ---- */
  let ctx=null,out=null,shut=true,now=null,nowKey="",busy="",sleep=0,rest=0,on=store.get("bw-bgm",1)!==0;const kept=new Map();
  const want=()=>{if(!on||document.hidden||!$("djFrame").hidden||!$("player").classList.contains("off")||document.getElementById("splash"))return"";let k=ans.mode==="shaadi"&&$("home").hidden?(ans.fn||"shaadi"):themeKey;k=ALIAS[k]||k;return T.has(k)?k:"winter"};
