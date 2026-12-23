@@ -1120,6 +1120,14 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
 .page>*:not(.logo):not(.back):not(.top):not(:has(.logo,.back,#proBtn)){animation:pgin .38s ease backwards}
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.page>*{animation:none!important}}
+</style><style id="introcss">
+#player.intro #ui{animation:uiin .6s .15s ease backwards}@keyframes uiin{from{opacity:0}}
+</style><style id="qbtncss">
+#player #qBtn{width:auto!important;min-width:44px;padding:0 16px 0 13px!important;gap:8px;border-radius:999px!important;background:var(--acc)!important;border-color:transparent!important;color:var(--on,#0b0b0d)!important;font:800 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;white-space:nowrap}
+#player #qBtn .ico{color:inherit}
+#player.qopen #qBtn{background:#ffffff1f!important;color:var(--ink)!important}
+#bMute{white-space:nowrap!important}@media(max-width:820px){#bMute{padding-inline:12px!important;letter-spacing:.02em!important}#player #summary{display:block!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}#player #qBtn{padding:0 13px 0 11px!important;font-size:14px!important}}
+#qBtn.glow{animation:qglow 1.5s ease-out 2.6s 4}@keyframes qglow{0%{box-shadow:0 0 0 0 var(--acc)}70%,100%{box-shadow:0 0 0 13px transparent}}
 </style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="mk"><svg class="mb" viewBox="0.00 10.33 107.76 116.00"><path fill-rule="evenodd" d="M.5 124.75L46 124.5C82 124.5 106.1 112 106.1 86C106.1 69.5 95 57.8 78 57.8L72 57.4C81 52 89.1 43.5 89.1 30C89.1 19 80 11.6 67.5 11.6C62.5 11.6 58.5 12.6 54.5 13.6L19.5 21.4C13 22.8 10.5 24 9 29.3L4.35 48L27.6 42.7ZM25.9 110.1L33 78.75C44 75.4 56 71.4 65.5 71.4C75.5 71.4 80.8 75.8 80.8 83C80.8 95 71.5 103.3 57.8 105.4ZM37.3 61.9L40.2 47.5C41 43.5 39.5 42 36.3 40.2C45 37.5 53 35 59.5 35C64.5 35 67 37.2 66.8 41C66.2 47 56 53.5 46.5 58.5Z"/></svg><svg class="mr" viewBox="92.45 1.75 35.55 55.60"><path d="M94.1 34.2L95.4 35L116.5 9.3L107.55 3.4ZM96.4 41.9L97.2 42.9L126.2 33.4L122.9 25.9ZM95.1 48.7L94.9 49.9L110.7 55.8L111.7 50.9Z"/></svg></span></span></div>
@@ -1273,7 +1281,7 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
   <div class="qt"><button id="qMore" class="mini" type="button" title="Find more songs for this set">⟳ Load more songs</button></div>
   <ol id="qList"></ol></aside>
  <div id="ui">
-  <div class="top"><span class="logo" aria-label="bawaal, home" title="Home" role="button" tabindex="0"><span class="l1"><b class="wm" aria-hidden="true"></b></span><span class="l2" aria-hidden="true"><i class="ico i-home" aria-hidden="true"></i>Home</span></span><button class="pill" id="summary" type="button" aria-label="Change the vibe"></button><div class="row"><button class="pill" id="pp"><i class="ico i-pause" aria-hidden="true"></i>0:00 / 0:00</button> <button class="x" id="vibeX" aria-label="Change the vibe" title="Change the vibe"><i class="ico i-spark" aria-hidden="true"></i></button> <button class="x" id="vShow" aria-label="Show the video clearly" title="Show the video clearly" aria-pressed="false"><i class="ico i-spark" aria-hidden="true"></i></button> <button class="x" id="qBtn" aria-label="Show queue" title="Queue (Q)"><i class="ico i-list" aria-hidden="true"></i></button> <button class="x" id="dbg" aria-label="About Bawaal" title="About Bawaal"><i class="ico i-info" aria-hidden="true"></i></button> <button class="x" id="close" aria-label="Close player"><i class="ico i-x" aria-hidden="true"></i></button></div></div>
+  <div class="top"><span class="logo" aria-label="bawaal, home" title="Home" role="button" tabindex="0"><span class="l1"><b class="wm" aria-hidden="true"></b></span><span class="l2" aria-hidden="true"><i class="ico i-home" aria-hidden="true"></i>Home</span></span><button class="pill" id="summary" type="button" aria-label="Change the vibe"></button><div class="row"><button class="pill" id="pp"><i class="ico i-pause" aria-hidden="true"></i>0:00 / 0:00</button> <button class="x" id="vibeX" aria-label="Change the vibe" title="Change the vibe"><i class="ico i-spark" aria-hidden="true"></i></button> <button class="x" id="vShow" aria-label="Show the video clearly" title="Show the video clearly" aria-pressed="false"><i class="ico i-spark" aria-hidden="true"></i></button> <button class="x" id="qBtn" aria-label="Show queue" title="Queue (Q)"><i class="ico i-list" aria-hidden="true"></i><span class="qtx">Up next</span></button> <button class="x" id="dbg" aria-label="About Bawaal" title="About Bawaal"><i class="ico i-info" aria-hidden="true"></i></button> <button class="x" id="close" aria-label="Close player"><i class="ico i-x" aria-hidden="true"></i></button></div></div>
   <div class="decks">
    <div class="deck main"><div class="lab"><span id="labA">DECK A</span><em>LIVE<span class="meq" aria-hidden="true"><s></s><s></s><s></s><s></s></span></em></div><h2 id="tA"></h2><div class="art" id="aA"></div>
     <canvas id="wave" aria-label="Song waveform. Drag the IN or OUT marker to change where the song starts and ends."></canvas><span class="hint" id="hint">↔ Drag IN or OUT on the wave, whichever is closer. I'll remember.</span></div>
@@ -16017,7 +16025,7 @@ $("setInfo").after(lenRow());setTimeout(paintLen);
 const inOf=s=>hooks[s.id[0]]??s.inn;
 const dur=s=>s.dur||215;
 const outOf=s=>s.full?dur(s):Math.min(Math.max(outs[s.id[0]]??inOf(s)+lenOf(),inOf(s)+8),dur(s)-6);
-function renderSet(){
+function renderSet(){clearTimeout(renderSet.v);renderSet.v=setTimeout(preVinyl,900);
  const mins=Math.round(queue.reduce((n,s)=>n+(outOf(s)-inOf(s)),0)/60);
  $("setInfo").textContent=`${queue.length} songs ready · endless · about ${mins} minutes in this first batch`;
  const rows=queue.slice(0,14);
@@ -16432,14 +16440,40 @@ function drawVinyl(){
 }
 let vinylT=0;addEventListener("resize",()=>{clearTimeout(vinylT);vinylT=setTimeout(()=>{if(started)drawVinyl()},300)});
 function setSummary(){$("summary").textContent=[ans.custom?(ans.customName||"My playlist"):[...ans.lang].join(" + ")||"All languages",[ans.fn?occ().l:"",...[...ans.kind].map(k=>KINDS.find(x=>x[0]===k)[1])].filter(Boolean).join(" + "),ans.artist.size?ans.artist.size+(ans.artist.size===1?" artist":" artists"):"",NIGHT.find(n=>n[0]===ans.night)[1],CROWD.find(c=>c[0]===ans.crowd)[1]].filter(Boolean).join(" · ")}
+/* Opening: the record rolls in from the side to its own place while the first song loads (and finds its best part) in silence. Then the music fades in. */
+let intro=null;
+function preVinyl(){const e=$("rec");if(!$("player").classList.contains("off"))return;e.style.setProperty("display","block");drawVinyl();e.style.removeProperty("display")} // drawn while the set page is open, so the player opens without a hitch
+function startIntro(){
+ endIntro();const e=$("rec"),size=e.offsetWidth;$("player").classList.add("intro");
+ e.animate([{translate:size*.56+"px 0px",rotate:"60deg"},{translate:"0px 0px",rotate:"0deg"}],{duration:1100,easing:"cubic-bezier(.16,.84,.3,1)",fill:"backwards",id:"intro"});
+ $("agent").textContent="Loading your first song…";
+ intro={t:performance.now(),open:0,ok:0,fade:0,q:queue[0]};intro.iv=setInterval(introStep,50)}
+function introStep(){
+ const I=intro,n=performance.now();if(!I)return;
+ if(!started){endIntro();return}
+ const d=D[live],s=queue[pos];let st=-1,c=0;try{st=d.p.getPlayerState();c=d.p.getCurrentTime()||0}catch{}
+ const ad=!!(d.adv||d.ad),moved=mix||s!==I.q;
+ if(st===1&&c>0&&!ad){I.ok=I.ok||n}else I.ok=0;
+ const set=I.ok&&n-I.ok>(s.seeked||s.full||hooks[s.id[0]]!==undefined||s.inn!==40?350:900); // the jump to the best part is done
+ if(!I.open&&(moved||(n-I.t>1700&&(set||ad||!$("tapPlay").hidden||n-I.t>8000))))openIntro();
+ if(moved){if(!mix&&!IOS)setVol(live,1);intro=null;clearInterval(I.iv);return}
+ if(IOS){if(I.open&&n-I.open>1400){intro=null;clearInterval(I.iv)}return}
+ if(ad&&!I.fade){if(!I.adv){I.adv=1;setVol(live,1)}return} // an ad keeps its own sound
+ if(I.adv&&!I.fade){I.adv=0;setVol(live,0)}
+ if(I.open&&set&&!I.fade)I.fade=n;
+ if(I.fade){const k=Math.min(1,(n-I.fade)/2000);setVol(live,Math.sin(SM(k)*Math.PI/2));if(k>=1){intro=null;clearInterval(I.iv)}}}
+function openIntro(){
+ const s=queue[pos];intro.open=performance.now();$("player").classList.remove("intro");
+ if(s&&$("agent").textContent.startsWith("Loading your first"))say(`Cutting at ${fmt(outOf(s))}, energy ${ans.night==="down"?"coming down":"going up"}`)}
+function endIntro(){if(intro){clearInterval(intro.iv);intro=null}$("rec").getAnimations().filter(a=>a.id==="intro").forEach(a=>a.cancel());$("player").classList.remove("intro")}
 function startPlayer(){buildPdecor();
- if(!queue.length)return;
- $("player").classList.remove("off");setTimeout(drawVinyl,30);setSummary();navPush("player");
+ if(!queue.length)return;setQ(false);$("qBtn").classList.toggle("glow",!store.get("bw-qseen",0));
+ $("player").classList.remove("off");drawVinyl();setSummary();navPush("player");
  pos=0;live=0;mix=null;paused=false;started=true;keepAwake();mediaSetup();$("paused").hidden=true;paintLayers(0,0);
- queue.forEach(s=>s.dead=false);played.add(queue[0].id[0]);loadDeck(0,0,1);ui();say(`Cutting at ${fmt(outOf(queue[0]))}, energy ${ans.night==="down"?"coming down":"going up"}`);
+ queue.forEach(s=>s.dead=false);played.add(queue[0].id[0]);loadDeck(0,0,IOS?1:0);ui();startIntro();
  store.get("bw-hint",0)||($("hint").hidden=false);
 }
-function stopPlayer(){started=false;try{keeper&&keeper.pause();if("mediaSession"in navigator){navigator.mediaSession.playbackState="none";navigator.mediaSession.metadata=null}}catch{};$("pdecor").replaceChildren();try{wl&&wl.release()}catch{}wl=null;mix=null;D.forEach(d=>d.p&&d.p.stopVideo());$("paused").hidden=true}
+function stopPlayer(){started=false;endIntro();try{keeper&&keeper.pause();if("mediaSession"in navigator){navigator.mediaSession.playbackState="none";navigator.mediaSession.metadata=null}}catch{};$("pdecor").replaceChildren();try{wl&&wl.release()}catch{}wl=null;mix=null;D.forEach(d=>d.p&&d.p.stopVideo());$("paused").hidden=true}
 function ensureStart(deck,s,t){
  if(!s||s.full||s.started0)return false;
  if(t<inOf(s)-4){s.started0=true;deck.p.seekTo(inOf(s),true);return true}
@@ -16671,10 +16705,11 @@ function shuffleNow(){
  if(tail.length<2)return say("Not enough songs queued to shuffle yet.");
  queue.splice(b,tail.length,...shuffleList(tail,queue[b-1]));ui();say("Shuffled the songs coming up");
 }
-function setQ(open){const p=$("player");p.classList.toggle("qopen",open);store.set("bw-q",open)}
+/* The list is closed when a party starts. Its button is lit up, and glows a few times until the list has been opened once. */
+function setQ(open){$("player").classList.toggle("qopen",open);$("qBtn").setAttribute("aria-expanded",String(!!open));if(open){store.set("bw-qseen",1);$("qBtn").classList.remove("glow")}}
 $("qBtn").onclick=()=>setQ(!$("player").classList.contains("qopen"));$("qHide").onclick=()=>setQ(false);
 $("qShuf").onclick=shuffleNow;$("qAuto").onclick=()=>{store.set("bw-shuf",!autoShuf());renderQ();say("Auto shuffle "+(autoShuf()?"on: new songs come in random order":"off: new songs come in a smooth energy order"))};
-setQ(store.get("bw-q",innerWidth>=900));
+setQ(false);
 function prevSong(){
  if(!started)return;if(paused)setPaused(false);
  const t=D[live].p.getCurrentTime(),s0=queue[pos];
