@@ -17136,8 +17136,8 @@ function fadeTo(k){
  if(IOS){ // slice transition: the two songs trade places in quick beats, like a DJ cutting between decks
   const tt=k*mix.F;setVol(mix.deck,tt>=.4?1:0);setVol(live,tt>=2?0:1);return}
  if(kd==="cut"){o=SM(k/.5);n=SM((k-.34)/.42);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
- /* The new song slips in very quietly under the old one and stays there. They trade places only as the cover changes, so the ear and the eye notice the new song together. */
- const F=mix.F,tt=k*F,H=Math.min(kd==="club"?3.8:3,F*.6),h=F-H,bed=kd==="club"?.2:kd==="dip"?.08:.13,u=SM(tt/h),q=SM((tt-h)/(H-.25));
+ /* A clean hand-over: the new song is silent until just before the cover changes, then the two trade places in about two seconds, so the ear and the eye notice the new song together. */
+ const F=mix.F,tt=k*F,H=Math.min(kd==="club"?3.8:3,F*.6),h=F-H,bed=kd==="club"?.12:.06,lead=Math.min(h,kd==="club"?3:1.2),u=SM((tt-h+lead)/lead),q=SM((tt-h)/(H-.25));
  setVol(mix.deck,tt<h?bed*u:bed+(1-bed)*Math.sin(q*Math.PI/2)**1.2);setVol(live,(1-.06*u)*Math.cos(q*Math.PI/2)**1.1)}
 setInterval(()=>{if(!mix||paused||!started||!mix.at||mix.t<=0)return;const k=Math.min(1,(mix.t+(D[mix.deck].p.getPlayerState()===1?(performance.now()-mix.at)/1000:0))/mix.F);fadeTo(k)},40);
 function beginMix(){
