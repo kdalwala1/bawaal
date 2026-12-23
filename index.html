@@ -1122,7 +1122,9 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
 @keyframes pgin{from{opacity:0;transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){.page>*{animation:none!important}}
 </style><style id="introcss">
-#player.intro #ui{animation:uiin .6s .15s ease backwards}@keyframes uiin{from{opacity:0}}
+/* the set page melts into the whole player in one go: background, text and record together */
+#player.enter{animation:plin .45s cubic-bezier(.4,0,.3,1) both}@keyframes plin{from{opacity:0}}
+@media(min-width:821px) and (max-height:700px){#hint{display:none!important}}
 </style><style id="qbtncss">
 #player #qBtn{width:auto!important;min-width:44px;padding:0 16px 0 13px!important;gap:8px;border-radius:999px!important;background:var(--acc)!important;border-color:transparent!important;color:var(--on,#0b0b0d)!important;font:800 15px/1 "Bricolage Grotesque",system-ui,sans-serif!important;white-space:nowrap}
 #player #qBtn .ico{color:inherit}
@@ -15602,9 +15604,9 @@ function planFade(a,b){
  else if(ea-eb>=2){kind="dip";F=7;name="dip, then bring it in"}
  else if(ea<=2&&eb<=2){kind="blend";F=13;name="long slow blend"}
  /* techno and house: the new track slides in under the old one, both play together through the middle, then the old one slips away */
- if(!IOS&&a&&b&&(a.lang===TH||b.lang===TH))return a.lang===b.lang?{kind:"club",F:12,name:"long club blend"}:{kind:"club",F:9,name:"smooth club blend"};
+ if(!IOS&&a&&b&&(a.lang===TH||b.lang===TH))return a.lang===b.lang?{kind:"club",F:11,name:"long club blend"}:{kind:"club",F:9,name:"smooth club blend"};
  if(IOS)return{kind:"cut",F:3.6,name:"clean overlap (iPhone cannot fade volume)"};
- if(calmSet()&&!dance){kind="blend";F=Math.max(F,14);name="long slow blend"}
+ if(calmSet()&&!dance){kind="blend";F=10;name="long slow blend"}
  return{kind,F:Math.max(kind==="cut"?3:4,F*sc),name}
 }
 
@@ -17007,7 +17009,7 @@ function roarWipe(m){
  w.done.onfinish=()=>{w.hidden=true;w.querySelectorAll("i,.rt").forEach(e=>e.getAnimations().forEach(x=>x.cancel()))}}
 function roarTick(){
  if(!mix){if(shown){shown=false;ui()}return}
- if(mix!==roarM&&mix.t>0&&!paused&&mix.t+(performance.now()-mix.at)/1000>=Math.max(0,mix.F*.5-.7))roarWipe(mix)}
+ if(mix!==roarM&&mix.t>0&&!paused&&mix.t+(performance.now()-mix.at)/1000>=Math.max(0,IOS?mix.F*.5-.7:mix.F-(mix.F<4?1.5:1.85)))roarWipe(mix)} /* the cover change ends as the old song closes: once the new song is on screen, only the new song is heard */
 /* A real record, drawn once in the browser (no image to download): the grooves turn, but the light on them stays still, as it does under a lamp. */
 let vinylW=0;
 function drawVinyl(){
@@ -17036,10 +17038,15 @@ let vinylT=0;addEventListener("resize",()=>{clearTimeout(vinylT);vinylT=setTimeo
 function setSummary(){$("summary").textContent=[ans.custom?(ans.customName||"My playlist"):thOnly()?"Non-stop beats":[...ans.lang].join(" + ")||"All languages",[ans.fn?occ().l:"",...[...ans.kind].map(k=>KINDS.find(x=>x[0]===k)[1])].filter(Boolean).join(" + "),ans.artist.size?ans.artist.size+(ans.artist.size===1?" artist":" artists"):"",NIGHT.find(n=>n[0]===ans.night)[1],CROWD.find(c=>c[0]===ans.crowd)[1]].filter(Boolean).join(" · ")}
 /* Opening: the record rolls in from the side to its own place while the first song loads (and finds its best part) in silence. Then the music fades in. */
 let intro=null;
-function preVinyl(){const e=$("rec");if(!$("player").classList.contains("off"))return;e.style.setProperty("display","block");drawVinyl();e.style.removeProperty("display")} // drawn while the set page is open, so the player opens without a hitch
+/* the first cover is fetched while the set page is open, so the record comes in already wearing it */
+let preArtId="";function preArt(){const s=queue[0];if(!s||preArtId===s.id[0]||started)return;const im=preArt.im=new Image(),id=s.id[0];im.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";(im.decode?im.decode():Promise.reject()).then(()=>{preArtId=id;if(!started&&queue[0]&&queue[0].id[0]===id){const r=$("recImg");r.dataset.id=id;r.style.transition="none";r.style.opacity=1;r.onload=null;r.src=im.src}},()=>{})}
+function preVinyl(){preArt();const e=$("rec");if(!$("player").classList.contains("off"))return;e.style.setProperty("display","block");drawVinyl();e.style.removeProperty("display")} // drawn while the set page is open, so the player opens without a hitch
 function startIntro(){
  endIntro();const e=$("rec"),size=e.offsetWidth;$("player").classList.add("intro");
- e.animate([{translate:size*.56+"px 0px",rotate:"60deg"},{translate:"0px 0px",rotate:"0deg"}],{duration:1100,easing:"cubic-bezier(.16,.84,.3,1)",fill:"backwards",id:"intro"});
+ /* It sets off gently, glides and settles gently, and turns the same way the disc spins, so there is no kick at the start and no turn-back at the end. */
+ const how={duration:1500,easing:"cubic-bezier(.45,.02,.2,1)",fill:"backwards",id:"intro"};
+ e.animate([{translate:size*.34+"px 0px"},{translate:"0px 0px"}],how);e.querySelector(".disc").animate([{rotate:"-50deg"},{rotate:"0deg"}],how);
+ {const p=$("player");p.classList.add("enter");clearTimeout(startIntro.t);startIntro.t=setTimeout(()=>p.classList.remove("enter"),700)}
  $("agent").textContent="Loading your first song…";
  intro={t:performance.now(),open:0,ok:0,fade:0,q:queue[0]};intro.iv=setInterval(introStep,50)}
 function introStep(){
@@ -17065,7 +17072,7 @@ function introStep(){
 function openIntro(){
  const s=queue[pos];intro.open=performance.now();$("player").classList.remove("intro");
  if(s&&$("agent").textContent.startsWith("Loading your first"))say(`Cutting at ${fmt(outOf(s))}, energy ${ans.night==="down"?"coming down":"going up"}`)}
-function endIntro(){if(intro){clearInterval(intro.iv);intro=null}$("rec").getAnimations().filter(a=>a.id==="intro").forEach(a=>a.cancel());$("player").classList.remove("intro")}
+function endIntro(){if(intro){clearInterval(intro.iv);intro=null}[$("rec"),$("rec").querySelector(".disc")].forEach(x=>x.getAnimations().filter(a=>a.id==="intro").forEach(a=>a.cancel()));$("player").classList.remove("intro")}
 function startPlayer(){buildPdecor();
  if(!queue.length)return;setQ(false);$("qBtn").classList.toggle("glow",!store.get("bw-qseen",0));
  $("player").classList.remove("off");drawVinyl();setSummary();navPush("player");
@@ -17163,6 +17170,8 @@ function tick(dt){
   if(k>=1){A.p.stopVideo();live=mix.deck;pos=mix.to;mix=null;played.add(queue[pos].id[0]);ui();const s=queue[pos];say(`Cutting at ${fmt(outOf(s))}, energy ${queue[nextAlive(pos)]&&queue[nextAlive(pos)].e>=s.e?"going up":"easing"}`)}
   return;
  }
+ /* outside a mix only one song may ever run: if the other player is still going for any reason, it is closed */
+ {const O=D[1-live];try{const o=O.p.getPlayerState();if(o===1||o===3){setVol(1-live,0);O.p.stopVideo()}}catch{}}
  const s=queue[pos],st=A.p.getPlayerState(),t=A.p.getCurrentTime(),d=A.p.getDuration();
  if(A.adv){A.stuck=0;$("tapPlay").hidden=true;if(!A.ad){A.ad=true;say("YouTube is playing an ad. Your song is next.")}return}
  { // YouTube sometimes plays its own ad first: keep it quiet, hide the picture, and wait for the song
@@ -17172,7 +17181,7 @@ function tick(dt){
   if(ad!==!!A.ad){A.ad=ad;if(ad)say("YouTube is playing an ad. Your song is next.")}
   if(ad)return}
  if(s.autoStill===undefined){const v=A.p.getVideoData&&A.p.getVideoData();if(v&&(v.title||v.author)){s.autoStill=/\s-\s*topic$/i.test(v.author||"")||/\b(audio|lyric|lyrics|lyrical|visuali[sz]er|slowed|reverb|8d|jukebox|still)\b/i.test(v.title||"");applyStill()}}
- noV=(st!==1&&st!==3)?noV+dt:0;{const sc=noV>3||!!s.dead,pd=$("pdecor");if(pd.classList.contains("scene")!==sc)pd.classList.toggle("scene",sc)}
+ noV=(st!==1&&st!==3&&!intro)?noV+dt:0;{const sc=noV>3||!!s.dead,pd=$("pdecor");if(pd.classList.contains("scene")!==sc)pd.classList.toggle("scene",sc)}
  if(s.pl&&!s.named&&st===1){const v=A.p.getVideoData&&A.p.getVideoData();if(v&&v.title&&ans.lang.size&&!langOkR(v.title+" "+(v.author||""),[s.lang])){const k=mine.findIndex(x=>x.id[0]===s.id[0]);if(k>=0){mine.splice(k,1);store.set("bw-mine",mine)}s.dead=true;say("Skipped. That one isn't "+s.lang);$("skip").click();return}
   if(v&&v.title){s.t=cleanTitle(v.title);s.a=cleanArtist(v.author);s.named=true;const k=mine.find(x=>x.id[0]===s.id[0]);if(k){k.t=s.t;k.a=s.a;k.named=true;store.set("bw-mine",mine)}ui()}}
  if(d>0&&Math.abs((s.dur||0)-d)>1){s.dur=d}
@@ -17449,7 +17458,7 @@ $("diag").onclick=()=>{$("diag").hidden=true};$("dbg").onclick=()=>{$("about").h
 $("mailcopy").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText("bawaal.support@gmail.com");b.textContent="Copied"}catch{const s=getSelection(),g=document.createRange();g.selectNodeContents(b.previousElementSibling);s.removeAllRanges();s.addRange(g);b.textContent="Selected"}setTimeout(()=>b.textContent="Copy",1800)};
 $("aboutclose").onclick=()=>$("about").hidden=true;$("about").addEventListener("click",e=>{if(e.target===$("about"))$("about").hidden=true});
 
-$("tapPlay").onclick=()=>{$("tapPlay").hidden=true;D.forEach(d=>{try{d.p.playVideo();if(IOS&&d.p.getVolume&&d.p.getVolume()>40)d.p.unMute()}catch{}});setVol(live,1)};
+$("tapPlay").onclick=()=>{$("tapPlay").hidden=true;[D[live],mix&&D[mix.deck]].filter(Boolean).forEach(d=>{try{d.p.playVideo();if(IOS&&d.p.getVolume&&d.p.getVolume()>40)d.p.unMute()}catch{}});setVol(live,1)};
 $("hint").onpointerdown=()=>{};
 const cw=e=>{const r=$("wave").getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*dur(queue[pos])};
 $("wave").onpointerdown=e=>{if(!started||shown)return;const s=queue[pos],t=cw(e);$("wave").setPointerCapture(e.pointerId);
