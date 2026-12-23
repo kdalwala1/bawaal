@@ -17289,7 +17289,7 @@ function paintAcct(){const b=$("acct");if(!b)return;b.replaceChildren();
  if(user&&user.name){const im=document.createElement("img");im.alt="";im.referrerPolicy="no-referrer";if(myPic()){im.src=myPic();b.append(im)}else{const i=document.createElement("i");i.textContent=user.name[0];b.append(i)}const n=document.createElement("span");n.textContent=user.name.split(" ")[0];b.append(n);b.setAttribute("aria-label","Your profile")}
  else{const i=document.createElement("i");i.textContent="G";b.append(i,"Sign in");b.removeAttribute("aria-label")}b.classList.toggle("in",!!(user&&user.name))}
 function closeGate(){$("gate").hidden=true;document.body.classList.remove("gating")}
-function setUser(u){user=u;store.set("bw-user",u);paintAcct();closeGate();try{paintYt()}catch{}}
+function setUser(u){user=u;store.set("bw-user",u);paintAcct();try{wishUI()}catch{}closeGate();try{paintYt()}catch{}}
 let gsiTried=0;
 const G_SCOPE="openid profile email https://www.googleapis.com/auth/youtube.readonly",G_BASIC="openid profile email";
 async function googleSignIn(basic){
