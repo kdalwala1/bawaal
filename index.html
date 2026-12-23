@@ -17416,8 +17416,11 @@ async function googleSignIn(basic){
 $("ggoogle").onclick=()=>googleSignIn();
 function loadGsi(){if(!document.getElementById("gsiJs")){const sc=document.createElement("script");sc.id="gsiJs";sc.src="https://accounts.google.com/gsi/client";sc.async=true;document.head.append(sc)}
  return new Promise(r=>{let n=0;const t=setInterval(()=>{if((window.google&&google.accounts&&google.accounts.oauth2)||++n>40){clearInterval(t);r()}},250)})}
-function openGate(){$("gate").hidden=false;document.body.classList.add("gating");loadGsi()}
-$("gguest").onclick=()=>setUser({guest:true,name:""});
+const gText={};
+function openGate(){const me=user&&user.name?user.name.split(" ")[0]:"",g=$("gguest"),o=$("ggoogle"),last=x=>[...x.childNodes].reverse().find(n=>n.nodeType===3&&n.data.trim())||[...x.querySelectorAll("span")].pop();
+ for(const[k,x,t]of[["g",g,"Continue as "+me],["o",o,"Use another account"]]){const n=last(x);if(!n)continue;if(!(k in gText))gText[k]=n.textContent;n.textContent=me?t:gText[k]}
+ $("gate").hidden=false;document.body.classList.add("gating");loadGsi()}
+$("gguest").onclick=()=>user&&user.name?closeGate():setUser({guest:true,name:""});
 /* The profile panel: slides in from the side on a computer and up from the bottom on a phone. Signing out lives here, not on the picture. */
 function openProf(){const w=$("profW");w.replaceChildren();let p;if(user.pic){p=document.createElement("img");p.alt="";p.referrerPolicy="no-referrer";p.src=user.pic}else{p=document.createElement("i");p.textContent=user.name[0]}
  const d=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");b.textContent=user.name;m.textContent=user.email||"Signed in with Google";d.append(b,m);w.append(p,d);$("profPl").hidden=$("ytHome").hidden;$("prof").hidden=false;$("profX").focus({preventScroll:true})}
@@ -17426,9 +17429,9 @@ const signOut=()=>{try{google.accounts.id.disableAutoSelect()}catch{}ytTok=null;
 $("acct").onclick=()=>user&&user.name?openProf():openGate();$("profX").onclick=closeProf;$("prof").onclick=e=>{if(e.target===$("prof"))closeProf()};
 $("prof").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")closeProf();else if(e.key==="Tab"){const f=[...$("prof").querySelectorAll("button,a")].filter(x=>!x.hidden),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
 $("profOut").onclick=signOut;$("profSw").onclick=()=>{closeProf();openGate()};$("profPl").onclick=()=>{closeProf();$("ytHome").click()};
-/* "Who's on the aux?" comes first for everyone who is not signed in with Google. It is skipped only when a guest comes back from one of our own pages or from a "Play this set" link. */
+/* "Who's on the aux?" comes first on every visit; someone signed in gets a Continue as (name) button. It is skipped only when a person comes back from one of our own pages or from a "Play this set" link. */
 const ownPage=(()=>{try{return new URLSearchParams(location.search).has("l")||(document.referrer&&new URL(document.referrer).origin===location.origin&&performance.getEntriesByType("navigation")[0]?.type!=="reload")}catch{return false}})();
-paintAcct();if(user)try{paintYt()}catch{}if(!user||(!user.name&&!ownPage))openGate();
+paintAcct();if(user)try{paintYt()}catch{}if(!user||!ownPage)openGate();
 try{history.replaceState({v:"home"},"")}catch{}
 addEventListener("popstate",e=>{
  const v=(e.state&&e.state.v)||"home",here=()=>!$("home").hidden?"home":!$("player").classList.contains("off")?"player":"p"+PAGES.findIndex(p=>!$(p).hidden);
