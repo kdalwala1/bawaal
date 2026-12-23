@@ -17205,7 +17205,7 @@ const BGM=(()=>{
  const LEN={"shaadi":40,"haldi":35.55556,"christmas":57.14286,"mehendi":38.4,"sangeet":30.96773,"cocktail":40.85104,"baraat":30.47619,"afterparty":30,"spring":41.73912,"summer":38.4,"monsoon":50.5263,"autumn":48,"winter":50.5263,"newyear":34.28571,"republic":51.89188,"independence":50.5263,"valentine":58.18181,"holi":36.92306,"diwali":43.63635,"sankranti":38.4,"navratri":34.28571,"dussehra":45.71429,"ganesh":33.10345};
  /* ---- playing it ---- */
  let ctx=null,out=null,shut=true,now=null,nowKey="",busy="",sleep=0,rest=0,on=store.get("bw-bgm",1)!==0;const kept=new Map();
- const want=()=>{if(!on||document.hidden||!$("djFrame").hidden||!$("player").classList.contains("off")||document.getElementById("splash"))return"";let k=ans.mode==="shaadi"&&$("home").hidden?(ans.fn||"shaadi"):themeKey;k=ALIAS[k]||k;return T.has(k)?k:"winter"};
+ const want=()=>{if(!on||document.hidden||!$("djFrame").hidden||!$("player").classList.contains("off"))return"";let k=ans.mode==="shaadi"&&$("home").hidden?(ans.fn||"shaadi"):themeKey;k=ALIAS[k]||k;return T.has(k)?k:"winter"};
  /* The gate. Everything goes through one volume knob, so when the player or the DJ zone opens nothing can slip past: the knob is at zero in 0.35 s, then the sound engine itself is stopped. */
  function close(){if(shut)return;shut=true;const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(out.gain.value,t);out.gain.linearRampToValueAtTime(0,t+.35);drop(.35)}
  function open(){shut=false;clearTimeout(sleep);const t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setValueAtTime(1,t)}
@@ -17216,15 +17216,17 @@ const BGM=(()=>{
   if(k===nowKey||busy||Date.now()<rest)return;
   busy=k;try{
    let b=kept.get(k);if(!b){b=await file(k);kept.set(k,b);if(kept.size>3)kept.delete(kept.keys().next().value)}
-   if(want()===k){if(ctx.state!=="running")await Promise.race([ctx.resume(),new Promise(y=>setTimeout(y,600))]);
-    if(ctx.state==="running"&&want()===k){drop(2.5);open();const src=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;src.buffer=b;src.loop=true;src.loopStart=EDGE;src.loopEnd=b.length/b.sampleRate>2*EDGE?LEN[k]+EDGE:0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(LOUD,t+4);src.connect(g).connect(out);src.start(t,EDGE);now={src,g};nowKey=k}}
+   if(want()===k&&(ctx.state==="running"||!tried||touched())){tried=true;if(ctx.state!=="running")await Promise.race([ctx.resume(),new Promise(y=>setTimeout(y,600))]);
+    if(ctx.state==="running"&&want()===k){drop(2.5);open();const src=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;src.buffer=b;src.loop=true;src.loopStart=EDGE;src.loopEnd=b.length/b.sampleRate>2*EDGE?LEN[k]+EDGE:0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(LOUD,t+(first?1.6:4));first=false;src.connect(g).connect(out);src.start(t,EDGE);now={src,g};nowKey=k}}
   }catch(e){rest=Date.now()+20000}busy=""}
- /* browsers allow sound only after the first tap or key */
- const wake=()=>{if(!on||!AC)return;try{if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);setInterval(tick,500)}if(ctx.state!=="running"&&want())ctx.resume().catch(()=>{});tick()}catch{}};
- ["pointerup","touchend","keydown"].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));
+ /* It starts with the page. The tune is fetched while the page loads and sound is tried at once: browsers that allow it (sites someone plays music on often, or the installed app) play
+    straight away. The others hold sound back until the first touch, click or key, and then it starts in that same moment because the tune is already there. */
+ let tried=false,first=true;const touched=()=>{const u=navigator.userActivation;return!u||u.hasBeenActive};
+ const wake=()=>{if(!on||!AC)return;try{if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination);setInterval(tick,500)}if(ctx.state!=="running"&&want()&&(!tried||touched()))ctx.resume().catch(()=>{});tick()}catch{}};
+ ["pointerdown","mousedown","pointerup","touchend","click","keydown"].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));
  document.addEventListener("visibilitychange",tick);new MutationObserver(tick).observe($("player"),{attributes:true,attributeFilter:["class"]});new MutationObserver(tick).observe($("djFrame"),{attributes:true,attributeFilter:["hidden"]});
  const btn=$("bgmBtn"),paint=()=>{btn.setAttribute("aria-pressed",on);btn.title=on?"Turn the background music off":"Turn the background music on";btn.setAttribute("aria-label",btn.title)};
- btn.onclick=()=>{on=!on;store.set("bw-bgm",on?1:0);paint();on?wake():tick()};paint();
+ btn.onclick=()=>{on=!on;store.set("bw-bgm",on?1:0);paint();on?wake():tick()};paint();wake();
  return{tick,state:()=>({key:nowKey,ctx:ctx&&ctx.state,shut,vol:now?now.g.gain.value*out.gain.value:0,out,on})}})();
 
 /*<BGM*/
