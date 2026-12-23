@@ -1069,7 +1069,10 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
 #roarw b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 1em/1.06 var(--serif)}
 #roarw span{font:700 .32em/1.3 "Bricolage Grotesque",system-ui,sans-serif;margin-top:.45em}
 @media(max-aspect-ratio:3/4){#roarw .rt{font-size:13vw}}
-</style><style id="gatechip">/* nor to the DJ page, where it covered the Back button */body:has(#djFrame:not([hidden])) #acct#acct{display:none!important}/* the account chip belongs to the home page, not to the sign-in screen */body.gating:has(#gate:not([hidden])) #acct#acct{display:none!important}</style><style id="ppfix">/* the clock has a fixed width, so the counting digits never push the bar beside it */#player #pp{gap:4px!important;font-variant-numeric:tabular-nums}#pp .tm{display:inline-block;width:2.95em;flex:none;text-align:right;white-space:nowrap}#pp .tm.tot{text-align:left}</style><style id="mkrcss">.legal .mkrow{flex:0 0 100%}@media(max-width:560px){.mkr.mkr{padding:9px 14px!important;font-size:14px!important;column-gap:6px!important}}.mkr.mkr{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px;padding:9px 18px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:999px;color:var(--ink)!important;text-decoration:none!important;font-size:15px;line-height:1.3;transition:border-color .2s,transform .2s}.mkr b{font-weight:700;color:var(--acc)}.mkr i{font-style:normal;font-size:12px;opacity:.7}.mkr:hover,.mkr:focus-visible{border-color:var(--acc);transform:translateY(-1px)}</style><style id="smailcss">.smail{color:var(--ink)!important;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.smail:hover{color:var(--acc)!important}.smail:focus-visible,#mailcopy:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}.shelp{white-space:normal}#mailcopy{font:700 14px "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer}.ghelp{margin-top:4px!important}</style><style id="vinyl">
+</style><style id="gatechip">/* nor to the DJ page, where it covered the Back button */body:has(#djFrame:not([hidden])) #acct#acct{display:none!important}/* the account chip belongs to the home page, not to the sign-in screen */body.gating:has(#gate:not([hidden])) #acct#acct{display:none!important}</style><style id="ppfix">/* the clock has a fixed width, so the counting digits never push the bar beside it */#player #pp{gap:4px!important;font-variant-numeric:tabular-nums}#pp .tm{display:inline-block;width:2.95em;flex:none;text-align:right;white-space:nowrap}#pp .tm.tot{text-align:left}</style><style id="profcss">@media(max-width:1239px){.page::before{background:color-mix(in srgb,var(--bg) 96%,#fff)!important}#fx{top:calc(63px + env(safe-area-inset-top,0px))!important;height:auto!important;overflow:hidden!important}#fx .icic{height:36px}.page#home{padding-top:calc(98px + env(safe-area-inset-top,0px))!important}}
+@media(max-width:640px) and (min-height:521px){body:has(#home:not([hidden])) #bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:calc(max(16px,env(safe-area-inset-right,0px)) + 56px);z-index:71}body:has(#home:not([hidden])):not(:has(#acct.in)) #bgmBtn{right:calc(max(16px,env(safe-area-inset-right,0px)) + 154px)}#acct{right:max(16px,env(safe-area-inset-right,0px))!important;top:calc(9px + env(safe-area-inset-top,0px))!important;height:44px}#acct.in{width:44px;padding:0!important;justify-content:center}#acct.in span{display:none}#acct.in img,#acct.in i{width:34px!important;height:34px!important}}
+#prof{position:fixed;inset:0;z-index:120;background:#0000008a;animation:pfade .25s ease}#prof .pp{position:absolute;top:0;right:0;bottom:0;width:min(400px,100%);box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:max(22px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) 24px;background:color-mix(in srgb,var(--bg) 92%,#fff);color:var(--ink);border-left:1px solid #ffffff26;border-radius:28px 0 0 28px;overflow:auto;animation:pside .38s cubic-bezier(.2,.8,.2,1)}#prof .ph{display:flex;justify-content:flex-end}#prof .pw{display:flex;align-items:center;gap:16px;margin:4px 0 18px}#prof .pw img,#prof .pw i{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;background:var(--acc);color:var(--on,#111);display:grid;place-items:center;font:800 32px "Bricolage Grotesque",sans-serif;font-style:normal;outline:3px solid var(--acc);outline-offset:3px}#prof .pw div{min-width:0}#prof .pw b{display:block;font:400 25px/1.15 "Dela Gothic One",sans-serif;overflow-wrap:anywhere}#prof .pw small{display:block;margin-top:6px;font-size:15px;opacity:.75;overflow-wrap:anywhere}#prof .pr{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;min-height:58px;padding:14px 20px;border-radius:20px;border:1px solid #ffffff26;background:#ffffff0d;color:var(--ink);font:700 18px "Bricolage Grotesque",system-ui,sans-serif;text-align:left;cursor:pointer;text-decoration:none}#prof .pr:after{content:"→";opacity:.6}#prof .pr:hover,#prof .pr:focus-visible{border-color:var(--acc)}#prof .out{margin-top:auto;color:var(--acc);border-color:color-mix(in srgb,var(--acc) 60%,transparent)}#prof .out:after{content:""}
+@keyframes pside{from{transform:translateX(100%)}}@keyframes pup{from{transform:translateY(100%)}}@keyframes pfade{from{opacity:0}}@media(max-width:640px){#prof .pp{top:auto;left:0;width:100%;max-height:86%;border-left:0;border-top:1px solid #ffffff26;border-radius:28px 28px 0 0;animation-name:pup}#prof .out{margin-top:10px}}@media(prefers-reduced-motion:reduce){#prof,#prof .pp{animation:none}}</style><style id="mkrcss">.legal .mkrow{flex:0 0 100%}@media(max-width:560px){.mkr.mkr{padding:9px 14px!important;font-size:14px!important;column-gap:6px!important}}.mkr.mkr{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:44px;padding:9px 18px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:999px;color:var(--ink)!important;text-decoration:none!important;font-size:15px;line-height:1.3;transition:border-color .2s,transform .2s}.mkr b{font-weight:700;color:var(--acc)}.mkr i{font-style:normal;font-size:12px;opacity:.7}.mkr:hover,.mkr:focus-visible{border-color:var(--acc);transform:translateY(-1px)}</style><style id="smailcss">.smail{color:var(--ink)!important;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.smail:hover{color:var(--acc)!important}.smail:focus-visible,#mailcopy:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}.shelp{white-space:normal}#mailcopy{font:700 14px "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:#ffffff14;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer}.ghelp{margin-top:4px!important}</style><style id="vinyl">
 #rec::after,#rec .disc::before,#rec .disc::after,#rec .gr{display:none!important}
 #rec .disc{background:#131317!important;box-shadow:none!important}
 #rec{border-radius:50%;box-shadow:0 26px 80px #000c,0 6px 18px #0009!important}
@@ -1102,7 +1105,7 @@ body.playing{overflow:hidden}
  .fxl .frost:after{animation:none!important;display:none}
  /* phones: no live blur, no shadows on moving things, fewer flakes */
  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
- .fxl .flake:nth-of-type(3n),.fxl .flake:nth-of-type(3n+1){display:none!important}
+ .fxl .flake:nth-of-type(4n){display:none!important}
  .fxl .emo:nth-of-type(2n),.fxl .glint:nth-of-type(2n){display:none!important}
  .fxl .emo,.fxl .icic,.dcr .snow{filter:none!important}
  .fxl .frost{animation:none!important;opacity:.55!important}
@@ -1111,8 +1114,8 @@ body.playing{overflow:hidden}
  #rec{filter:none!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important}
  #rec .lbl{box-shadow:0 0 0 1.5px #000a!important}
 }
-html.lite #decor *,html.lite #pdecor *,html.lite .fxl *{animation:none!important}
-html.lite .fxl .flake,html.lite .fxl .emo,html.lite .fxl .drip,html.lite .fxl .glint,html.lite .fxl .rain,html.lite .dcr .snow,html.lite .dcr .drop,html.lite .dcr .confetti,html.lite .dcr .petal,html.lite .dcr .spark,html.lite .dcr .dash,html.lite .dcr .ring,html.lite .dcr .heart{display:none!important}
+html.lite #decor *,html.lite #pdecor *,html.lite .fxl *:not(.flake){animation:none!important}
+html.lite .fxl .flake:nth-of-type(2n),html.lite .fxl .emo,html.lite .fxl .drip,html.lite .fxl .glint,html.lite .fxl .rain,html.lite .dcr .snow,html.lite .dcr .drop,html.lite .dcr .confetti,html.lite .dcr .petal,html.lite .dcr .spark,html.lite .dcr .dash,html.lite .dcr .ring,html.lite .dcr .heart{display:none!important}
 html.lite .eqbars{display:none!important}
 html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style><style id="gatelinks">.ghelp{line-height:1.9}.ghelp a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style><style id="swapcss">#player.swap,#player.swap *:not(#roarw):not(#roarw *){transition:none!important}</style><style id="steady">
@@ -1241,7 +1244,7 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
  <button class="pro more" id="ytHome" hidden><b>My playlists</b><span>Load your own YouTube playlists and play them by mood. Needs Google login to load.</span></button>
  <button class="pro more" id="moreHome"><b>Unlimited songs</b><span>Add a YouTube key or a playlist so a language never runs out.</span></button>
  <button class="pro" id="proHome" hidden><b>Pro DJ zone</b><span>Got songs on your computer? Pick a folder and get real mixing with bass, mids and highs, beat matched.</span></button>
-<footer class="legal" id="legal"><span class="mkrow"><a class="mkr" href="https://www.instagram.com/karan.dalwala10/" target="_blank" rel="noopener" aria-label="Made by Karan. Opens @karan.dalwala10 on Instagram">Made by <b>@karan.dalwala10</b><i aria-hidden="true">Instagram ↗</i></a></span><span><a href="songs/">Song lists</a> · <a href="songs/hindi-sad">Hindi sad</a> · <a href="songs/hindi-romantic">Romantic</a> · <a href="sangeet-songs.html">Sangeet</a> · <a href="punjabi-party-songs.html">Punjabi party</a> · <a href="songs/hindi-90s">90s</a> · <a href="contact.html">Contact</a></span><span>© 2026 Bawaal</span><span class="adnote">Works best in the Brave browser: no YouTube ads.</span><span><span class="shelp">Help: <a class="smail" href="mailto:bawaal.support@gmail.com?subject=Bawaal%20help">bawaal.support@gmail.com</a></span> · <a id="lgPrivacy" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy</a></span></footer>
+<footer class="legal" id="legal"><span class="mkrow"><a class="mkr" href="https://www.instagram.com/karan.dalwala10/" target="_blank" rel="noopener" aria-label="Made by Karan. Opens @karan.dalwala10 on Instagram">Made by <b>@karan.dalwala10</b><i aria-hidden="true">Instagram ↗</i></a></span><span><a href="songs/">Song lists</a> · <a href="contact.html">Contact</a></span><span>© 2026 Bawaal</span><span class="adnote">Works best in the Brave browser: no YouTube ads.</span><span><a id="lgPrivacy" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy</a></span></footer>
 </section>
 
 <section class="page" id="s0" hidden>
@@ -1409,6 +1412,7 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
  <div id="cpbody"></div><div class="vfoot"><button class="big wide" id="cpgo">Play everything</button></div></div></div>
 <div id="vibe" hidden role="dialog" aria-modal="true" aria-label="Change the vibe"><div class="vbox"><div class="vhead"><div><h3>Change the vibe</h3><p>The song playing carries on. Everything after it is re-picked.</p></div><button class="x" id="vclose" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div><div id="vbody"></div><div class="vfoot"><button class="big wide" id="vapply" disabled>No changes yet</button></div></div></div>
 <button class="acct" id="acct" type="button"></button>
+<div id="prof" hidden role="dialog" aria-modal="true" aria-label="Your profile"><div class="pp"><div class="ph"><button class="x" id="profX" type="button" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div><div class="pw" id="profW"></div><button class="pr" id="profPl" type="button">My playlists</button><button class="pr" id="profSw" type="button">Switch account</button><a class="pr" href="contact.html">Contact</a><button class="pr out" id="profOut" type="button">Sign out</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -15666,7 +15670,7 @@ const kindSet=()=>{const k=new Set(ans.kind);if(ans.fn)occ().kinds.forEach(x=>k.
 const winOf=()=>{let w=NIGHT.find(n=>n[0]===ans.night)[3];if(ans.fn){const f=occ().e,lo=Math.max(w[0],f[0]),hi=Math.min(w[1],f[1]);w=lo<=hi?[lo,hi]:f}return w};
 let fxKeyNow="\0";
 const hx=c=>{c=c.replace("#","");if(c.length===3)c=c.replace(/./g,"$&$&");return[0,2,4].map(i=>parseInt(c.substr(i,2),16))};const hexMix=(a,b,p)=>{const A=hx(a),B=hx(b);return"#"+A.map((v,i)=>Math.round(v*p/100+B[i]*(100-p)/100).toString(16).padStart(2,"0")).join("")};
-const LITE=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2;
+const LITE=!/iP(hone|ad|od)/.test(navigator.userAgent)&&((navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2); /* iPhones always claim 2 cores, so the number says nothing there */
 function applyTheme(key,keep){
  themeKey=key=THEMES[key]?key:"default";{const fk=ans.mode==="shaadi"?null:key;if(typeof fxSet==="function"&&fk!==fxKeyNow){fxKeyNow=fk;fxSet(fk)}}theme=THEMES[key];const[bg,a1,a2,a3,shape,garland,rises,light]=theme,r=document.documentElement.style;
  r.setProperty("--bg",bg);r.setProperty("--card",light?hexMix(bg,"#ffffff",55):hexMix(bg,"#ffffff",93));r.setProperty("--line",hexMix(a1,bg,light?55:28));r.setProperty("--g1",a1+"2e");r.setProperty("--g2",a3+"1f");
@@ -17266,15 +17270,15 @@ function frame(now=0){
  smooth(now);
  requestAnimationFrame(frame);
 }
-/* Slow phone? Count real frames. Two slow stretches in a row and the background decorations stand still; the music, the record and the buttons carry on. Remembered for a week. */
+/* Slow phone? Count real frames. Three very slow stretches in a row (an iPhone in Low Power Mode draws 30 frames a second, and that is fine) and the background decorations stand still; the music, the record and the buttons carry on. Remembered for a week. */
 let fpsN=0,fpsT=0,fpsBad=0;
-function goLite(){document.documentElement.classList.add("lite");store.set("bw-calm",Date.now())}
-if(PHONE&&(LITE||Date.now()-store.get("bw-calm",0)<6048e5))document.documentElement.classList.add("lite");
+function goLite(){document.documentElement.classList.add("lite");store.set("bw-calm2",Date.now())}
+if(PHONE&&(LITE||Date.now()-store.get("bw-calm2",0)<6048e5))document.documentElement.classList.add("lite");
 function smooth(now){
  if(!PHONE||document.hidden||document.documentElement.classList.contains("lite")){fpsT=0;return}
  if(!fpsT||now-fpsT>4500){fpsT=now;fpsN=0;return} // first run, or the page was asleep
  fpsN++;if(now-fpsT<2500)return;
- const f=fpsN*1000/(now-fpsT);fpsT=now;fpsN=0;fpsBad=f<40?fpsBad+1:0;if(fpsBad>=2)goLite()}
+ const f=fpsN*1000/(now-fpsT);fpsT=now;fpsN=0;fpsBad=f<22?fpsBad+1:0;if(fpsBad>=3)goLite()}
 /* nothing behind the open player is drawn */
 new MutationObserver(()=>document.body.classList.toggle("playing",!$("player").classList.contains("off"))).observe($("player"),{attributes:true,attributeFilter:["class"]});
 /* The silent sound must stop last: the media keys belong to whoever was playing last, and that has to be Bawaal, not YouTube. */
@@ -17391,8 +17395,8 @@ const GOOGLE_CLIENT_ID="2191304687-v1tn7rjvjbid7vcm8lq92pjpqpnbfucg.apps.googleu
 let user=store.get("bw-user",null);
 function jwtPart(t){try{const b=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(decodeURIComponent(escape(atob(b))))}catch{return null}}
 function paintAcct(){const b=$("acct");if(!b)return;b.replaceChildren();
- if(user&&user.name){const im=document.createElement("img");im.alt="";im.referrerPolicy="no-referrer";if(user.pic){im.src=user.pic;b.append(im)}else{const i=document.createElement("i");i.textContent=user.name[0];b.append(i)}b.append(user.name.split(" ")[0]+" · Sign out")}
- else{const i=document.createElement("i");i.textContent="G";b.append(i,"Guest · Sign in")}}
+ if(user&&user.name){const im=document.createElement("img");im.alt="";im.referrerPolicy="no-referrer";if(user.pic){im.src=user.pic;b.append(im)}else{const i=document.createElement("i");i.textContent=user.name[0];b.append(i)}const n=document.createElement("span");n.textContent=user.name.split(" ")[0];b.append(n);b.setAttribute("aria-label","Your profile")}
+ else{const i=document.createElement("i");i.textContent="G";b.append(i,"Sign in");b.removeAttribute("aria-label")}b.classList.toggle("in",!!(user&&user.name))}
 function closeGate(){$("gate").hidden=true;document.body.classList.remove("gating")}
 function setUser(u){user=u;store.set("bw-user",u);paintAcct();closeGate();try{paintYt()}catch{}}
 let gsiTried=0;
@@ -17414,7 +17418,14 @@ function loadGsi(){if(!document.getElementById("gsiJs")){const sc=document.creat
  return new Promise(r=>{let n=0;const t=setInterval(()=>{if((window.google&&google.accounts&&google.accounts.oauth2)||++n>40){clearInterval(t);r()}},250)})}
 function openGate(){$("gate").hidden=false;document.body.classList.add("gating");loadGsi()}
 $("gguest").onclick=()=>setUser({guest:true,name:""});
-$("acct").onclick=()=>{if(user&&user.name){try{google.accounts.id.disableAutoSelect()}catch{}setUser({guest:true,name:""});openGate()}else openGate()};
+/* The profile panel: slides in from the side on a computer and up from the bottom on a phone. Signing out lives here, not on the picture. */
+function openProf(){const w=$("profW");w.replaceChildren();let p;if(user.pic){p=document.createElement("img");p.alt="";p.referrerPolicy="no-referrer";p.src=user.pic}else{p=document.createElement("i");p.textContent=user.name[0]}
+ const d=document.createElement("div"),b=document.createElement("b"),m=document.createElement("small");b.textContent=user.name;m.textContent=user.email||"Signed in with Google";d.append(b,m);w.append(p,d);$("profPl").hidden=$("ytHome").hidden;$("prof").hidden=false;$("profX").focus({preventScroll:true})}
+function closeProf(){if($("prof").hidden)return;$("prof").hidden=true;$("acct").focus({preventScroll:true})}
+const signOut=()=>{try{google.accounts.id.disableAutoSelect()}catch{}ytTok=null;closeProf();setUser({guest:true,name:""})};
+$("acct").onclick=()=>user&&user.name?openProf():openGate();$("profX").onclick=closeProf;$("prof").onclick=e=>{if(e.target===$("prof"))closeProf()};
+$("prof").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")closeProf();else if(e.key==="Tab"){const f=[...$("prof").querySelectorAll("button,a")].filter(x=>!x.hidden),i=f.indexOf(document.activeElement);if(e.shiftKey?i<=0:i===f.length-1){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}});
+$("profOut").onclick=signOut;$("profSw").onclick=()=>{closeProf();openGate()};$("profPl").onclick=()=>{closeProf();$("ytHome").click()};
 paintAcct();if(!user)openGate();else try{paintYt()}catch{}
 try{history.replaceState({v:"home"},"")}catch{}
 addEventListener("popstate",e=>{
