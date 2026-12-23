@@ -1174,7 +1174,7 @@ html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!
 @media(max-width:640px){body:has(#home[hidden]) #bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
 @media(max-height:520px){#bgmBtn{top:calc(9px + env(safe-area-inset-top,0px));bottom:auto;left:calc(max(14px,env(safe-area-inset-left,0px)) + 134px);z-index:60}}
 body.playing #bgmBtn,body.gating #bgmBtn,body:has(#djFrame:not([hidden])) #bgmBtn{display:none}
-</style></head>
+</style><style id="ctacss">#player .sidedots{display:none!important}@media(min-width:900px) and (min-height:600px){.cta>.big:not(.wide){font-size:29px!important;padding:19px 40px!important}}.cta.lift{background:none;padding-bottom:calc(14px + var(--ctaup,0px))}</style></head>
 <body>
 <div id="splash" role="status" aria-label="Loading Bawaal"><span class="logo solid" aria-hidden="true"><span class="mk"><svg class="mb" viewBox="0.00 10.33 107.76 116.00"><path fill-rule="evenodd" d="M.5 124.75L46 124.5C82 124.5 106.1 112 106.1 86C106.1 69.5 95 57.8 78 57.8L72 57.4C81 52 89.1 43.5 89.1 30C89.1 19 80 11.6 67.5 11.6C62.5 11.6 58.5 12.6 54.5 13.6L19.5 21.4C13 22.8 10.5 24 9 29.3L4.35 48L27.6 42.7ZM25.9 110.1L33 78.75C44 75.4 56 71.4 65.5 71.4C75.5 71.4 80.8 75.8 80.8 83C80.8 95 71.5 103.3 57.8 105.4ZM37.3 61.9L40.2 47.5C41 43.5 39.5 42 36.3 40.2C45 37.5 53 35 59.5 35C64.5 35 67 37.2 66.8 41C66.2 47 56 53.5 46.5 58.5Z"/></svg><svg class="mr" viewBox="92.45 1.75 35.55 55.60"><path d="M94.1 34.2L95.4 35L116.5 9.3L107.55 3.4ZM96.4 41.9L97.2 42.9L126.2 33.4L122.9 25.9ZM95.1 48.7L94.9 49.9L110.7 55.8L111.7 50.9Z"/></svg></span></span></div>
 
@@ -15773,7 +15773,7 @@ const artistsOf=s=>s.a.split(/\s*(?:,|&| feat\.? | ft\.? )\s*/i).filter(Boolean)
 const fmt=t=>{t=Math.max(0,Math.round(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 /* Techno House has no language: its tracks play only when it is picked, with or without a language next to it */
 const TH="Techno House",thOn=()=>ans.kind.has("techno")&&!ans.custom&&!ans.seasonal&&ans.mode!=="shaadi",thOnly=()=>thOn()&&ans.kind.size===1;
-let thLoad=null;const loadTechno=()=>thLoad||(thLoad=(async()=>{const r=await fetchT("techno.txt?v=1");if(!r.ok)throw new Error("techno "+r.status);const have=new Set(SONGS.flatMap(s=>s.id));
+let thLoad=null;const loadTechno=()=>thLoad||(thLoad=(async()=>{const r=await fetchT("techno.txt?v=2");if(!r.ok)throw new Error("techno "+r.status);const have=new Set(SONGS.flatMap(s=>s.id));
  for(const ln of(await r.text()).split("\n")){const[id,ti,ar,k]=ln.split("|");if(!k||have.has(id))continue;const s=S(id,ti,ar,TH,"techno",k==="i"?5:4,60);s.au=1;SONGS.push(s)}})().catch(e=>{thLoad=null;throw e}));
 const byLang=()=>{const on=thOn(),only=thOnly();return all().filter(s=>s.lang===TH?on:!only&&(!ans.lang.size||ans.lang.has(s.lang)))};
 const CHILLX=s=>s.e<=3&&s.kinds.some(k=>["romantic","party","throwback","wedding","roadtrip"].includes(k));
@@ -15877,7 +15877,7 @@ function pageX(){
 const xmasLean=list=>{const o=XKINDS.find(x=>x.k===ans.xmas);if(!ans.seasonal||ans.seasonal!=="christmas"||!o)return list;const hit=list.filter(x=>o.re.test(x.t+" "+x.a)),rest=list.filter(x=>!o.re.test(x.t+" "+x.a));return o.k==="jingle"&&hit.length>=6?hit.concat(rest.slice(0,0)):hit.concat(rest)};
 /* Next stays locked until a language, then a genre (or a wedding function), is picked. gate("n0") also nudges when someone presses it early. */
 function gate(hit){
- const st={n0:[ans.lang.size>0||thOn(),ans.seasonal||ans.mode==="shaadi"?"Pick a language first":"Pick a language or Techno House",ans.seasonal&&ans.seasonal!=="christmas"?"Start the set ":"Next ","langs"],
+ const st={n0:[ans.lang.size>0,"Pick a language first",ans.seasonal&&ans.seasonal!=="christmas"?"Start the set ":"Next ","langs"],
   n1:ans.mode==="shaadi"?[!!ans.fn,"Pick a function first","Next ","kinds"]:[ans.kind.size>0,"Pick a genre first","Next ","kinds"]};
  for(const k in st){const b=$(k),[ok,no,yes]=st[k];b.firstChild.textContent=ok?yes:no;b.setAttribute("aria-disabled",String(!ok));b.classList.toggle("lock",!ok)}
  if(!hit||st[hit][0])return true;
@@ -15887,8 +15887,8 @@ function gate(hit){
 function fitPro(){const p=$("proBtn"),s=$("s0");if(s.hidden||innerWidth<1000)return;s.style.setProperty("--backgap","0px");const g=p.getBoundingClientRect(),b=$("toHome").getBoundingClientRect();if(g.bottom>b.top&&g.top<b.bottom&&g.right>b.left-14)s.style.setProperty("--backgap",Math.ceil(g.right-b.left+14)+"px")}
 addEventListener("resize",fitPro);
 function page0(){ans.surprise=false;
- $("langs").replaceChildren(...LANGS.concat(ans.seasonal||ans.mode==="shaadi"?[]:[TH]).map(l=>{if(l===TH){const c=card(TH,"No language, only hard party beats",ans.kind.has("techno"),()=>{toggle(ans.kind,"techno");if(ans.kind.has("techno"))loadTechno().catch(()=>{})});c.style.setProperty("--fc","#00ffa3");return c}const n=all().filter(s=>s.lang===l).length;if(!n)return"";return card(l,"∞ Endless songs",ans.lang.has(l),()=>toggle(ans.lang,l))}).filter(Boolean));
- const sh=ans.mode==="shaadi";$("langH").textContent=ans.seasonal?"Which languages for "+LOOK_NAMES[ans.seasonal]+" songs?":sh?"Which languages for the shaadi?":"What are we playing?";$("langSub").textContent=sh?"Step 1 of 5. Pick every language the families want, then choose the function next.":(ans.seasonal?"Only "+LOOK_NAMES[ans.seasonal]+" songs play, no genres. Pick at least one language.":"Pick at least one language, or Techno House. You can pick more than one.");
+ $("langs").replaceChildren(...LANGS.map(l=>{const n=all().filter(s=>s.lang===l).length;if(!n)return"";return card(l,"∞ Endless songs",ans.lang.has(l),()=>toggle(ans.lang,l))}).filter(Boolean));
+ const sh=ans.mode==="shaadi";$("langH").textContent=ans.seasonal?"Which languages for "+LOOK_NAMES[ans.seasonal]+" songs?":sh?"Which languages for the shaadi?":"What are we playing?";$("langSub").textContent=sh?"Step 1 of 5. Pick every language the families want, then choose the function next.":(ans.seasonal?"Only "+LOOK_NAMES[ans.seasonal]+" songs play, no genres. Pick at least one language.":"Pick at least one language. You can pick more than one.");
  $("langNote").textContent="Coming soon: Rajasthani, Kannada, Malayalam. Add your own songs on the set page.";
 
  show(0);gate();fitPro();setTimeout(fitPro,700);
@@ -15904,7 +15904,7 @@ function page1(){
  const bestSet=ans.lang.size||!ans.seasonal?bestKinds(ans.lang):[];
  eraOn().forEach(k=>{if(!eraOk(k,ans.lang))ans.kind.delete(k)});
  KINDS.filter(x=>eraOk(x[0],ans.lang)).forEach(([k,label])=>{
-  const c=card(label,ERA[k]?ERA[k].d:k==="techno"?"No language":"∞ Endless",ans.kind.has(k),()=>{});
+  const c=card(label,ERA[k]?ERA[k].d:k==="techno"?"Bass. Sweat. Repeat.":"∞ Endless",ans.kind.has(k),()=>{});
   c.style.setProperty("--fc",THEMES[k][1]);
   if(bestSet.includes(k)){c.classList.add("best");c.insertAdjacentHTML("beforeend",'<i class="bt">Best match</i>')}
   if(KI[k]){c.classList.add("kc");c.insertAdjacentHTML("beforeend",KI[k])}
@@ -15912,7 +15912,7 @@ function page1(){
    c.insertAdjacentHTML("beforeend",`<svg class="bh" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="40"/><g class="hl"><path d="M50 20 C46 13 38 8 29 8 C17 8 6 18 6 32 C6 50 20 68 50 90 L53 74 L43 60 L54 46 L44 34 Z"/></g><g class="hr"><path d="M50 20 C54 13 62 8 71 8 C83 8 94 18 94 32 C94 50 80 68 50 90 L53 74 L43 60 L54 46 L44 34 Z"/></g><path class="hf" d="M50 90 C20 68 6 50 6 32 C6 18 17 8 29 8 C38 8 46 13 50 20 C54 13 62 8 71 8 C83 8 94 18 94 32 C94 50 80 68 50 90 Z"/></svg>`);
    const lab=c.firstChild,heal=()=>{lab.textContent="Heal your heart";c.classList.add("healing")},back=()=>{lab.textContent=label;c.classList.remove("healing")};
    c.addEventListener("pointerenter",heal);c.addEventListener("pointerleave",back);c.addEventListener("focus",heal);c.addEventListener("blur",back)}
-  c.onclick=()=>{toggle(ans.kind,k);ans.last=k;c.setAttribute("aria-pressed",ans.kind.has(k));applyTheme(themeNow(),true)};kG.append(c)});
+  c.onclick=()=>{toggle(ans.kind,k);ans.last=k;if(k==="techno"&&ans.kind.has(k))loadTechno().catch(()=>{});c.setAttribute("aria-pressed",ans.kind.has(k));applyTheme(themeNow(),true)};kG.append(c)});
  const sh=ans.mode==="shaadi";root.append(sh?fnG:kG);$("occH").textContent=sh?"Which function?":"What's the occasion?";
  $("kinds").replaceChildren(root);gate();
  const langs=ans.lang.size?[...ans.lang].join(" + "):"All languages";
@@ -16576,7 +16576,7 @@ function drawVinyl(){
  for(let i=0;i<46;i++){const q=.42+rnd()*.54,th=rnd()*TAU;X.fillStyle="rgba(255,255,255,"+(.08+rnd()*.2)+")";X.beginPath();X.arc(R+Math.cos(th)*q*R,R+Math.sin(th)*q*R,.4+rnd()*.7,0,TAU);X.fill()}
 }
 let vinylT=0;addEventListener("resize",()=>{clearTimeout(vinylT);vinylT=setTimeout(()=>{if(started)drawVinyl()},300)});
-function setSummary(){$("summary").textContent=[ans.custom?(ans.customName||"My playlist"):[...ans.lang].join(" + ")||(thOnly()?"No language":"All languages"),[ans.fn?occ().l:"",...[...ans.kind].map(k=>KINDS.find(x=>x[0]===k)[1])].filter(Boolean).join(" + "),ans.artist.size?ans.artist.size+(ans.artist.size===1?" artist":" artists"):"",NIGHT.find(n=>n[0]===ans.night)[1],CROWD.find(c=>c[0]===ans.crowd)[1]].filter(Boolean).join(" · ")}
+function setSummary(){$("summary").textContent=[ans.custom?(ans.customName||"My playlist"):thOnly()?"Non-stop beats":[...ans.lang].join(" + ")||"All languages",[ans.fn?occ().l:"",...[...ans.kind].map(k=>KINDS.find(x=>x[0]===k)[1])].filter(Boolean).join(" + "),ans.artist.size?ans.artist.size+(ans.artist.size===1?" artist":" artists"):"",NIGHT.find(n=>n[0]===ans.night)[1],CROWD.find(c=>c[0]===ans.crowd)[1]].filter(Boolean).join(" · ")}
 /* Opening: the record rolls in from the side to its own place while the first song loads (and finds its best part) in silence. Then the music fades in. */
 let intro=null;
 function preVinyl(){const e=$("rec");if(!$("player").classList.contains("off"))return;e.style.setProperty("display","block");drawVinyl();e.style.removeProperty("display")} // drawn while the set page is open, so the player opens without a hitch
@@ -17039,7 +17039,7 @@ window.onYouTubeIframeAPIReady=()=>{
 setTimeout(()=>{if(!ytReady)$("approve").textContent=location.protocol==="file:"?"Put this file online to play":"YouTube didn't load. Try Chrome."},9000);
 
 /* wiring */
-$("n0").onclick=()=>{if(!gate("n0"))return;ans.xmas=null;if(ans.seasonal){ans.kind.clear();ans.artist.clear();ans.fn=null;ans.night="warm";ans.crowd="mid";buildSet()}else if(thOn()&&!ans.lang.size){ans.kind=new Set(["techno"]);ans.last="techno";page2()}else page1()};$("xBack").onclick=page0;$("xGo").onclick=()=>{ans.kind.clear();ans.artist.clear();ans.fn=null;ans.night="warm";ans.crowd="mid";buildSet()};$("n1").onclick=()=>{if(gate("n1"))page2()};$("n2").onclick=page3;$("skipArt").onclick=()=>{ans.artist.clear();ans.surprise=true;page3()};
+$("n0").onclick=()=>{if(!gate("n0"))return;ans.xmas=null;if(ans.seasonal){ans.kind.clear();ans.artist.clear();ans.fn=null;ans.night="warm";ans.crowd="mid";buildSet()}else page1()};$("xBack").onclick=page0;$("xGo").onclick=()=>{ans.kind.clear();ans.artist.clear();ans.fn=null;ans.night="warm";ans.crowd="mid";buildSet()};$("n1").onclick=()=>{if(gate("n1"))page2()};$("n2").onclick=page3;$("skipArt").onclick=()=>{ans.artist.clear();ans.surprise=true;page3()};
 $("artQ").oninput=renderArts;
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>[page0,()=>ans.mode==="shaadi"?goHome():page0(),page1,page2,page3][step]());
 $("night").addEventListener("click",()=>{});
@@ -17202,6 +17202,12 @@ $("shaadiHome").onclick=()=>{freshStart();ans.mode="shaadi";page1()};$("toHome")
 $("proHome").onclick=$("proBtn").onclick;
 document.querySelectorAll(".logo").forEach(l=>{l.onclick=goHome;l.onkeydown=e=>{if(e.key==="Enter"){e.stopPropagation();goHome()}}});
 goHome();
+/* On big screens with empty room under the choices, the Next button sits a bit higher, nearer to them. When the page is long it stays at the bottom as before. */
+(()=>{const ctas=[...document.querySelectorAll(".cta")].filter(c=>c.parentElement&&/^(s\d|sx)$/i.test(c.parentElement.id)||c.querySelector("#xGo"));
+ const fit=()=>ctas.forEach(c=>{const p=c.parentElement;if(!p||p.hidden||!p.offsetHeight)return;let up=0;
+  if(innerWidth>=900){let end=0;for(const k of p.children)if(k!==c&&k.offsetHeight&&getComputedStyle(k).position!=="fixed")end=Math.max(end,k.getBoundingClientRect().bottom+scrollY);const free=innerHeight-end-c.firstElementChild.offsetHeight-14;if(free>70)up=Math.round(Math.min((free-40)*.16,innerHeight*.08))}
+  c.classList.toggle("lift",up>0);c.style.setProperty("--ctaup",up+"px")});
+ let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(fit)};ctas.forEach(c=>{const p=c.parentElement;new MutationObserver(go).observe(p,{attributes:true,attributeFilter:["hidden"],childList:true,subtree:true});new ResizeObserver(go).observe(p)});addEventListener("resize",go);go()})();
 /*BGM>*/
 /* ================= Background music =================
    Very soft music on every page except the player and the DJ zone. One small file per look (bgm/*.mp3, about 45 seconds, made by final/tools/bgm.mjs from
