@@ -16611,7 +16611,36 @@ $("fullAll").onclick=()=>{if(lenMode===2)setLen(setLen.was||0);else{setLen.was=l
 $("setInfo").after(lenRow());setTimeout(paintLen);
 const inOf=s=>lenMode===2&&isFull(s)?0:hooks[s.id[0]]??s.inn;
 const dur=s=>s.dur||215;
-const outOf=s=>isFull(s)?dur(s):Math.min(Math.max(outs[s.id[0]]??inOf(s)+lenOf(s),inOf(s)+8),dur(s)-6);
+/* Where the singer takes a breath. YouTube never lets a page hear a song, so the quiet spots come from LRCLIB, a free open library of timed lyrics. Only the times are kept, never the words.
+   For each song: a few versions, each [length, start, end, start, end, ...] in tenths of a second, one pair for every sung line. */
+const TM=new Map(Object.entries(store.get("bw-tm",{})));let tmQ=[],tmRun=false,tmWait=0;
+const tmN=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/\(.*?\)|\[.*?\]/g,"").replace(/[^a-z0-9]+/g,"");
+function tmParse(t){const L=[];for(const l of String(t).split("\n")){const m=l.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);if(m)L.push([+m[1]*60+ +m[2],m[3].trim().split(/\s+/).filter(Boolean).length])}
+ const o=[];L.forEach(([a,w],i)=>{if(!w)return;const n=L[i+1];let e=a+Math.max(1.4,w*.45+.7);if(n)e=n[1]?Math.min(e,n[0]):n[0];o.push(Math.round(a*10),Math.round(e*10))});return o}
+async function tmGet(u){const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const x=await fetch("https://lrclib.net/api/search?"+new URLSearchParams(u),{signal:c.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(x.status===429){tmWait=Date.now()+90000;return null}return x.ok?await x.json():null}catch{return null}finally{clearTimeout(k)}}
+async function tmLoad(s){const id=s.id[0],A=artistsOf(s),a=A.find(x=>!/ajay-atul/i.test(x))||A[0]||"",t=s.t.replace(/\(.*?\)|\[.*?\]/g,"").trim(),T=tmN(t);if(!T)return;
+ const fit=j=>(j||[]).filter(x=>x.syncedLyrics&&x.duration>60&&(tmN(x.trackName).includes(T)||T.includes(tmN(x.trackName)||"-")));
+ let j=await tmGet({track_name:t,artist_name:a}),ok=fit(j);if(j===null)return;
+ if(!ok.length){await new Promise(z=>setTimeout(z,900));j=await tmGet({track_name:t});if(j===null)return;const w=A.flatMap(x=>x.toLowerCase().split(/[^a-z]+/)).filter(x=>x.length>3);ok=fit(j).filter(x=>w.some(k=>String(x.artistName).toLowerCase().includes(k)))}
+ const by=new Map();for(const x of ok){const d=Math.round(x.duration),g=by.get(d)||{n:0,x};g.n++;by.set(d,g)}
+ const v=[...by].sort((p,q)=>q[1].n-p[1].n).slice(0,4).map(([d,g])=>[d*10,...tmParse(g.x.syncedLyrics)]).filter(x=>x.length>9);
+ if(started&&queue[pos]===s&&v.length){let n=0;try{n=D[live].p.getCurrentTime()||0}catch{}if(n>outOf(s)-25)s.tmNo=true} /* too late for the song that is about to end */
+ TM.delete(id);TM.set(id,v);while(TM.size>150)TM.delete(TM.keys().next().value);store.set("bw-tm",Object.fromEntries(TM))}
+async function tmPump(){if(tmRun)return;tmRun=true;while(tmQ.length){if(Date.now()<tmWait){tmQ=[];break}const s=tmQ.shift();try{await tmLoad(s)}catch{}await new Promise(z=>setTimeout(z,1100))}tmRun=false}
+function timeAhead(){const from=started?pos:0;for(let k=0;k<4;k++){const s=queue[from+k];if(!s||s.lang===TH||s.dead||(s.pl&&!s.named)||TM.has(s.id[0])||tmQ.includes(s)||s.tmTry>1)continue;s.tmTry=(s.tmTry||0)+1;tmQ.push(s)}tmPump()}
+const tmOf=(s,d)=>{const v=!s.tmNo&&TM.get(s.id[0]);if(!v||!d)return null;let b=null;for(const x of v)if(Math.abs(x[0]/10-d)<=2.6&&(!b||Math.abs(x[0]/10-d)<Math.abs(b[0]/10-d)))b=x;return b};
+const WN=110;function waveOf(s){const d=dur(s),t=s.dk?tmOf(s,d):null,k=d+"|"+(t?1:0);if(s._w&&s._w.k===k)return s._w.v;
+ let seed=0;for(const ch of s.id[0])seed=(seed*31+ch.charCodeAt(0))>>>0;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,v=[];
+ for(let i=0;i<WN;i++){const x=i/WN,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.7,q=rnd();let h=Math.max(.06,env*(.24+q*.76));
+  if(t){const a=i/WN*d*10,b=(i+1)/WN*d*10;let sung=0;for(let n=1;n<t.length;n+=2)sung+=Math.max(0,Math.min(b,t[n+1])-Math.max(a,t[n]));const f=Math.min(1,sung/(b-a));h=Math.max(.06,env*(.16+q*.1+f*(.36+q*.38)))}
+  v.push(h)}
+ s._w={k,v};return v}
+function autoOut(s){const i=inOf(s),l=lenOf(s),d=dur(s),t=s.dk?tmOf(s,d):null,k=i+"|"+l+"|"+d+"|"+(t?1:0);if(s._o&&s._o.k===k)return s._o.v;
+ const T=i+l;let v=T;
+ if(t){let b=-99;for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,x=n+2<t.length?t[n+2]/10:d,g=x-e;if(e<i+l*.6||Math.abs(e-T)>18)continue;const sc=Math.min(g,5)*1.1-Math.abs(e-T)*.12;if(sc>b){b=sc;v=Math.min(e+(IOS?1.3:2.2),x+(IOS?.8:1.2))}}}
+ if(v===T){const w=waveOf(s);let b=9;for(let n=0;n<WN;n++){const x=(n+.31)/WN*d;if(x<T-7||x>T+8)continue;if(w[n]<b){b=w[n];v=x}}}
+ s._o={k,v};return v}
+const outOf=s=>isFull(s)?dur(s):Math.min(Math.max(outs[s.id[0]]??autoOut(s),inOf(s)+8),dur(s)-6);
 function renderSet(){clearTimeout(renderSet.v);renderSet.v=setTimeout(preVinyl,900);
  const mins=Math.round(queue.reduce((n,s)=>n+(outOf(s)-inOf(s)),0)/60);
  $("setInfo").textContent=`${queue.length} songs ready · endless · about ${mins} minutes in this first batch`;
@@ -17079,7 +17108,7 @@ function setSummary(){$("summary").textContent=[ans.custom?(ans.customName||"My 
 let intro=null;
 let preArtId="";function preArt(){const s=queue[0];if(!s||preArtId===s.id[0]||started)return;const im=preArt.im=new Image(),id=s.id[0];im.src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";(im.decode?im.decode():Promise.reject()).then(()=>{preArtId=id;if(!started&&queue[0]&&queue[0].id[0]===id){const r=$("recImg");r.dataset.id=id;r.style.transition="none";r.style.opacity=1;r.onload=null;r.src=im.src}},()=>{})}
 let cued="";function cueFirst(){const s=queue[0];if(started||!ytReady||!s)return;const k=s.id[0]+"|"+inOf(s);if(k===cued)return;try{D[0].p.cueVideoById({videoId:s.id[0],startSeconds:inOf(s)});cued=k}catch{}}
-function preVinyl(){if(queue.length){preArt();cueFirst()}else if($("s2").hidden)return;const e=$("rec");if(!$("player").classList.contains("off"))return;e.style.setProperty("display","block");drawVinyl(true);e.style.removeProperty("display")} // drawn while the set page is open, so the player opens without a hitch
+function preVinyl(){if(queue.length){preArt();cueFirst();timeAhead()}else if($("s2").hidden)return;const e=$("rec");if(!$("player").classList.contains("off"))return;e.style.setProperty("display","block");drawVinyl(true);e.style.removeProperty("display")} // drawn while the set page is open, so the player opens without a hitch
 function startIntro(){
  endIntro();const e=$("rec"),size=e.offsetWidth;$("player").classList.add("intro");
  const how={duration:1500,easing:"cubic-bezier(.45,.02,.2,1)",fill:"backwards",id:"intro"};
@@ -17114,7 +17143,7 @@ function startPlayer(){buildPdecor();
  $("player").classList.remove("off");drawVinyl();setSummary();navPush("player");
  pos=0;live=0;mix=null;paused=false;started=true;keepAwake();mediaSetup();$("paused").hidden=true;paintLayers(0,0);
  queue.forEach(s=>s.dead=false);played.add(queue[0].id[0]);if(IOS&&hooks[queue[0].id[0]]===undefined)queue[0].seeked=true; /* iPhones cannot start silent, so there the first song simply plays on from where it starts */
- loadDeck(0,0,IOS?1:0);ui();startIntro();
+ loadDeck(0,0,IOS?1:0);ui();startIntro();setTimeout(timeAhead,1500);
  store.get("bw-hint",0)||($("hint").hidden=false);
 }
 function stopPlayer(){started=false;try{pocketOff()}catch{}endIntro();try{keeper&&keeper.pause();if("mediaSession"in navigator){navigator.mediaSession.playbackState="none";navigator.mediaSession.metadata=null}}catch{};$("pdecor").replaceChildren();try{wl&&wl.release()}catch{}wl=null;mix=null;D.forEach(d=>d.p&&d.p.stopVideo());$("paused").hidden=true}
@@ -17128,8 +17157,10 @@ function ensureStart(deck,s,t){
 function bangerGuess(d){return Math.round(Math.min(Math.max(d*.26,28),Math.max(28,d-lenOf()-12),120))}
 function bangerSeek(deck,s,d,t){
  if(!s||s.seeked||isFull(s)||hooks[s.id[0]]!==undefined||s.inn!==40)return false;
- s.seeked=true;const g=bangerGuess(d);s.inn=g;
- if(Math.abs(t-g)>5){deck.p.seekTo(g,true);return true}
+ s.seeked=true;let g=bangerGuess(d),near=5;const tm=tmOf(s,d); // begin just before a line starts, best after a breath
+ if(tm){let b=-99,at=g;for(let n=1;n<tm.length;n+=2){const x=tm[n]/10,w=n>1?x-tm[n-1]/10:x;if(Math.abs(x-g)>12)continue;const sc=Math.min(w,4)*.9-Math.abs(x-g)*.16;if(sc>b){b=sc;at=x}}if(b>-99){g=Math.max(0,at-(IOS||deck===D[live]?.5:1.5));near=.6}}
+ s.inn=g;
+ if(Math.abs(t-g)>near){deck.p.seekTo(g,true);return true}
  return false;
 }
 /* The volume moves every 40 ms along a smooth curve, not in 250 ms steps, so the swap has no audible stairs.
@@ -17184,7 +17215,7 @@ function tick(dt){
   if(B.adv&&mix.t===0){ // the song that is playing carries on until the next one is really ready, then they blend
    mix.adT=(mix.adT||0)+dt;mix.wait=0;const nm=songName(queue[mix.to]);if(!mix.told){mix.told=1;say(nm+" is up next. YouTube is showing an ad first, so this song keeps playing.")}
    if(mix.adT<180)return}
-  if(bs===1||bs===2){const ns=queue[mix.to],nd=B.p.getDuration()||0;if(ns&&nd>40&&Math.abs((ns.dur||0)-nd)>1)ns.dur=nd} /* the real length of the next song is known before it is shown, so its wave is right from the first moment */
+  if(bs===1||bs===2){const ns=queue[mix.to],nd=B.p.getDuration()||0;if(ns&&nd>40){if(Math.abs((ns.dur||0)-nd)>1)ns.dur=nd;ns.dk=true}} /* the real length of the next song is known before it is shown, so its wave is right from the first moment */
   if(mix.held&&mix.t===0){
    const due=mix.fast||A.p.getPlayerState()!==1||A.p.getCurrentTime()>=outOf(queue[pos])-mix.F-.2;
    if(!due)return;
@@ -17201,7 +17232,7 @@ function tick(dt){
   if(bs!==1&&mix.t>0){if((mix.stall=(mix.stall||0)+dt)<8)return}else mix.stall=0;
   if(!(mix.t>0))mix.t=.001;if(bs!==1)mix.t+=dt;const k=Math.min(1,mix.t/mix.F);
   fadeTo(k);paintLayers(live,k);
-  if(k>=1){A.p.stopVideo();live=mix.deck;pos=mix.to;mix=null;played.add(queue[pos].id[0]);ui();const s=queue[pos];say(`Cutting at ${fmt(outOf(s))}, energy ${queue[nextAlive(pos)]&&queue[nextAlive(pos)].e>=s.e?"going up":"easing"}`)}
+  if(k>=1){A.p.stopVideo();live=mix.deck;pos=mix.to;mix=null;played.add(queue[pos].id[0]);ui();timeAhead();const s=queue[pos];say(`Cutting at ${fmt(outOf(s))}, energy ${queue[nextAlive(pos)]&&queue[nextAlive(pos)].e>=s.e?"going up":"easing"}`)}
   return;
  }
  {const O=D[1-live];try{const o=O.p.getPlayerState();if(o===1||o===3){setVol(1-live,0);O.p.stopVideo()}}catch{}}
@@ -17216,7 +17247,7 @@ function tick(dt){
  noV=(st!==1&&st!==3&&!intro)?noV+dt:0;{const sc=noV>3||!!s.dead,pd=$("pdecor");if(pd.classList.contains("scene")!==sc)pd.classList.toggle("scene",sc)}
  if(s.pl&&!s.named&&st===1){const v=A.p.getVideoData&&A.p.getVideoData();if(v&&v.title&&ans.lang.size&&!langOkR(v.title+" "+(v.author||""),[s.lang])){const k=mine.findIndex(x=>x.id[0]===s.id[0]);if(k>=0){mine.splice(k,1);store.set("bw-mine",mine)}s.dead=true;say("Skipped. That one isn't "+s.lang);$("skip").click();return}
   if(v&&v.title){s.t=cleanTitle(v.title);s.a=cleanArtist(v.author);s.named=true;const k=mine.find(x=>x.id[0]===s.id[0]);if(k){k.t=s.t;k.a=s.a;k.named=true;store.set("bw-mine",mine)}ui()}}
- if(d>0&&Math.abs((s.dur||0)-d)>1){s.dur=d}
+ if(d>40){if(Math.abs((s.dur||0)-d)>1)s.dur=d;s.dk=true}
  if(st===1&&d>0&&!bangerSeek(A,s,d,t))ensureStart(A,s,t);
  if(st===2&&!paused&&!mix){A.p.playVideo()}
  if(!paused&&!mix&&(st===-1||st===5||st===2)){if((A.stuck=(A.stuck||0)+dt)>2.5)$("tapPlay").hidden=false}else{A.stuck=0;if(st===1)$("tapPlay").hidden=true}
@@ -17229,11 +17260,10 @@ function draw(){
  const c=$("wave"),r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
  const g=c.getContext("2d"),s=queue[shown&&mix?mix.to:pos];g.clearRect(0,0,w,h);if(!s||!started)return;
- const total=dur(s),inn=dragWhich==="in"&&dragT!==null?Math.min(dragT,outOf(s)-8):inOf(s),out=dragWhich==="out"&&dragT!==null?Math.max(dragT,inn+8):isFull(s)?total:Math.min(total,outs[s.id[0]]!==undefined?Math.max(outs[s.id[0]],inn+8):inn+lenOf(s));
- let seed=0;for(const ch of s.id[0])seed=(seed*31+ch.charCodeAt(0))>>>0;
- const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,N=110,bw=w/N;
+ const total=dur(s),inn=dragWhich==="in"&&dragT!==null?Math.min(dragT,outOf(s)-8):inOf(s),out=dragWhich==="out"&&dragT!==null?Math.max(dragT,inn+8):outOf(s);
+ const wv=waveOf(s),N=WN,bw=w/N;
  const t=D[shown&&mix?mix.deck:live].p.getCurrentTime?D[shown&&mix?mix.deck:live].p.getCurrentTime():0;
- for(let i=0;i<N;i++){const x=i/N,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.7,v=Math.max(.06,env*(.45+rnd()*.55)),ts=x*total,inCut=ts>=inn&&ts<=out;
+ for(let i=0;i<N;i++){const x=i/N,v=wv[i],ts=x*total,inCut=ts>=inn&&ts<=out;
   g.fillStyle=ts<t?"#fff":inCut?"#fffb":"#ffffff40";const bh=v*h*.9;g.fillRect(i*bw,(h-bh)/2,bw*.62,bh)}
  const mark=(ts,l,col)=>{const x=ts/total*w;g.fillStyle=col;g.fillRect(x,0,2*r,h);g.font=`800 ${14*r}px "Bricolage Grotesque",Impact,sans-serif`;g.textAlign=x>w-70*r?"right":"left";g.fillText(l+" "+fmt(ts),x+(g.textAlign==="left"?6*r:-6*r),12*r)};
  mark(inn,"IN",accNow);mark(out,"OUT","#ffffffaa");
