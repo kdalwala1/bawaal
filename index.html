@@ -16334,7 +16334,7 @@ function mark(c,why,i=0,wait=0){let b=c.querySelector(".bt:not(.bye)");c.classLi
  if(!why){if(b){b.classList.remove("in");b.classList.add("bye");setTimeout(()=>b.remove(),240)}return}
  if(b&&b.textContent===why)return;c.querySelectorAll(".bt.bye").forEach(x=>x.remove());
  if(!b){b=document.createElement("i");c.append(b)}b.className="bt";b.textContent=why;b.style.setProperty("--pd",(wait+i*130)+"ms");void b.offsetWidth;b.classList.add("in");c.style.setProperty("--pd",(wait+i*130)+"ms")}
-function markAll(box,key,m){const w=box._seen?0:330;box._seen=1;let n=0;[...box.children].forEach(c=>{const on=m.set.includes(c.dataset[key]);mark(c,on?m.why:"",on?n++:0,w)})}
+function markAll(box,key,m){const w=box._seen?0:330;box._seen=1;let n=0;[...box.children].forEach(c=>{const on=m.set.includes(c.dataset[key]);mark(c,on?"★ Best match":"",on?n++:0,w)})}
 function card(b,s,pressed,fn){const c=document.createElement("button");c.className="card";c.setAttribute("aria-pressed",pressed);c.innerHTML="<b></b><span></span>";c.firstChild.textContent=b;c.lastChild.textContent=s;c.onclick=()=>{fn();c.setAttribute("aria-pressed",!(c.getAttribute("aria-pressed")==="true"))};return c}
 
 
