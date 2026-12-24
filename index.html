@@ -16338,15 +16338,15 @@ function yrCtl(y,L,K,set){const box=document.createElement("div");box.className=
   const n=y?yrCount(L,K,y):0;note.textContent=!y?"Every year is in. Slide to choose.":n?n.toLocaleString("en-IN")+(n===1?" song":" songs")+" from these years"+(n<25?". That is few, so songs will repeat sooner.":"."):"No songs from these years for what you picked. Make the range wider.";note.classList.toggle("bad",!!y&&!n)};
  const go=q=>{y=q&&(q[0]>Y1||q[1]<YN)?q:null;paint();clearTimeout(tm);tm=setTimeout(()=>set(y),160)};
  a.oninput=()=>go([Math.min(+a.value,+b.value),+b.value]);b.oninput=()=>go([+a.value,Math.max(+a.value,+b.value)]);paint();return box}
-function renderYr(){const h=$("yrBox");h.replaceChildren();if(thOnly())return;loadYears().then(()=>{if($("s2").hidden)return;h.replaceChildren(yrCtl(ans.yr,ans.lang,ans.kind,y=>{ans.yr=y;renderArts()}))}).catch(()=>{ans.yr=null})}
+function renderYr(){const h=$("yrBox");h.replaceChildren();if(thOnly())return;loadYears().then(()=>{if($("s2").hidden)return;h.replaceChildren(yrCtl(ans.yr,ans.lang,ans.kind,y=>{ans.yr=y;if(y){const h=new Set(byKind().flatMap(artistsOf));ans.artist.forEach(a=>{if(!h.has(a))ans.artist.delete(a)})}renderArts()}))}).catch(()=>{ans.yr=null})}
 const yrOk=()=>{if(!ans.yr||yrCount(ans.lang,ans.kind,ans.yr))return true;$("yrBox").scrollIntoView({block:"center",behavior:"smooth"});return false};
 function renderArts(){
  const q=$("artQ").value.trim().toLowerCase(),map={},seen=new Set();
  byKind().forEach(s=>artistsOf(s).forEach(a=>map[a]=(map[a]||0)+1));
  const have=Object.keys(map).sort((a,b)=>map[b]-map[a]||a.localeCompare(b));have.forEach(a=>seen.add(a.toLowerCase()));
- const extra=[];(ans.lang.size?[...ans.lang]:LANGS).forEach(l=>(ARTISTS[l]||"").split(",").filter(Boolean).forEach(a=>{if(!seen.has(a.toLowerCase())){seen.add(a.toLowerCase());extra.push(a)}}));
+ const extra=[];if(!ans.yr)(ans.lang.size?[...ans.lang]:LANGS).forEach(l=>(ARTISTS[l]||"").split(",").filter(Boolean).forEach(a=>{if(!seen.has(a.toLowerCase())){seen.add(a.toLowerCase());extra.push(a)}}));
  ans.artist.forEach(a=>{if(!seen.has(a.toLowerCase())){seen.add(a.toLowerCase());extra.push(a)}});
- const starNow=()=>new Set(artMatch(ans.lang,ans.kind,ans.artist)),st0=starNow(),front=new Set([...ans.artist,...st0]);if(!q){const pos=[...front];have.sort((a,b)=>(front.has(a)?pos.indexOf(a):1e6)-(front.has(b)?pos.indexOf(b):1e6))}
+ const starNow=()=>new Set(artMatch(ans.lang,ans.kind,ans.artist).filter(a=>!ans.yr||map[a])),st0=starNow(),front=new Set([...ans.artist,...st0]);if(!q){const pos=[...front];have.sort((a,b)=>(front.has(a)?pos.indexOf(a):1e6)-(front.has(b)?pos.indexOf(b):1e6))}
  const restar=()=>{const s=starNow();let n=0;[...$("arts").children].forEach(c=>{const on=s.has(c.textContent);if(on&&!c.classList.contains("best"))c.style.setProperty("--pd",n++*70+"ms");c.classList.toggle("best",on)})};
  {const w=[...ans.lang].concat([...ans.kind].map(kName),ans.fn?[occ().l]:[]).join(" + ");$("artBest").hidden=!st0.size;$("artBest").textContent="★ Best for "+(w||"this mix")+". Pick two or three for the best result."}
  const mk=(a,isNew)=>{const c=document.createElement("button");c.className="chip"+(isNew?" new":"")+(st0.has(a)?" best":"");c.textContent=a;c.setAttribute("aria-pressed",ans.artist.has(a));c.onclick=()=>{toggle(ans.artist,a);c.setAttribute("aria-pressed",ans.artist.has(a));restar()};return c};
