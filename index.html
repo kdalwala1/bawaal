@@ -15550,6 +15550,8 @@ if(!store.get("bw-tbfix",0)){found=found.filter(x=>!(x.kinds||[]).includes("thro
 const BUILTIN_KEY="AIzaSyDRgOqVTM8sW-3Cl--qMoEdsTjRCQcaHRs";
 let keyOff=0;const finder={n:0,err:"",tries:0}; // after an error the key rests for a few minutes and the keyless mix takes over
 const myKey=()=>store.get("bw-key","");
+const SQ=5,sqDay=()=>new Date().toISOString().slice(0,10),sqLeft=()=>{const q=store.get("bw-sq",["",0]);return q[0]===sqDay()?SQ-q[1]:SQ},canSearch=()=>!!apiKey()&&(!!myKey()||sqLeft()>0),sqUse=()=>{if(!myKey())store.set("bw-sq",[sqDay(),SQ-sqLeft()+1])};
+const keyErr=m=>{const own=!!myKey();finder.err=own?m:"";finder.last=own?m:"";keyOff=Date.now()+(own?5:60)*60000;return own};
 const apiKey=()=>keyOff>Date.now()?"":(myKey()||BUILTIN_KEY);
 const OTHERLANG={Haryanvi:/haryanvi|haryana|bintu pabra|sapna choudhary|renuka panwar|masoom sharma|diler kharkiya|pranjal dahiya|ajay hooda|raju punjabi|vijay varma|digiya|amit saini|mor music|vr bros/i,Bhojpuri:/bhojpuri|pawan singh|khesari|neelkamal|arvind akela|dinesh lal|ritesh pandey|samar singh/i,Punjabi:/punjabi|sidhu moose|diljit|ap dhillon|karan aujla|sharry mann|gippy grewal|ammy virk|hardy sandhu/i,Tamil:/tamil|kollywood/i,Telugu:/telugu|tollywood/i,Marathi:/marathi/i,"Garba / Gujarati":/gujarati|garba/i,Other:/\b((?<!nain )bengali|bangla|assamese|odia|oriya|malayalam|kannada|nepali|tumi|tomake|tomay|amake|bhalobas\w*|bhalobash\w*|protidin\w*)\b/i};
 const wrongLang=x=>{const t=(x.t||"")+" "+(x.a||"");if(x.named===undefined&&x.mine&&x.pl)return false;for(const L in OTHERLANG){if(L!==x.lang&&!(x.lang==="Hindi"&&L==="Punjabi")&&!(x.lang==="Punjabi"&&L==="Hindi")&&OTHERLANG[L].test(t)){if(x.lang==="Hindi"||x.lang==="English"||L!=="Punjabi")return true}}return false};
@@ -16548,7 +16550,7 @@ const topUp=(list,limit=30)=>{const have=new Set(list.map(x=>x.id[0])),tt=new Se
 async function buildSet(){
  if(thOn())try{await loadTechno()}catch{say("Techno House could not load. Check your internet and try again.")}
  played.clear();queue=[];$("setNote").textContent="Finding songs…";renderSet();$("setInfo").textContent="Building your set…";$("setList").replaceChildren(...[0,1,2,3,4,5].map(()=>{const li=document.createElement("li");li.className="skel";li.innerHTML="<span></span><div><i></i><i></i></div>";return li}));show(5);
- if(!ans.custom&&ans.surprise){for(let i=0;i<4;i++){$("setNote").textContent=`Surprise mix: finding songs… ${i*25}%`;try{await fetchMore()}catch{}}}
+ if(!ans.custom&&ans.surprise){for(let i=0;i<(myKey()?4:thin()?1:0);i++){$("setNote").textContent=`Surprise mix: finding songs… ${i*25}%`;try{await fetchMore()}catch{}}}
  else if(!ans.custom&&thin()){$("setNote").textContent="Finding new songs on YouTube…";await fetchMore();await fetchMore()}
  if(!apiKey()){const tm=new Promise(r=>setTimeout(r,ans.lang.size>1?26000:14000));
   for(let k=0;k<(ans.lang.size>1?5:3)&&thin();k++){$("setNote").textContent=`Finding songs… ${byKind().length} so far`;await Promise.race([harvestMix(harvestSeed()),tm])}}
@@ -16637,6 +16639,7 @@ const FANCH=/lyric|cover|remix|dj |reaction|status|shorts|lofi|lo-fi|slowed|reve
 const chanOk=(ch,title)=>LABEL.test(ch)||/- topic$/i.test(ch)||/vevo$/i.test(ch)||(/official|video song|full video|music video/i.test(title)&&!FANCH.test(ch));
 const fetchT=async(url,ms=8000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{signal:c.signal})}catch(e){throw new Error(e&&e.name==="AbortError"?"YouTube did not answer in time (blocked or slow network)":"Could not reach YouTube search ("+(e&&e.message||"network")+")")}finally{clearTimeout(t)}};
 async function searchSongs(q,lang,kind,e){
+ sqUse();
  const url="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&videoSyndicated=true&videoCategoryId=10&regionCode=IN&relevanceLanguage="+({"Hindi":"hi","Punjabi":"pa","Haryanvi":"hi","Bhojpuri":"hi","Tamil":"ta","Telugu":"te","Marathi":"mr","Garba / Gujarati":"gu","English":"en"}[lang]||"hi")+"&maxResults=25"+(OLDONLY?"&publishedBefore=2016-01-01T00:00:00Z":"")+"&q="+encodeURIComponent(q)+"&key="+encodeURIComponent(apiKey())+(tokens[q]?"&pageToken="+tokens[q]:"");
  const j=await (await fetchT(url,8000)).json();
  if(j.error)throw new Error(j.error.message||"The key was refused");
@@ -16718,17 +16721,17 @@ const tr=m=>{(finder.trace=finder.trace||[]).push(m)};tr(apiKey()?"key on":"key 
   try{const ks=(ans.kind.size?[...ans.kind]:ans.fn?occ().kinds:[]).join(" ")||"party romantic chill throwback wedding roadtrip gym";
    const regs=langs.some(l=>l==="English")&&langs.length===1?["US"]:langs.some(l=>l==="English")?["IN","US"]:["IN"];
    for(let r=0;r<regs.length*2&&total<10;r++){const n=await chartMore(regs[r%regs.length],ks);total+=n}
-   tr("chart found "+total);if(total)finder.err=""}catch(err){tr("chart error: "+err.message);finder.err=err.message;finder.last=err.message;if(/quota|key|referer|disabled/i.test(err.message))keyOff=Date.now()+5*60000}
+   tr("chart found "+total);if(total)finder.err=""}catch(err){tr("chart error: "+err.message);const k0=keyOff;keyErr(err.message);if(!/quota|key|referer|disabled/i.test(err.message))keyOff=k0}
   if(total>=6){if(started)say(`Found ${total} new songs`);return}
  }
  for(let attempt=0;attempt<2&&!total;attempt++){
   const lang0=pick(langs),ct=ans.mode==="shaadi"&&ans.fn&&Math.random()<.85?curatedPick(lang0):null;
-  if(ct){CAPN=2;OLDONLY=false;try{const kk=occ().kinds.join(" ");let n=await searchPiped(ct+" official video",lang0,kk,3);if(!n&&apiKey()){try{n=await searchSongs(ct+" official video",lang0,kk,3)}catch(err){finder.err=err.message;keyOff=Date.now()+5*60000}}if(n){total+=n;if(started)say(`Found ${n} new function songs`)}}catch(err){finder.err=err.message}CAPN=99;if(total)break;continue}
+  if(ct){CAPN=2;OLDONLY=false;try{const kk=occ().kinds.join(" ");let n=await searchPiped(ct+" official video",lang0,kk,3);if(!n&&canSearch()){try{n=await searchSongs(ct+" official video",lang0,kk,3)}catch(err){keyErr(err.message)}}if(n){total+=n;if(started)say(`Found ${n} new function songs`)}}catch(err){finder.err=err.message}CAPN=99;if(total)break;continue}
   const lang=lang0,kind=ans.fn&&Math.random()<.6?occ().kinds.join(" "):pick(kinds),arts=[...ans.artist],art=arts.length&&Math.random()<.7?pick(arts):(!arts.length&&!ans.seasonal&&Math.random()<.75?pick((kind==="throwback"&&OLDARTS[lang])||FINDARTS[lang]||FINDARTS.Hindi):"");
   const win=winOf(),e=Math.round((win[0]+win[1])/2),old=kind==="throwback"&&!ans.seasonal,yr=old?pick(["90s","80s","2000s","1990s","evergreen","golden era"]):pick([2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]);
   const base=ans.seasonal&&SEAS[ans.seasonal]?lang.replace(" / Gujarati","")+" "+SEAS[ans.seasonal].q+({party:" party",eve:" carols family",santa:" famous classics",jingle:" jingle bells carols"}[ans.seasonal==="christmas"&&ans.xmas]||"")+" official video":(art?art+" ":lang.replace(" / Gujarati","")+" ")+(kind.includes(" ")?occ().q:KIND_WORDS[kind])+((old||Math.random()<.4)&&!ans.seasonal?" "+yr:"")+" "+pick(["official video","video song","official video","video song","official audio","full video song","official music video"]);
   const q=attempt===2?lang.replace(" / Gujarati","")+" songs "+pick(["hits","new","best","top","latest","popular"])+" "+(art||yr)+" official video":base;
-  OLDONLY=old&&attempt===0;try{let n=0;if(apiKey()){try{n=await searchSongs(q,lang,kind,e)}catch(err){tr("search error: "+err.message);finder.err=err.message;keyOff=Date.now()+5*60000;say("YouTube search failed: "+err.message)}}
+  OLDONLY=old&&attempt===0;try{let n=0;if(canSearch()){try{n=await searchSongs(q,lang,kind,e)}catch(err){tr("search error: "+err.message);if(keyErr(err.message))say("YouTube search failed: "+err.message)}}
    if(!n){n=await searchPiped(q,lang,kind,e);tr("free search "+n)}
    if(n){total+=n;if(started)say(`Found ${n} new songs`)}}catch(err){finder.err=err.message}
  }
@@ -16776,7 +16779,7 @@ async function ensureQueue(){
  if(queue.length-1-base>=3)return;
  refilling=true;
  try{
-  if(apiKey()||thin())await fetchMore();
+  if(myKey()||thin())await fetchMore();
   if(!apiKey()&&thin()){const b4=all().length;await harvestMix(harvestSeed());
    if(all().length<=b4&&(ensureQueue.miss=(ensureQueue.miss||0)+1)===2&&!ensureQueue.told){ensureQueue.told=1;say("Can't pull more songs from YouTube on this device, so songs may repeat. Add a free YouTube key in Unlimited songs.")}
    else if(all().length>b4)ensureQueue.miss=0}
@@ -17529,13 +17532,17 @@ $("night").addEventListener("click",()=>{});
 $("addBtn").onclick=()=>{$("aMsg").textContent="";show(6)};$("addBack").onclick=()=>show(5);
 $("aLang").replaceChildren(...LANGS.map(l=>new Option(l,l)));$("aKind").replaceChildren(...KINDS.map(([k,l])=>new Option(l,k)));
 
+function findHere(q){const W=norm(q).replace(/[^a-z0-9 ]/g," ").split(" ").filter(w=>w&&!/^(song|songs|by|full|video|official|audio|ka|gana|gaana)$/.test(w));if(!W.length)return null;let best=null,bs=0;
+ for(const s of SONGS){const t=" "+wkey(s.t)+" ",a=" "+wkey(s.a||"")+" ";let n=0,ok=true;for(const w of W){if(t.includes(" "+w+" "))n++;else if(!a.includes(" "+w+" ")){ok=false;break}}if(!ok||!n)continue;
+  const tw=t.trim().split(" ").length,sc=n/tw*10+n+(DERIV.test(s.t)?-6:0)+(Object.values(TOPR).some(m=>m.has(s.id[0]))?1:0);if(n/tw>=.5&&sc>bs){bs=sc;best=s}}
+ return best&&{id:best.id[0],t:best.t,a:best.a}}
 async function findOneSong(q){
- const why=[];
- const tryKey=async(qq,cat)=>{if(!apiKey())return null;const r=await fetchT("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&regionCode=IN&maxResults=10"+(cat?"&videoCategoryId=10":"")+"&q="+encodeURIComponent(qq)+"&key="+encodeURIComponent(apiKey()),8000);const j=await r.json();
+ const h=findHere(q);if(h)return h;const why=[];
+ const tryKey=async(qq,cat)=>{if(!canSearch())return null;sqUse();const r=await fetchT("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&regionCode=IN&maxResults=10"+(cat?"&videoCategoryId=10":"")+"&q="+encodeURIComponent(qq)+"&key="+encodeURIComponent(apiKey()),8000);const j=await r.json();
   if(j.error)throw new Error(j.error.message||"refused");
   const it=(j.items||[]).filter(x=>x.id&&x.id.videoId&&!BAD.test(x.snippet.title));const b=it.find(x=>LABEL.test(x.snippet.channelTitle||""))||it[0];
   return b?{id:b.id.videoId,t:cleanTitle(b.snippet.title)||b.snippet.title,a:cleanArtist(b.snippet.channelTitle)}:null};
- for(const [qq,cat] of [[q+" official video",true],[q+" song",false],[q,false]]){try{const r=await tryKey(qq,cat);if(r)return r}catch(e){why.push(e.message);break}}
+ for(const [qq,cat] of [[q+" song",false],[q+" official video",true],[q,false]].slice(0,myKey()?3:1)){try{const r=await tryKey(qq,cat);if(r)return r}catch(e){if(keyErr(e.message))why.push(e.message);break}}
  const piped=["https://pipedapi.kavin.rocks","https://pipedapi.adminforge.de","https://api.piped.private.coffee","https://pipedapi.leptons.xyz"],inv=["https://inv.nadeko.net","https://yewtu.be","https://invidious.nerdvpn.de"];
  const one=async(host,isInv)=>{const r=await fetchT(isInv?host+"/api/v1/search?type=video&q="+encodeURIComponent(q):host+"/search?filter=music_videos&q="+encodeURIComponent(q),6000);if(!r.ok)throw new Error("bad");
   const j=await r.json(),arr=isInv?j:(j.items||[]);const out=arr.map(it=>isInv?{id:it.videoId,t:it.title,a:it.author}:{id:(/v=([\w-]{11})/.exec(it.url||"")||[])[1],t:it.title,a:it.uploaderName}).filter(x=>x.id&&!BAD.test(x.t||""));
