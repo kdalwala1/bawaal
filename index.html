@@ -15555,7 +15555,7 @@ function planFade(a,b){
  else if(ea-eb>=2){kind="dip";F=7;name="dip, then bring it in"}
  else if(ea<=2&&eb<=2){kind="blend";F=13;name="long slow blend"}
  if(!IOS&&a&&b&&(a.lang===TH||b.lang===TH))return a.lang===b.lang?{kind:"club",F:11,name:"long club blend"}:{kind:"club",F:9,name:"smooth club blend"};
- if(IOS)return{kind:"cut",F:3.6,name:"clean overlap (iPhone cannot fade volume)"};
+ if(IOS)return{kind:"cut",F:1.8,name:"clean swap"};
  if(calmSet()&&!dance){kind="blend";F=10;name="long slow blend"}
  const rate=x=>slowSong(x)?((x.e||3)<=1?1:.85):({3:.25,4:0,5:-.25}[x&&x.e||3]??.25);let soft=(rate(a)+rate(b))/2;if(calmSet()&&!dance)soft=Math.max(soft,.7);if(dance)soft=Math.min(soft,.15);
  if(!dance){if(soft>=.6){kind="blend";F=Math.max(F,8.5+3*soft);name="long soft blend"}else if(soft>=.2){kind="blend";F=Math.max(F,8.8);name="soft blend"}else if(soft<-.1){kind="blend";F=Math.min(F,7.8);name="quick party blend"}}
@@ -17045,7 +17045,7 @@ function roarWipe(m){
  w.done.onfinish=()=>{w.hidden=true;w.querySelectorAll("i,.rt").forEach(e=>e.getAnimations().forEach(x=>x.cancel()))}}
 function roarTick(){
  if(!mix){if(shown){shown=false;ui()}return}
- if(mix!==roarM&&mix.t>0&&!paused&&mix.t>=Math.max(0,IOS?mix.F*.5-.7:mix.F-wipeLead(mix)))roarWipe(mix)} /* the cover change ends as the old song closes: once the new song is on screen, only the new song is heard */
+ if(mix!==roarM&&mix.t>0&&!paused&&mix.t>=Math.max(0,IOS?0:mix.F-wipeLead(mix)))roarWipe(mix)} /* the cover change ends as the old song closes: once the new song is on screen, only the new song is heard */
 let vinylW=0;
 let vinylJob=null;
 function vinylRun(easy){const j=vinylJob;if(!j)return;const t=performance.now();while(j.y<j.N){j.row(j.y++);if(easy&&performance.now()-t>7){setTimeout(()=>{if(vinylJob===j)vinylRun(true)},12);return}}vinylJob=null;j.end()}
@@ -17137,7 +17137,7 @@ const handLen=m=>m.H?Math.min(m.H,m.F-.6):Math.min(m.kind==="club"?6:4.6+1.8*(m.
 function fadeTo(k){
  const kd=mix.kind;let o,n;
  if(IOS){ // one clean swap behind the cover change, with only a blink of overlap
-  const tt=k*mix.F;setVol(mix.deck,tt>=1.5?1:0);setVol(live,tt>=1.8?0:1);return}
+  const tt=k*mix.F;setVol(mix.deck,tt>=.35?1:0);setVol(live,tt>=.65?0:1);return}
  if(kd==="cut"){o=SM(k/.5);n=SM((k-.34)/.42);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
  const F=mix.F,tt=k*F,H=handLen(mix),h=F-H;
  if(kd==="club"){const lead=Math.min(h,3),u=SM((tt-h+lead)/lead),q=EQ((tt-h)/(H-.15));setVol(mix.deck,tt<h?.12*u:.12+.88*Math.sin(q*Math.PI/2));setVol(live,(1-.06*u)*Math.cos(q*Math.PI/2));return}
@@ -17220,9 +17220,9 @@ function tick(dt){
  if(st===2&&!paused&&!mix){A.p.playVideo()}
  if(!paused&&!mix&&(st===-1||st===5||st===2)){if((A.stuck=(A.stuck||0)+dt)>2.5)$("tapPlay").hidden=false}else{A.stuck=0;if(st===1)$("tapPlay").hidden=true}
  const nx=nextAlive(pos);
- if(st===1&&nx>=0&&!isFull(s)){const rem=outOf(s)-planFade(s,queue[nx]).F-4-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
+ if(st===1&&nx>=0&&!isFull(s)){const rem=outOf(s)-planFade(s,queue[nx]).F-(IOS?6:4)-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
  if(st===0&&!mix){if((A.endw=(A.endw||0)+dt)>6){A.endw=0;const to=nextAlive(pos,true);if(to>=0){pos=to;played.add(queue[to].id[0]);loadDeck(live,to,1);paintLayers(live,0);ui()}}}else A.endw=0; // a finished song never leaves silence
- if(st===0||(st===1&&t>=outOf(s)-planFade(s,queue[nextAlive(pos)]).F-4))beginMix();
+ if(st===0||(st===1&&t>=outOf(s)-planFade(s,queue[nextAlive(pos)]).F-(IOS?6:4)))beginMix();
 }
 function draw(){
  const c=$("wave"),r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;
