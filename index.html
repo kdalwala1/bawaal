@@ -886,7 +886,15 @@ body:has(#home:not([hidden])) #acct{display:inline-flex!important}
 <style id="yrcss">.yr{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 18px 14px;margin:0 0 18px;max-width:720px}.yh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.yh b{font:700 17px "Bricolage Grotesque",system-ui,sans-serif;color:var(--dim)}.yv{font-family:var(--serif);font-size:clamp(20px,5vw,28px);line-height:1.1;color:var(--acc);text-align:right}
 .ys{position:relative;height:44px;margin:4px 12px}.ys:before,.ys i{content:"";position:absolute;top:19px;height:6px;border-radius:9px}.ys:before{left:-12px;right:-12px;background:#ffffff24}.ys i{background:var(--acc);box-shadow:0 0 14px -2px var(--acc)}.ys input{position:absolute;left:-14px;width:calc(100% + 28px);top:0;height:44px;margin:0;padding:0;border:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none;z-index:2;outline:none}
 .ys input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--acc);cursor:grab;box-shadow:0 4px 14px #0008;transition:transform .15s}.ys input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--acc);cursor:grab}.ys input:active::-webkit-slider-thumb{transform:scale(1.15);cursor:grabbing}.ys input:focus-visible::-webkit-slider-thumb{outline:3px solid #fff;outline-offset:2px}
-.yr small{display:block;margin-top:10px;font-size:15px;color:var(--dim)}.yr small.bad{color:var(--acc);font-weight:700}#vibe .yr{max-width:none;margin:0}.yr .vchip{font-size:14px!important;padding:8px 12px!important;min-height:40px}</style><style id="tapcss">button:is(.x,.pill,.back,.link),#acct,#bgmBtn{cursor:pointer;transition:background-color .18s,border-color .18s,box-shadow .2s,filter .18s}
+.yr small{display:block;margin-top:10px;font-size:15px;color:var(--dim)}.yr small.bad{color:var(--acc);font-weight:700}#vibe .yr{max-width:none;margin:0}.yr .vchip{font-size:14px!important;padding:8px 12px!important;min-height:40px}</style><style id="pocketcss">.fw{position:relative;display:grid;min-width:0;pointer-events:auto}#player .fw #full{width:100%;padding-right:142px!important;padding-left:14px!important;white-space:nowrap}
+#player .btns #fullAll{position:absolute;right:0;top:0;bottom:0;width:138px;min-height:0!important;padding:0!important;border:0;border-radius:0 20px 20px 0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font:700 14px "Bricolage Grotesque",system-ui,sans-serif!important;text-transform:none;cursor:pointer}#fullAll:before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:#ffffff40}
+#fullAll i{width:34px;height:20px;border-radius:99px;background:#ffffff40;position:relative;transition:background .2s,box-shadow .2s}#fullAll i:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}#fullAll[aria-checked=true] i{background:var(--acc)}#fullAll[aria-checked=true] i:after{transform:translateX(14px)}@media(hover:hover){#fullAll:hover i{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent)}}#fullAll:focus-visible{outline:3px solid var(--acc);outline-offset:-4px}
+@media(max-width:600px){#player .btns #fullAll{width:58px}#fullAll span{display:none}#player .fw #full{padding-right:58px!important;padding-left:8px!important}}#ui .nav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}.nl,.nc,.nr{display:flex;align-items:center;gap:14px}.nr{justify-content:flex-end}#ui .nav button{flex:none}#ui .nav #bMute{width:48px;height:48px;min-height:0;min-width:0!important;padding:0!important;letter-spacing:0;margin:0;display:grid;place-items:center;border-radius:50%}#bMute .off,#bMute.is-off .on{display:none}#bMute.is-off .off{display:inline}#bMute.is-off{color:var(--acc)!important}
+#pkBtn{display:none!important}@media(pointer:coarse) and (max-width:600px),(pointer:coarse) and (max-height:480px){#player .nav #pkBtn{display:grid!important;background:transparent;border:1px solid #ffffff3d;color:#fff;margin:0}#player .nav #pkBtn svg{width:21px;height:21px}}@media(max-width:375px){#ui .nav #bPause{width:62px;height:62px}}
+@media(max-height:480px) and (orientation:landscape){#ui .agent{flex-wrap:nowrap}#ui .agent button{flex:0 0 auto;width:auto}}
+#pocket{position:fixed;inset:0;z-index:2147483000;background:#000;color:#8d8d95;display:grid;grid-template-rows:1fr auto;justify-items:center;text-align:center;padding:24px 24px calc(48px + env(safe-area-inset-bottom,0px));touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#pocket[hidden]{display:none}.pk{align-self:center;display:flex;flex-direction:column;gap:10px;max-width:320px;transition:transform 2s}.pk b{font:400 30px/1.2 "Dela Gothic One",sans-serif;text-wrap:balance}.pk span{font:500 15px/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+#pkU{position:relative;width:132px;height:132px;border:0;background:none;color:#a5a5ad;display:grid;place-content:center;justify-items:center;gap:6px;touch-action:none;border-radius:50%;outline:0;-webkit-tap-highlight-color:transparent}#pkU>svg:first-child{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:#ffffff2e;stroke-width:3}#pkU .pr{stroke:var(--acc);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;opacity:0}#pkU.hold .pr{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.25s linear}#pkU .lk{width:28px;height:28px}#pkU span{font:700 14px "Bricolage Grotesque",system-ui,sans-serif}#pkU:focus-visible>svg:first-child{stroke:#fff}
+html.pocketed,html.pocketed body{overflow:hidden!important;background:#000}html.pocketed #player *,html.pocketed #fx *{animation-play-state:paused!important}</style><style id="tapcss">button:is(.x,.pill,.back,.link),#acct,#bgmBtn{cursor:pointer;transition:background-color .18s,border-color .18s,box-shadow .2s,filter .18s}
 @media(hover:hover){button:is(.x,.pill,.link,.back):not(:disabled):hover,#acct:hover,#bgmBtn:hover{border-color:var(--acc)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent),0 0 20px -4px var(--acc);filter:brightness(1.18)}}
 button:is(.x,.pill,.link,.back):not(:disabled):active,#acct:active,#bgmBtn:active{filter:brightness(1.45);transition-duration:.05s}button:is(.x,.pill,.link,.back):focus-visible{outline:3px solid var(--acc);outline-offset:3px}</style><style id="technocss">.card.kc .ki-techno{width:88px;height:97px;right:8px;bottom:-4px}.ki-techno .wf,.ki-techno .rg,.ki-techno .spk{transform-box:fill-box;transform-origin:center}.ki-techno .spk{transform-origin:50% 100%}.ki-techno .lz{transform-origin:50px 26px;opacity:.85;stroke-linecap:round}.ki-techno .rg{opacity:0}
 .card.kc:is(:hover,:focus-visible,[aria-pressed=true]) .ki-techno .wf{animation:tkk .47s ease-out infinite}.card.kc:is(:hover,:focus-visible,[aria-pressed=true]) .ki-techno .w1{animation-duration:.235s}.card.kc:is(:hover,:focus-visible,[aria-pressed=true]) .ki-techno .spk{animation:tkb .47s ease-out infinite}.card.kc:is(:hover,:focus-visible,[aria-pressed=true]) .ki-techno .rg{animation:tkr .94s ease-out infinite}.card.kc:is(:hover,:focus-visible,[aria-pressed=true]) .ki-techno .led rect{animation:tkl .47s steps(2) infinite}.card.kc:is(:hover,:focus-visible,[aria-pressed=true]) .ki-techno .led rect:nth-child(2n){animation-delay:-.23s}
@@ -1353,18 +1361,16 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
    <div class="deck next"><div class="lab"><span id="labB">DECK B</span> · CUEING</div><h2 id="tB"></h2><div class="art" id="aB"></div></div>
   </div>
   <div class="nav" role="group" aria-label="Player controls">
-   <button id="bPrev" class="ic" title="Previous (←)" aria-label="Previous"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
-   <button id="bPause" class="big" title="Pause (Space)" aria-label="Pause"><svg class="ip" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg><svg class="ir" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8.2 5.4 L8.2 18.6 L19.6 12 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button>
-   <button id="bNext" class="ic" title="Next (→)" aria-label="Next"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button>
-   <span class="sp"></span>
-   <button id="bMute" title="Mute (M)">Sound on</button>
-   <input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume">
+   <div class="nl"><button id="pkBtn" type="button" class="ic" aria-label="Pocket lock: black screen, music keeps playing" title="Pocket lock"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div>
+   <div class="nc"><button id="bPrev" class="ic" title="Previous (←)" aria-label="Previous"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button><button id="bPause" class="big" title="Pause (Space)" aria-label="Pause"><svg class="ip" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg><svg class="ir" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8.2 5.4 L8.2 18.6 L19.6 12 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button><button id="bNext" class="ic" title="Next (→)" aria-label="Next"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button></div>
+   <div class="nr"><button id="bMute" type="button" class="ic" title="Mute (M)" aria-label="Sound on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"></div>
   </div>
   <div class="agent"><b>Agent</b><span id="agent"></span><button class="mini" id="rmNext" title="Remove next (X)"><i class="ico i-x" aria-hidden="true"></i> Remove next</button><button class="mini" id="aniBtn" title="Slowly move the picture (A)"><i class="ico i-spark" aria-hidden="true"></i> Picture moves: off</button><button class="mini hot" id="swapNext" title="Play a new song next (P)"><i class="ico i-plus" aria-hidden="true"></i> Play next</button></div>
-  <div class="btns"><button class="go" id="skip">Skip</button><button id="full">Play full</button></div>
+  <div class="btns"><button class="go" id="skip">Skip</button><div class="fw"><button id="full">Play full</button><button id="fullAll" type="button" role="switch" aria-checked="false" aria-label="Play every song full"><span>All songs</span><i aria-hidden="true"></i></button></div></div>
   <p class="kbd" id="kbd">Space pause · → skip · ← back · P play next · S shuffle · Q queue · X remove next · F play full · A move picture · H set IN here · O set OUT here · ↑ ↓ volume · M mute · Esc close</p>
  </div>
  <pre id="diag" hidden></pre>
+<div id="pocket" hidden role="dialog" aria-modal="true" aria-label="Pocket lock"><div class="pk"><b id="pkS"></b><span id="pkM" role="status"></span></div><button id="pkU" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="pr" cx="50" cy="50" r="46" pathLength="1"/></svg><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Hold to unlock</span></button></div>
 <button id="tapPlay" hidden>▶ Tap to start the music</button>
 <div id="paused" hidden><div><i class="pbtn"><svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor" aria-hidden="true"><path d="M8.2 5.4 L8.2 18.6 L19.6 12 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></i><b id="pausedW">Hold up</b><br><span id="pausedAt"></span></div></div>
 </section>
@@ -16569,15 +16575,18 @@ function rebalance(){
 setInterval(async()=>{if(!started||harvesting||apiKey()||ans.lang.size<2||!thin())return;
  const before=all().length;await harvestMix(harvestSeed());if(all().length>before)rebalance()},20000);
 const calmSet=()=>{const k=kindSet();if(ans.crowd==="solo"&&!ans.custom)return true;return k.size>0&&[...k].every(x=>["chill","sad","romantic"].includes(x))};
-let longCut=!!store.get("bw-long",0);
+let lenMode=+store.get("bw-long",0)||0,longCut=lenMode===1; /* 0 quick mix, 1 longer songs, 2 every song from start to end */
+const isFull=s=>!!s.full||lenMode===2&&!(s.dur>900);
 const lenOf=s=>{const n=s&&s.lang===TH?80:CROWD.find(c=>c[0]===ans.crowd)[3]*(calmSet()?1.7:1);return longCut?Math.max(n,150):n};
-function setLong(v){longCut=!!v;store.set("bw-long",longCut?1:0);paintLen();if(started){ui();say(longCut?"Longer songs on. Fewer videos load, so fewer ads.":"Quick mix on.")}else if(queue.length)renderSet()}
-function paintLen(){document.querySelectorAll(".lenrow button").forEach((b,i)=>b.setAttribute("aria-pressed",(i%2===1)===longCut))}
-function lenRow(){const d=document.createElement("div");d.className="lenrow";d.innerHTML='<button type="button">Quick mix</button><button type="button">Longer songs, fewer ads</button>';d.children[0].onclick=()=>setLong(false);d.children[1].onclick=()=>setLong(true);return d}
+const LENS=["Quick mix","Longer songs, fewer ads","Full songs"];
+function setLen(m){lenMode=m;longCut=m===1;store.set("bw-long",m);paintLen();if(started){ui();say(m===2?"Full songs on. Every song plays from start to end.":m?"Longer songs on. Fewer videos load, so fewer ads.":"Quick mix on.")}else if(queue.length)renderSet()}
+function paintLen(){document.querySelectorAll(".lenrow button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===lenMode));const f=$("fullAll");if(f)f.setAttribute("aria-checked",lenMode===2)}
+function lenRow(){const d=document.createElement("div");d.className="lenrow";LENS.forEach((t,m)=>{const b=document.createElement("button");b.type="button";b.dataset.m=m;b.textContent=t;b.onclick=()=>setLen(m);d.append(b)});return d}
+$("fullAll").onclick=()=>{if(lenMode===2)setLen(setLen.was||0);else{setLen.was=lenMode;setLen(2)}};
 $("setInfo").after(lenRow());setTimeout(paintLen);
-const inOf=s=>hooks[s.id[0]]??s.inn;
+const inOf=s=>lenMode===2&&isFull(s)?0:hooks[s.id[0]]??s.inn;
 const dur=s=>s.dur||215;
-const outOf=s=>s.full?dur(s):Math.min(Math.max(outs[s.id[0]]??inOf(s)+lenOf(s),inOf(s)+8),dur(s)-6);
+const outOf=s=>isFull(s)?dur(s):Math.min(Math.max(outs[s.id[0]]??inOf(s)+lenOf(s),inOf(s)+8),dur(s)-6);
 function renderSet(){clearTimeout(renderSet.v);renderSet.v=setTimeout(preVinyl,900);
  const mins=Math.round(queue.reduce((n,s)=>n+(outOf(s)-inOf(s)),0)/60);
  $("setInfo").textContent=`${queue.length} songs ready · endless · about ${mins} minutes in this first batch`;
@@ -16984,7 +16993,7 @@ function ui(){{const cur=queue[pos]&&queue[pos].id[0];ui.last=cur;if(!mix)shown=
  const n=queue[nextAlive(pos)];$("tB").textContent=n&&n!==s?songName(n):"Same song again";$("aB").textContent=n&&n!==s?n.a:"";
  $("labA").textContent="DECK "+"AB"[live];$("labB").textContent="DECK "+"AB"[1-live];
 {const im=$("recImg"),src="https://i.ytimg.com/vi/"+s.id[0]+"/mqdefault.jpg";if(im.dataset.id!==s.id[0]){im.dataset.id=s.id[0];const lb=im.parentNode,was=im.getAttribute("src");if(was)lb.style.backgroundImage="url("+was+")";im.style.transition="none";im.style.opacity=0;im.onload=()=>{requestAnimationFrame(()=>{im.style.transition="opacity .9s ease";im.style.opacity=1})};im.onerror=()=>{im.removeAttribute("src")};im.src=src}}
- $("full").textContent=s.full?"Back to the cut":"Play full";
+ $("full").textContent=lenMode===2?"Back to cuts":s.full?"Back to the cut":"Play full";paintLen();
  document.documentElement.style.setProperty("--acc",accOf(pos));if(shown&&mix)showNext();
 }
 /* Song change, "the drop": the label of the record grows until it fills the whole screen, the next song's name lands on it, and it shrinks back into the record, which now wears the new cover.
@@ -17051,7 +17060,7 @@ function introStep(){
  if(!started){endIntro();return}
  const d=D[live],s=queue[pos];let st=-1,c=0;try{st=d.p.getPlayerState();c=d.p.getCurrentTime()||0}catch{}
  const ad=!!(d.adv||d.ad),adSure=(d.adv&&st===-1)||(!d.adv&&d.ad&&d.adT>.8),moved=mix||s!==I.q;
- const jumps=!IOS&&!s.full&&hooks[s.id[0]]===undefined&&s.inn===40&&!s.seeked,key=s.seeked+"|"+s.started0;
+ const jumps=!IOS&&!isFull(s)&&hooks[s.id[0]]===undefined&&s.inn===40&&!s.seeked,key=s.seeked+"|"+s.started0;
  if(key!==I.key){I.key=key;I.ok=0}
  if(st===1&&c>0&&!ad){if(!I.ok||c<I.c0){I.ok=n;I.c0=c}I.play=I.play||n}else I.ok=0;
  let ahead=99;try{const D0=d.p.getDuration()||0,lf=d.p.getVideoLoadedFraction?d.p.getVideoLoadedFraction():1;if(D0>0&&lf>0)ahead=Math.min(lf*D0-c,D0-c)}catch{}
@@ -17076,9 +17085,9 @@ function startPlayer(){buildPdecor();
  loadDeck(0,0,IOS?1:0);ui();startIntro();
  store.get("bw-hint",0)||($("hint").hidden=false);
 }
-function stopPlayer(){started=false;endIntro();try{keeper&&keeper.pause();if("mediaSession"in navigator){navigator.mediaSession.playbackState="none";navigator.mediaSession.metadata=null}}catch{};$("pdecor").replaceChildren();try{wl&&wl.release()}catch{}wl=null;mix=null;D.forEach(d=>d.p&&d.p.stopVideo());$("paused").hidden=true}
+function stopPlayer(){started=false;try{pocketOff()}catch{}endIntro();try{keeper&&keeper.pause();if("mediaSession"in navigator){navigator.mediaSession.playbackState="none";navigator.mediaSession.metadata=null}}catch{};$("pdecor").replaceChildren();try{wl&&wl.release()}catch{}wl=null;mix=null;D.forEach(d=>d.p&&d.p.stopVideo());$("paused").hidden=true}
 function ensureStart(deck,s,t){
- if(!s||s.full||s.started0)return false;
+ if(!s||isFull(s)||s.started0)return false;
  if(t<inOf(s)-4){s.started0=true;deck.p.seekTo(inOf(s),true);return true}
  s.started0=true;return false;
 }
@@ -17086,7 +17095,7 @@ function ensureStart(deck,s,t){
    Once the real length is known it jumps there, while it is still silent in a mix. Dragging IN or pressing H saves the exact spot. */
 function bangerGuess(d){return Math.round(Math.min(Math.max(d*.26,28),Math.max(28,d-lenOf()-12),120))}
 function bangerSeek(deck,s,d,t){
- if(!s||s.seeked||s.full||hooks[s.id[0]]!==undefined||s.inn!==40)return false;
+ if(!s||s.seeked||isFull(s)||hooks[s.id[0]]!==undefined||s.inn!==40)return false;
  s.seeked=true;const g=bangerGuess(d);s.inn=g;
  if(Math.abs(t-g)>5){deck.p.seekTo(g,true);return true}
  return false;
@@ -17163,7 +17172,7 @@ function tick(dt){
  const s=queue[pos],st=A.p.getPlayerState(),t=A.p.getCurrentTime(),d=A.p.getDuration();
  if(A.adv){A.stuck=0;$("tapPlay").hidden=true;if(!A.ad){A.ad=true;say("YouTube is playing an ad. Your song is next.")}return}
  { // YouTube sometimes plays its own ad first: keep it quiet, hide the picture, and wait for the song
-  const v=A.p.getVideoData&&A.p.getVideoData(),dd=A.p.getDuration&&A.p.getDuration(),sus=!!((v&&v.video_id&&!s.id.includes(v.video_id)&&!(dd>=90)||(dd>0&&dd<40&&!s.full))&&(st===1||st===3));
+  const v=A.p.getVideoData&&A.p.getVideoData(),dd=A.p.getDuration&&A.p.getDuration(),sus=!!((v&&v.video_id&&!s.id.includes(v.video_id)&&!(dd>=90)||(dd>0&&dd<40&&!isFull(s)))&&(st===1||st===3));
   A.adT=sus?(A.adT||0)+dt:0;const ad=sus&&A.adT<45;
   if(ad!==!!A.ad){A.ad=ad;if(ad)say("YouTube is playing an ad. Your song is next.")}
   if(ad)return}
@@ -17176,7 +17185,7 @@ function tick(dt){
  if(st===2&&!paused&&!mix){A.p.playVideo()}
  if(!paused&&!mix&&(st===-1||st===5||st===2)){if((A.stuck=(A.stuck||0)+dt)>2.5)$("tapPlay").hidden=false}else{A.stuck=0;if(st===1)$("tapPlay").hidden=true}
  const nx=nextAlive(pos);
- if(st===1&&nx>=0&&!s.full){const rem=outOf(s)-planFade(s,queue[nx]).F-4-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
+ if(st===1&&nx>=0&&!isFull(s)){const rem=outOf(s)-planFade(s,queue[nx]).F-4-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
  if(st===0&&!mix){if((A.endw=(A.endw||0)+dt)>6){A.endw=0;const to=nextAlive(pos,true);if(to>=0){pos=to;played.add(queue[to].id[0]);loadDeck(live,to,1);paintLayers(live,0);ui()}}}else A.endw=0; // a finished song never leaves silence
  if(st===0||(st===1&&t>=outOf(s)-planFade(s,queue[nextAlive(pos)]).F-4))beginMix();
 }
@@ -17184,7 +17193,7 @@ function draw(){
  const c=$("wave"),r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
  const g=c.getContext("2d"),s=queue[shown&&mix?mix.to:pos];g.clearRect(0,0,w,h);if(!s||!started)return;
- const total=dur(s),inn=dragWhich==="in"&&dragT!==null?Math.min(dragT,outOf(s)-8):inOf(s),out=dragWhich==="out"&&dragT!==null?Math.max(dragT,inn+8):s.full?total:Math.min(total,outs[s.id[0]]!==undefined?Math.max(outs[s.id[0]],inn+8):inn+lenOf(s));
+ const total=dur(s),inn=dragWhich==="in"&&dragT!==null?Math.min(dragT,outOf(s)-8):inOf(s),out=dragWhich==="out"&&dragT!==null?Math.max(dragT,inn+8):isFull(s)?total:Math.min(total,outs[s.id[0]]!==undefined?Math.max(outs[s.id[0]],inn+8):inn+lenOf(s));
  let seed=0;for(const ch of s.id[0])seed=(seed*31+ch.charCodeAt(0))>>>0;
  const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,N=110,bw=w/N;
  const t=D[shown&&mix?mix.deck:live].p.getCurrentTime?D[shown&&mix?mix.deck:live].p.getCurrentTime():0;
@@ -17202,10 +17211,10 @@ function frame(now=0){
    const dk=shown&&mix?mix.deck:live,t=D[dk].p.getCurrentTime?D[dk].p.getCurrentTime():0,d=D[dk].p.getDuration?D[dk].p.getDuration():0;
    putText($("pp"),'<i class="ico i-'+(paused?"play":"pause")+'" aria-hidden="true"></i><span class="tm">'+fmt(t)+'</span><span aria-hidden="true">/</span><span class="tm tot">'+fmt(d||dur(queue[pos]||{}))+"</span>",true);
    const pl=paused?"Resume":"Pause";if($("bPause").getAttribute("aria-label")!==pl)$("bPause").setAttribute("aria-label",pl);
-   putText($("bMute"),muted||volume===0?"Muted":"Sound on");
+   muteIcon();
    const v=String(Math.round(volume*100));if(document.activeElement!==$("vol")&&$("vol").value!==v)$("vol").value=v;
    accNow=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#ff4fa3"}
-  if(dragT!==null||now-waveAt>=(PHONE?80:33)){waveAt=now;draw()}
+  if($("pocket").hidden&&(dragT!==null||now-waveAt>=(PHONE?80:33))){waveAt=now;draw()}
   roarTick();
  }
  smooth(now);
@@ -17250,8 +17259,19 @@ function applyVol(){D.forEach((d,i)=>d.qi!=null&&setVol(i,i===live&&!mix?1:0));$
 $("bMute").onclick=()=>{muted=!muted;applyVol();say(muted?"Muted":"Sound on")};
 $("vol").oninput=e=>{volume=e.target.value/100;if(volume>0)muted=false;applyVol()};
 $("paused").onclick=()=>setPaused(false);
-$("skip").onclick=()=>{if(!started)return;if(paused)setPaused(false);try{const s=queue[pos],A=D[live].p,el=(A.getCurrentTime()||0)-inOf(s),len=Math.max(1,outOf(s)-inOf(s));learn(s,el<len*.45?-1:-.3);if(el<len*.6)rest(s,true)}catch{}nextNow()};
-$("full").onclick=()=>{const s=queue[pos];s.full=!s.full;if(s.full){learn(s,1.5);rest(s,false)}ui();say(s.full?`Playing ${s.t} all the way through`:`Back to the cut at ${fmt(outOf(s))}`);}
+(()=>{const pk=$("pocket"),u=$("pkU"),say2=t=>$("pkM").textContent=t;let tick=0,h=0,n=0;const on=()=>!pk.hidden;
+ const paint=()=>{if(!started)return off();const s=queue[pos],A=D[live];$("pkS").textContent=s?songName(s):"";
+  say2(!$("tapPlay").hidden?"Your phone stopped the music. Unlock and tap play.":paused?"Paused":A&&A.adv?"YouTube is playing an ad":!wl&&n>3?"This phone may still switch the screen off. Turn off Low Power Mode, or set Auto-Lock to Never.":"");if(!wl)keepAwake();
+  if(n++%12===0)pk.firstElementChild.style.transform=`translate(${Math.round(Math.random()*30-15)}px,${Math.round(Math.random()*90-45)}px)`}; // the text wanders a little so it never burns in
+ function lock(){if(!started)return;n=0;pk.hidden=false;document.documentElement.classList.add("pocketed");keepAwake();paint();clearInterval(tick);tick=setInterval(paint,5000);setTimeout(()=>{if(on())paint()},900);u.focus({preventScroll:true})}
+ function off(){pk.hidden=true;document.documentElement.classList.remove("pocketed");clearInterval(tick);end()}
+ const end=()=>{clearTimeout(h);h=0;u.classList.remove("hold")},start=e=>{e.preventDefault();if(h)return;u.classList.add("hold");h=setTimeout(()=>{off();say("Unlocked")},1300)};
+ $("pkBtn").onclick=lock;u.onpointerdown=start;["pointerup","pointercancel","pointerleave"].forEach(k=>u.addEventListener(k,end));u.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")start(e)};u.onkeyup=end;
+ ["touchmove","touchstart","contextmenu","wheel"].forEach(k=>pk.addEventListener(k,e=>e.preventDefault(),{passive:false}));
+ addEventListener("keydown",e=>{if(!on())return;e.stopImmediatePropagation();if(e.key==="Escape")off();else if(e.key==="Enter"||e.key===" ")start(e);else e.preventDefault()},true);addEventListener("keyup",e=>{if(on()){e.stopImmediatePropagation();end()}},true);
+ lock.off=off;window.pocketOff=off})();
+$("skip").onclick=()=>{if(!started)return;if(paused)setPaused(false);try{const s=queue[pos],A=D[live].p,el=(A.getCurrentTime()||0)-inOf(s),len=Math.max(1,outOf(s)-inOf(s));learn(s,el<Math.min(len*.45,60)?-1:-.3);if(el<Math.min(len*.6,75))rest(s,true)}catch{}nextNow()};
+$("full").onclick=()=>{if(lenMode===2){setLen(setLen.was||0);return}const s=queue[pos];s.full=!s.full;if(s.full){learn(s,1.5);rest(s,false)}ui();say(s.full?`Playing ${s.t} all the way through`:`Back to the cut at ${fmt(outOf(s))}`);}
 const base=()=>mix?mix.to:pos;
 function shiftAt(i,d){ // keep every stored queue index correct after inserting (+1) or removing (-1) at i
  if(d>0){if(pos>=i)pos++;if(mix&&mix.to>=i)mix.to++;D.forEach(x=>{if(x.qi!=null&&x.qi>=i)x.qi++})}
@@ -17410,7 +17430,7 @@ function renderVibe(){
  const tog=(set,k)=>{set.has(k)?set.delete(k):set.add(k);renderVibe()};
  sec("Where in the night",NIGHT.map(([k,l])=>vChip(l,vb.night===k,()=>{vb.night=k;renderVibe()})));
  sec("How many people",CROWD.map(([k,l])=>vChip(l,vb.crowd===k,()=>{vb.crowd=k;renderVibe()})));
- {const c=(l,v)=>vChip(l,longCut===v,()=>{setLong(v);renderVibe()});sec("Song length",[c("Quick mix",false),c("Longer songs, fewer ads",true)])}
+ {sec("Song length",LENS.map((l,m)=>vChip(l,lenMode===m,()=>{setLen(m);renderVibe()})))}
  if(!ans.fn){
   if(!ans.custom){const m=langMatch(vb.lang);sec("Languages",LANGS.map(l=>{const b=vChip(l,vb.lang.has(l),()=>tog(vb.lang,l));if(m.set.includes(l)){b.classList.add("best");b.title=m.why}return b}))}
   if(!ans.seasonal){
@@ -17470,14 +17490,15 @@ function setOut(s,v){const id=s.id[0],now=D[live].p.getCurrentTime()||0,i=inOf(s
  const was=s.full;s.full=false;outs[id]=Math.round(Math.min(Math.max(v,i+8),dur(s)-6));store.set("bw-outs",outs);if(was)ui();
  const nx=mix?queue[mix.to]:queue[nextAlive(pos)];
  say(mix&&mix.t>0?`Saved. ${songName(s)} will end at ${fmt(outs[id])} next time, it is already mixing now.`:now>=outs[id]?`Saved. ${songName(s)} ends at ${fmt(outs[id])}, so the next song is coming in now.`:`Saved. ${songName(s)} ends at ${fmt(outs[id])}${nx&&nx!==s?", then "+songName(nx):""}.`)}
-$("wave").onpointerup=()=>{if(dragT===null)return;const s=queue[pos],id=s.id[0];
+$("wave").onpointerup=()=>{if(dragT===null)return;if(lenMode===2){dragT=null;dragWhich=null;say("Full songs is on. Turn it off to set where a song starts and ends.");return}const s=queue[pos],id=s.id[0];
  if(dragWhich==="in"){const o=outOf(s);if(outs[id]==null&&!s.full){outs[id]=o;store.set("bw-outs",outs)} /* moving IN must not drag OUT along */ const v=Math.min(dragT,o-8);hooks[id]=Math.max(0,v);store.set("bw-hooks",hooks);D[live].p.seekTo(hooks[id],true);say(`Learned. ${s.t} will start at ${fmt(hooks[id])} from now on.`)}
  else setOut(s,dragT)
  logEdit(s);store.set("bw-hint",1);$("hint").hidden=true;dragT=null;dragWhich=null};
 function inPlayer(){return !$("player").classList.contains("off")}
 const KEYBTN={" ":["bPause","pp"],Spacebar:["bPause","pp"],k:["bPause","pp"],ArrowRight:["bNext","skip"],n:["bNext","skip"],ArrowLeft:["bPrev"],b:["bPrev"],f:["full"],p:["swapNext"],x:["rmNext"],q:["qBtn"],a:["aniBtn"],m:["bMute","vol"],ArrowUp:["vol","bMute"],ArrowDown:["vol","bMute"],h:["wave"],o:["wave"],s:["qBtn"]};
 function keyLight(k){(KEYBTN[k]||[]).forEach(id=>{const b=$(id);if(!b)return;b.classList.add("kp");clearTimeout(b._kp);b._kp=setTimeout(()=>b.classList.remove("kp"),260)})}
-function keyVol(){if(mix){$("vol").value=Math.round(volume*100)}else applyVol();putText($("bMute"),muted||volume===0?"Muted":"Sound on")}
+function muteIcon(){const b=$("bMute"),q=muted||volume===0,l=q?"Muted":"Sound on";if(b.getAttribute("aria-label")!==l){b.setAttribute("aria-label",l);b.classList.toggle("is-off",q)}}
+function keyVol(){if(mix){$("vol").value=Math.round(volume*100)}else applyVol();muteIcon()}
 function onKey(e){
  if(!$("about").hidden){if(e.key==="Escape")$("about").hidden=true;return}
  if(!$("cpm").hidden){if(e.key==="Escape")$("cpm").hidden=true;return}
