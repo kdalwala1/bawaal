@@ -16774,7 +16774,7 @@ function beatPlan(){const a=queue[pos],b=queue[mix.to];if(IOS||mix.kind==="club"
 const setRate=(d,r)=>{if(d.rt===r)return;d.rt=r;try{d.p.setPlaybackRate(r)}catch{}};
 function beatStep(){const m=mix,p=m.bt,A=D[live],B=D[m.deck],b=queue[m.to],n=performance.now(),pre=p.H+3;let sa=-1,sb=-1,at=0,bt=0;try{sa=A.p.getPlayerState();sb=B.p.getPlayerState();at=A.p.getCurrentTime();bt=B.p.getCurrentTime()}catch{}
  const left=(p.S-at)/p.rA; // seconds until the two bars meet
- if(sa!==1&&sa!==3||left<-.6||p.st<2&&Math.abs(outOf(queue[pos])-p.o)>.5){m.bt=null;setRate(B,1);if(m.held)m.held=false;return}
+ if(sa!==1&&sa!==3||left<-.6||p.st<2&&Math.abs(outOf(queue[pos])-p.o)>.5){if(sa===1&&left<-.6)queue[pos]._late=exitAfter(queue[pos],at+m.F+3);m.bt=null;setRate(B,1);if(m.held)m.held=false;return}
  if(p.st===0){p.st=1;try{B.p.pauseVideo();B.p.seekTo(Math.max(0,p.L-pre*p.r),true)}catch{}setRate(B,p.r);return}
  if(p.st===1){if(left<=pre+.15){p.st=2;p.at=n;try{B.p.playVideo()}catch{}}return}
  if(sb===1){const err=(bt-p.L)/p.r+left; // above zero: the new song is ahead
@@ -16782,22 +16782,25 @@ function beatStep(){const m=mix,p=m.bt,A=D[live],B=D[m.deck],b=queue[m.to],n=per
   else if(n-p.at>350&&left>p.H*.55){(p.es=p.es||[]).push(err);if(p.es.length>=4){const e=p.es.slice().sort((x,y)=>x-y)[1];p.es=[];
    if(Math.abs(e)>.7&&left>p.H+1.1){p.at=n+250;try{B.p.seekTo(Math.max(0,bt-e*p.r+.12),true)}catch{}}
    else if(Math.abs(e)>.025){const q=e>0?-.25:.25;setRate(B,+(p.r+q).toFixed(2));p.nu=n+Math.min(2600,Math.abs(e)*p.r/.25*1000);p.err=e}else p.err=e}}}
- if(left<=p.H){if(sb===1){if(p.nu&&left<p.H*.5){p.nu=0;setRate(B,p.r)}p.go=1;b._r=p.r;m.held=false;m.H=p.H;m.F=p.H+.4;m.t=Math.max(.001,p.H-left)}else if(left<p.H-1.2){m.bt=null;setRate(B,1)}}}
+ if(left<=p.H){if(sb===1){if(p.nu&&left<p.H*.5){p.nu=0;setRate(B,p.r)}p.go=1;b._r=p.r;m.held=false;m.H=p.H;m.F=p.H+.4;m.t=Math.max(.001,p.H-left)}else if(left<p.H-1.2){queue[pos]._late=exitAfter(queue[pos],at+m.F+6);m.bt=null;setRate(B,1)}}}
 const WN=110;function waveOf(s){const d=dur(s),t=s.dk?tmOf(s,d):null,k=d+"|"+(t?1:0);if(s._w&&s._w.k===k)return s._w.v;
  let seed=0;for(const ch of s.id[0])seed=(seed*31+ch.charCodeAt(0))>>>0;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,v=[];
  for(let i=0;i<WN;i++){const x=i/WN,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.7,q=rnd();let h=Math.max(.06,env*(.24+q*.76));
   if(t){const a=i/WN*d*10,b=(i+1)/WN*d*10;let sung=0;for(let n=1;n<t.length;n+=2)sung+=Math.max(0,Math.min(b,t[n+1])-Math.max(a,t[n]));const f=Math.min(1,sung/(b-a));h=Math.max(.06,env*(.16+q*.1+f*(.36+q*.38)))}
   v.push(h)}
  s._w={k,v};return v}
+const spoils=(M,e)=>!!M&&M.some(m=>e>m[0]/10-9&&e<m[1]/10-.4);
+function exitAfter(s,x){const d=dur(s),t=tmOf(s,d),M=mainsOf(s,d);let b=-99,v=0;if(t)for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,y=n+2<t.length?t[n+2]/10:d;if(e<x-1||spoils(M,e))continue;const c=Math.min(y-e,5)*1.1-(e-x)*.14;if(c>b){b=c;v=Math.min(e+2.2,y+1.2)}}
+ if(!v){v=x;while(v<d-7&&spoils(M,v))v+=.5}return Math.max(x-1,Math.min(v,d-5))}
 function autoOut(s){const i=inOf(s),l=lenOf(s),d=dur(s),t=s.dk?tmOf(s,d):null,M=s.dk?mainsOf(s,d):null,k=i+"|"+l+"|"+d+"|"+(t?1:0)+(M?1:0);if(s._o&&s._o.k===k)return s._o.v;
  const T=i+l;let v=T;
  const own=M&&M.find(m=>m[0]/10>=i-3&&m[0]/10<=T+15),min=own?Math.min(own[1]/10,d-8):0; /* its main line has to be heard once, all of it */
- const spoil=e=>M&&M.some(m=>e>m[0]/10-9&&e<m[1]/10-.4);
+ const spoil=e=>spoils(M,e);
  if(t){let b=-99;for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,x=n+2<t.length?t[n+2]/10:d,g=x-e;if(e<i+l*.6||e<min-.6||e>d-6||Math.abs(e-Math.max(T,min))>(M?34:18))continue;const sc=Math.min(g,5)*1.1-Math.abs(e-Math.max(T,min))*.12-(spoil(e)?30:0)+(M&&M.some(m=>Math.abs(m[1]/10-e)<1.2)?2.2:0);if(sc>b){b=sc;v=Math.min(e+(IOS?1.3:2.2),x+(IOS?.8:1.2))}}}
  if(v===T&&M){let b=99;for(let x=Math.max(i+l*.6,min+1);x<Math.min(T+40,d-6);x+=.5){if(spoil(x))continue;const c=Math.abs(x-Math.max(T,min+1))*.12-(M.some(m=>x-m[1]/10>.8&&x-m[1]/10<2.6)?2:0);if(c<b){b=c;v=x}}}
  if(v===T&&!M){const w=waveOf(s);let b=9;for(let n=0;n<WN;n++){const x=(n+.31)/WN*d;if(x<T-7||x>T+8)continue;if(w[n]<b){b=w[n];v=x}}}
  s._o={k,v};return v}
-const outOf=s=>isFull(s)?dur(s):Math.min(Math.max(outs[s.id[0]]??autoOut(s),inOf(s)+8),dur(s)-6);
+const outOf=s=>isFull(s)?dur(s):s._late?Math.min(s._late,dur(s)-5):Math.min(Math.max(outs[s.id[0]]??autoOut(s),inOf(s)+8),dur(s)-6);
 function renderSet(){clearTimeout(renderSet.v);renderSet.v=setTimeout(preVinyl,900);
  const mins=Math.round(queue.reduce((n,s)=>n+(outOf(s)-inOf(s)),0)/60);
  $("setInfo").textContent=`${queue.length} songs ready · endless · about ${mins} minutes in this first batch`;
@@ -17178,7 +17181,7 @@ async function keepAwake(){try{if(navigator.wakeLock&&started&&document.visibili
 document.addEventListener("visibilitychange",()=>{keepAwake();
  if(document.visibilityState==="visible"&&started&&!paused){try{const a=D[live].p;if(a.getPlayerState()===2)a.playVideo();if(keeper&&keeper.paused)keeper.play().catch(()=>{})}catch{}}});
 function loadDeck(i,qi,f){
- const s=queue[qi];D[i].qi=qi;D[i].ci=0;setVol(i,f);s._r=1;setRate(D[i],1);
+ const s=queue[qi];D[i].qi=qi;D[i].ci=0;setVol(i,f);s._r=1;s._late=0;setRate(D[i],1);
  const c=cued;cued="";let st=-9;try{st=D[i].p.getPlayerState()}catch{}
  if(i===0&&st===5&&c===s.id[0]+"|"+inOf(s)){D[i].p.playVideo();return}
  D[i].p.loadVideoById({videoId:s.id[0],startSeconds:inOf(s)});
@@ -17348,7 +17351,7 @@ function beginMix(){
  if(to<0)return;
  if(to===pos){if(!refilling)ensureQueue();if(!beginMix.warned){beginMix.warned=1;say("Finding more songs…")}return D[live].p.seekTo(inOf(queue[pos]),true)}
  const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind,soft:pl.soft||0};if(!IOS&&pl.kind!=="club"){mix.H=handLen(mix);mix.F=mix.H+.9} /* the next song waits at its IN point and only starts as it becomes audible, so it is heard from its best part and not from the middle of a line */{const im=new Image();im.src="https://i.ytimg.com/vi/"+queue[to].id[0]+"/mqdefault.jpg";beginMix.im=im} /* next cover is ready before it is needed */loadDeck(mix.deck,to,0);
- say(`Mixing into ${songName(queue[to])}: ${pl.name}`);
+ say(IOS?`Mixing into ${songName(queue[to])}: ${pl.name}`:`Up next: ${songName(queue[to])}`);mix.nm=pl.name;
 }
 function revive(msg){const n=Date.now();revive.log=(revive.log||[]).filter(t=>n-t<120000);revive.log.push(n);
  if(revive.log.length>4){stopAll(msg+" Check your connection, then press Start again. Still stuck? bawaal.support@gmail.com");return false}
@@ -17374,11 +17377,14 @@ function tick(dt){
  if(mix){
   const B=D[mix.deck];
   const bs=B.p.getPlayerState();
+  if(!IOS&&mix.t===0&&!mix.fast&&!isFull(queue[pos])&&A.p.getPlayerState()===1&&(B.adv||bs!==1&&bs!==2)){const s=queue[pos],x=A.p.getCurrentTime();if(x>outOf(s)-mix.F-5&&x<dur(s)-mix.F-16)s._late=exitAfter(s,x+mix.F+8)}
   if(B.adv&&mix.t===0){ // the song that is playing carries on until the next one is really ready, then they blend
    mix.adT=(mix.adT||0)+dt;mix.wait=0;const nm=songName(queue[mix.to]);if(!mix.told){mix.told=1;say(nm+" is up next. YouTube is showing an ad first, so this song keeps playing.")}
+   {const s=queue[pos],as=A.p.getPlayerState(),x=A.p.getCurrentTime();if(as===0||as===1&&x>dur(s)-4){s._late=0;try{A.p.seekTo(inOf(s),true);A.p.playVideo()}catch{}}} /* a very long ad: the song goes round once more from its best part, so the room is never silent */
    if(mix.adT<180)return}
   if(bs===1||bs===2){const ns=queue[mix.to],nd=B.p.getDuration()||0;if(ns&&nd>40){if(Math.abs((ns.dur||0)-nd)>1)ns.dur=nd;ns.dk=true}}
   if(fakeLong(queue[mix.to],bs===1||bs===2?B.p.getDuration()||0:0)){try{B.p.stopVideo()}catch{}queue[mix.to].dead=true;mix=null;beginMix();return} /* the real length of the next song is known before it is shown, so its wave is right from the first moment */
+  if(!IOS&&mix.t===0&&!mix.fast&&(mix.held||mix.bt)&&A.p.getPlayerState()===1){const x=A.p.getCurrentTime(),r=mix.bt?(mix.bt.S-x)/mix.bt.rA-mix.bt.H:outOf(queue[pos])-mix.F-.2-x,n=Math.ceil(r);if(r>0&&n<=5&&n!==mix.cd){mix.cd=n;say("Mixing into "+songName(queue[mix.to])+" in "+n)}}
   if(mix.bt&&!mix.bt.go&&mix.t===0&&!mix.fast){mix.wait=0;return} // the beat plan is in charge
   if(mix.held&&mix.t===0){
    const due=mix.fast||A.p.getPlayerState()!==1||A.p.getCurrentTime()>=outOf(queue[pos])-mix.F-.2;
@@ -17392,10 +17398,11 @@ function tick(dt){
    return}
   if(mix.t===0&&!mix.vet){mix.vet=true;const ns=queue[mix.to];if(ns&&ns.pl&&!vetSong(mix.deck,ns)){say('Skipped a song that did not fit the mood.');mix=null;beginMix();return}}
   if(mix.t===0&&!mix.sought){mix.sought=true;const bd=B.p.getDuration();if(bd>0&&bangerSeek(B,queue[mix.to],bd,B.p.getCurrentTime())){mix.wait=0;mix.t=0;mix.sought=false;mix.seekWait=(mix.seekWait||0)+1;if(mix.seekWait<2)return}else if(ensureStart(B,queue[mix.to],B.p.getCurrentTime())&&!mix.fast){mix.wait=0;return}}
-  if(mix.t===0&&!mix.fast&&mix.bt===undefined&&bs===1){mix.bt=beatPlan();if(mix.bt)say("Mixing into "+songName(queue[mix.to])+" on the same beat")}
+  if(mix.t===0&&!mix.fast&&mix.bt===undefined&&bs===1){mix.bt=beatPlan();}
   if(mix.bt&&mix.t===0&&!mix.fast)return;
   if(mix.t===0&&!mix.fast&&A.p.getPlayerState()===1&&A.p.getCurrentTime()<outOf(queue[pos])-mix.F-.2){if(!mix.held){mix.held=true;try{B.p.pauseVideo()}catch{}}return}
   if(bs!==1&&mix.t>0){if((mix.stall=(mix.stall||0)+dt)<8)return}else mix.stall=0;
+  if(!mix.said){mix.said=1;if(!IOS)say("Mixing into "+songName(queue[mix.to])+": "+(mix.bt?"same beat":mix.nm||"smooth blend"))}
   if(!(mix.t>0))mix.t=.001;if(bs!==1)mix.t+=dt;const k=Math.min(1,mix.t/mix.F);
   fadeTo(k);paintLayers(live,k);
   if(k>=1){A.p.stopVideo();live=mix.deck;pos=mix.to;mix=null;played.add(queue[pos].id[0]);fitNext();ui();timeAhead();const s=queue[pos];say(`Cutting at ${fmt(outOf(s))}, energy ${queue[nextAlive(pos)]&&queue[nextAlive(pos)].e>=s.e?"going up":"easing"}`)}
@@ -17419,9 +17426,9 @@ function tick(dt){
  if(st===2&&!paused&&!mix){A.p.playVideo()}
  if(!paused&&!mix&&(st===-1||st===5||st===2)){if((A.stuck=(A.stuck||0)+dt)>2.5)$("tapPlay").hidden=false}else{A.stuck=0;if(st===1)$("tapPlay").hidden=true}
  const nx=nextAlive(pos);
- if(st===1&&nx>=0&&!isFull(s)){const rem=outOf(s)-planFade(s,queue[nx]).F-(IOS?6:8)-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
+ if(IOS&&st===1&&nx>=0&&!isFull(s)){const rem=outOf(s)-planFade(s,queue[nx]).F-(IOS?6:8)-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
  if(st===0&&!mix){if((A.endw=(A.endw||0)+dt)>6){A.endw=0;const to=nextAlive(pos,true);if(to>=0){pos=to;played.add(queue[to].id[0]);loadDeck(live,to,1);paintLayers(live,0);ui()}}}else A.endw=0; // a finished song never leaves silence
- if(st===0||(st===1&&t>=outOf(s)-planFade(s,queue[nextAlive(pos)]).F-(IOS?6:8)))beginMix();
+ if(st===0||(st===1&&t>=outOf(s)-planFade(s,queue[nextAlive(pos)]).F-(IOS?6:Math.max(8,Math.min(22,outOf(s)-inOf(s)-22)))))beginMix();
 }
 function draw(){
  const c=$("wave"),r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;
