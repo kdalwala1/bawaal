@@ -16553,6 +16553,8 @@ function topsFirst(ranked,pool,exclude,prev){
  const rest=ranked.filter(s=>!ids.has(s.id[0])&&!twin(s)),rf=rest.filter(s=>!heard(s)),ro=rest.filter(heard);let first=prev?fresh:fresh.concat(old);
  if([...ans.kind].some(k=>!ks.includes(k)&&!ERA[k])){const mixd=[],o=rf.filter(s=>!s.kinds.some(k=>ks.includes(k)));let i=0;for(const s of first){mixd.push(s);if(i<o.length)mixd.push(o[i++])}const u=new Set(mixd);return mixd.concat(rf.filter(s=>!u.has(s)),prev?old:[],ro)}
  return first.concat(rf,prev?old:[],ro)}
+function restRecent(r){const at=new Map();for(let i=Math.max(0,seen.length-170);i<seen.length;i++)at.set(seen[i],i);const hot=r.filter(s=>at.has(s.id[0]));if(!hot.length)return r;const room=Math.max(0,r.length-Math.max(20,Math.ceil(r.length*.35)));const out=new Set(hot.sort((a,b)=>at.get(b.id[0])-at.get(a.id[0])).slice(0,room));return r.filter(s=>!out.has(s)).concat(hot.filter(s=>out.has(s)).reverse())}
+const luck=(r,n,keep)=>{if(r.length<=n)return r;const a=r.slice(0,n),b=[],c=[];a.forEach(s=>(Math.random()<(s.lang===TH||bpmOf(s)&&hasMain(s)?keep:keep*.42)?b:c).push(s));return b.concat(c,r.slice(n))};
 function pickSongs(exclude,prev){
  const win=winOf(),crowd=ans.crowd;
  if(ans.custom){ // custom playlist mode: only this playlist, songs that fit the chosen moods first, the rest after
@@ -16601,13 +16603,13 @@ function pickSongs(exclude,prev){
  if(ans.mode==="shaadi"&&ans.fn&&!ans.artist.size&&ans.crowd!=="solo")ranked=wedMix(ranked,exclude);
  ranked=restLast(topsFirst(ranked,pool,exclude,prev));
  if(calmSet()){const c=ranked.filter(s=>heatOf(s)<3);if(c.length>=8)ranked=c}
- const WIDE=ans.artist.size||thOn()?40:100;let top=ranked.slice(0,WIDE); /* more songs than needed: the order below keeps the ones that mix best */
+ ranked=restRecent(ranked);const WIDE=ans.artist.size||thOn()?40:Math.min(100,Math.max(40,Math.round(ranked.length*.6)));if(!ans.artist.size)ranked=luck(ranked,Math.min(ranked.length,WIDE*3),.72);let top=ranked.slice(0,WIDE); /* more songs than needed: the order below keeps the ones that mix best */
  if(ans.lang.size>1||thOn()&&!thOnly()){ // several languages picked (or Techno House next to them): take turns between them so the set is a true shuffle
   const lanes=(ans.lang.size?[...ans.lang].map(l=>ranked.filter(s=>s.lang===l)):[ranked.filter(s=>s.lang!==TH)]).concat(thOn()?[ranked.filter(s=>s.lang===TH)]:[]).filter(a=>a.length);top=[];
   for(let i=0;top.length<WIDE&&lanes.some(a=>i<a.length);i++)lanes.forEach(a=>{if(i<a.length&&top.length<WIDE)top.push(a[i])});
  }
  const chosen=top.map(x=>({...x,full:false,dead:false}));
- if(ans.lang.size===1&&!thOn()&&!prev&&ans.kind.size&&[...ans.kind].every(k=>TOPR[k])){const fam=chosen.filter(s=>[...ans.kind].some(k=>TOPR[k].has(s.id[0])));if(fam.length>5&&fam.length<chosen.length){const ord=autoShuf()?shuffleList:flowOrder,A=ord(fam,prev);return{note,list:A.concat(ord(chosen.filter(s=>!fam.includes(s)),A[A.length-1])).slice(0,40)}}}
+ if(ans.lang.size===1&&!thOn()&&!prev&&ans.kind.size&&[...ans.kind].every(k=>TOPR[k])){const fam=chosen.filter(s=>[...ans.kind].some(k=>TOPR[k].has(s.id[0])));if(fam.length>5&&fam.length<chosen.length){const ord=autoShuf()?shuffleList:flowOrder,A=ord(shuffleRaw(fam).slice(0,Math.max(6,Math.min(14,Math.round(fam.length*.6)))),prev);return{note,list:A.concat(ord(chosen.filter(s=>!A.includes(s)),A[A.length-1])).slice(0,40)}}}
  return{note,list:clubOrder(djOrder(chosen,prev,autoShuf()?1:0,WIDE>40?.012:0).slice(0,40),prev)};
 }
 const HARDT=/i hate models|holy priest|sara landry|nico moreno|airod|999999999|t78|maddix|klangkuenstler|dax j|clara cuv|trym|alignment|kobosil|vtss|fantasm|nicolas julian|cloudy|shlomo|basswell|novah|lessss|adrian mills|tnt|warface|charlie sparks|reinier zonneveld|amelie lens|patrick mason|parfait|stan christ|paula temple|hector oaks|regal\b|luca agnelli|marlon hoffstadt|kettama/i,
@@ -16630,7 +16632,7 @@ async function buildSet(){
  else if(!ans.custom&&thin()){$("setNote").textContent="Finding new songs on YouTube…";await fetchMore();await fetchMore()}
  if(!apiKey()){const tm=new Promise(r=>setTimeout(r,ans.lang.size>1?26000:14000));
   for(let k=0;k<(ans.lang.size>1?5:3)&&thin();k++){$("setNote").textContent=`Finding songs… ${byKind().length} so far`;await Promise.race([harvestMix(harvestSeed()),tm])}}
- const r=pickSongs(new Set(seen));queue=r.list;openWith();if(!ans.custom&&!ans.seasonal&&(ans.surprise||queue.length<20))queue=topUp(queue,ans.surprise?60:30);if(ans.surprise)queue=shuffleList(queue,null);queue.forEach(s=>played.add(s.id[0]));
+ const r=pickSongs(new Set(seen));queue=r.list;openWith();if(!ans.custom&&!ans.seasonal&&(ans.surprise||queue.length<20))queue=topUp(queue,ans.surprise?60:30);if(ans.surprise)queue=shuffleList(queue,null);queue.forEach(s=>played.add(s.id[0]));if(queue[0]){firsts=[queue[0].id[0],...firsts.filter(x=>x!==queue[0].id[0])].slice(0,10);store.set("bw-firsts",firsts)}
  if(ans.seasonal){const nm=LOOK_NAMES[ans.seasonal];r.note=(queue.length?SOFT[ans.seasonal]?`${nm} songs first, then songs that suit the mood. `:`Only ${nm} songs play here, and more related ones are found as it goes. `:`No ${nm} songs found yet. Add a ${nm} playlist from Unlimited songs. `)+r.note}
  if(ans.custom){$("setNote").textContent=`Only songs from ${ans.customName||"your playlist"} play here. It loops when they run out.`+(r.note?" "+r.note:"");renderSet();return}
  $("setNote").textContent=((finder.err?"YouTube search problem. "+explainErr(finder.err)+" ":"")+r.note+" "+(audioMode()?"Endless. Audio-only songs from YouTube Music, no video clips.":apiKey()?"Endless: it keeps finding new songs.":"Endless: it keeps pulling fresh songs from YouTube Mix, so it never runs out.")).trim();
@@ -16724,10 +16726,11 @@ function mixCost(a,b){let c=0;const f=speedFit(a,b),dn=ans.night==="down";
  const x=BT.get(a.id[0]),y=BT.get(b.id[0]);if(x&&y&&[...x.w].some(q=>y.w.includes(q)))c-=.35; // both are about the night, about dancing, about rain...
  for(const w of wordsOf(a))if(wordsOf(b).has(w)){c-=.25;break}
  if(b.lang!==TH&&!hasMain(b))c+=.7; // its main line is not known, so the change into it can only be a guess
- return c-djPair(a,b)-tasteOf(b)*.2}
+ return c-djPair(a,b)*.7-tasteOf(b)*.2}
+let firsts=store.get("bw-firsts",[]);
 function djOrder(list,prev,jit=1,lean=0){const n=list.length;if(n<2)return list.slice();if(n>140)return djOrder(list.slice(0,140),prev,jit).concat(djOrder(list.slice(140),list[139],jit));
- const C=list.map(a=>list.map((b,j)=>a===b?99:mixCost(a,b)+(a.id[0]===b.id[0]?50:0)+Math.random()*.45*jit+j*lean)),dn=ans.night==="down",spd=list.map(s=>{const b=bpmOf(s);return b?(b.b<76?b.b*2:b.b):105});
- const S=list.map((s,i)=>prev?mixCost(prev,s)+(prev.id[0]===s.id[0]?50:0)+Math.random()*.45*jit:((dn?-1:1)*(heatOf(s)*.6+(spd[i]-100)*.012)+Math.random()*.9*jit)+i*lean);
+ const C=list.map(a=>list.map((b,j)=>a===b?99:mixCost(a,b)+(a.id[0]===b.id[0]?50:0)+Math.random()*.8*jit+j*lean)),dn=ans.night==="down",spd=list.map(s=>{const b=bpmOf(s);return b?(b.b<76?b.b*2:b.b):105});
+ const S=list.map((s,i)=>prev?mixCost(prev,s)+(prev.id[0]===s.id[0]?50:0)+Math.random()*.45*jit:((dn?-1:1)*(heatOf(s)*.6+(spd[i]-100)*.012)+Math.random()*1.8*jit)+i*lean+(!prev&&jit&&firsts.includes(s.id[0])?6:0));
  const starts=[...S.keys()].sort((x,y)=>S[x]-S[y]).slice(0,Math.min(n,prev?6:10));let best=null;
  for(const s0 of starts){const used=new Uint8Array(n),o=[s0];used[s0]=1;let sum=S[s0];
   while(o.length<n){const cur=o[o.length-1];let bi=-1,bc=1e9;for(let j=0;j<n;j++){if(used[j])continue;let c=C[cur][j];const A=list[j].a;if(A)for(let q=2;q<=3&&q<=o.length;q++)if(list[o[o.length-q]].a===A)c+=.9;if(c<bc){bc=c;bi=j}}used[bi]=1;o.push(bi);sum+=(bc+Math.max(0,bc-1.2)*1.2)*(o.length<=40?1:.05)}
