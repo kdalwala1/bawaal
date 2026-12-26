@@ -799,8 +799,8 @@ button.go,.cta,.big{border-radius:999px}
 .agent .mini:hover{border-color:var(--acc)!important}
 @media(max-width:560px){#bPrev,#bNext{width:50px!important;height:50px!important}#bPause{width:76px!important;height:76px!important}}
 </style><style id="flat">
-#bPrev,#bNext,#bMute,#full,.agent .mini{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:2px solid #fff!important;color:#fff!important}
-#bPrev:hover,#bNext:hover,#bMute:hover,#full:hover,.agent .mini:hover{background:#ffffff1f!important;border-color:var(--acc)!important;box-shadow:none!important;transform:none!important}
+#bPrev,#bNext,#bMute,#bMic,#full,.agent .mini{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border:2px solid #fff!important;color:#fff!important}
+#bPrev:hover,#bNext:hover,#bMute:hover,#bMic:hover,#full:hover,.agent .mini:hover{background:#ffffff1f!important;border-color:var(--acc)!important;box-shadow:none!important;transform:none!important}
 #bPause,#skip{background:var(--acc)!important;box-shadow:none!important;border:0!important;color:var(--on,#0b0b0d)!important;transform:none}
 #bPause:hover,#skip:hover{background:color-mix(in srgb,var(--acc) 88%,#fff)!important;transform:none!important}
 #bPause svg{filter:none}
@@ -861,9 +861,9 @@ button.go,.cta,.big{border-radius:999px}
  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent)!important}
 .hcard:hover,.hcard:focus-visible,.back:hover,.pill:hover,.mini:hover,.reqpill:hover,#full:hover,.pro:hover{background:color-mix(in srgb,var(--ink) 15%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 70%,transparent)!important}
 .hcard{border-radius:22px!important}
-#player .x,#bPrev,#bNext,#bMute,#summary,#pp{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent)!important}
+#player .x,#bPrev,#bNext,#bMute,#bMic,#summary,#pp{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 18%,transparent)!important}
 .mini.hot{background:color-mix(in srgb,var(--acc) 30%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 60%,transparent)!important}
-#player .x,#bPrev,#bNext,#bMute,#summary,#pp{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
+#player .x,#bPrev,#bNext,#bMute,#bMic,#summary,#pp{background:color-mix(in srgb,var(--ink) 9%,transparent)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)!important}
 </style><style id="bulbs">.fsc-cocktail{top:0;bottom:0;height:auto;opacity:.8}.fsc-cocktail.inp{opacity:1}.fsc-cocktail canvas.bar{position:absolute;left:0;top:0}.fsc-afterparty{top:0;bottom:0;height:auto;opacity:.7}.fsc-afterparty.inp{opacity:1}.fsc-afterparty canvas.club{position:absolute;left:0;top:0}body:has(#home:not([hidden])) .fsc{display:none}.fsc-baraat{top:0;bottom:0;height:auto;opacity:.6}.fsc-baraat canvas.bulbs{position:absolute;left:0;top:0}.fsc-baraat.inp{opacity:1}.fsc-baraat canvas.bulbs{display:block;max-width:100%}</style><style id="backright">.back{margin-left:auto!important;margin-right:0!important;display:flex!important;width:max-content;align-self:flex-end}</style><style id="fixednav">
 .page .top{min-height:44px;justify-content:flex-end!important}.page .top .row{margin-left:auto}
 .page .top .logo{position:fixed!important;top:max(16px,env(safe-area-inset-top,0px));left:max(22px,env(safe-area-inset-left,0px));z-index:70;font-size:26px!important}
@@ -914,7 +914,7 @@ button:is(.x,.pill,.link,.back):not(:disabled):active,#acct:active,#bgmBtn:activ
 #botBtn{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:66px;height:66px;padding:8px;border-radius:50%;border:4px solid var(--bg);background:var(--acc);color:var(--on);cursor:pointer;box-shadow:0 6px 24px #0007;transform:none!important}#botBtn[hidden],#bot[hidden]{display:none!important}#botBtn::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 26px 2px var(--acc);opacity:.45;animation:botg 2.4s ease-in-out infinite alternate;pointer-events:none}#botBtn:hover::before{opacity:1;animation:none}@keyframes botg{to{opacity:.95}}#botBtn svg,.bh i svg{display:block;width:100%;height:100%}.ey{animation:botb 4.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes botb{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 #bot{position:fixed;right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:46;width:372px;max-height:min(560px,calc(100dvh - 110px));display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 94%,var(--ink));color:var(--ink);box-shadow:0 18px 60px #000a;overflow:hidden;animation:boti .2s ease-out}@keyframes boti{from{opacity:0;transform:translateY(14px)}}.bh{display:flex;gap:12px;align-items:center;padding:14px;border-bottom:1px solid var(--line)}.bh>i{flex:none;width:42px;height:42px;padding:6px;border-radius:50%;background:var(--acc);color:var(--on)}.bh>div{flex:1;min-width:0}.bh b{display:block;font-size:18px;line-height:1.3}.bh label{font-size:14px;color:var(--dim)}#botL{width:auto!important;display:inline-block;margin:0!important;min-height:0;height:auto;appearance:none;background:none;border:0;border-bottom:1px solid var(--dim);border-radius:0;color:var(--ink);font:600 14px/1.5 inherit;font-family:inherit;padding:0 2px;cursor:pointer}#botL option{background:var(--bg);color:var(--ink)}#bot .x{flex:none}
 #botM{flex:1;min-height:150px;overflow:auto;overscroll-behavior:contain;padding:16px 14px;display:flex;flex-direction:column;gap:10px}#botM p{margin:0;max-width:86%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}#botM .b{align-self:flex-start;background:color-mix(in srgb,var(--ink) 9%,transparent);border-bottom-left-radius:5px}#botM .u{align-self:flex-end;background:var(--acc);color:var(--on);border-bottom-right-radius:5px}.bq{display:flex;flex-wrap:wrap;gap:8px}.bq button{border:1px solid color-mix(in srgb,var(--ink) 32%,transparent)!important;background:none;color:var(--ink);border-radius:99px;padding:9px 14px;font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer;transform:none!important}.bq button:hover{border-color:var(--acc)!important;color:var(--acc)}
-#botF{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}#botF input{flex:1;min-width:0;height:46px;font-size:16px;font-family:inherit;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0}#botF button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--acc);color:var(--on);cursor:pointer;display:grid;place-items:center}
+#bMic.on,#botMic.on{background:var(--acc)!important;color:var(--on)!important;border-color:var(--acc)!important;animation:micp 1.1s ease-in-out infinite}@keyframes micp{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--acc) 28%,transparent)}}#botF #botMic{background:none;color:var(--ink);border:1px solid var(--line)}@media(prefers-reduced-motion:reduce){#bMic.on,#botMic.on{animation:none}}#botF{display:flex;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}#botF input{flex:1;min-width:0;height:46px;font-size:16px;font-family:inherit;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:0}#botF button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--acc);color:var(--on);cursor:pointer;display:grid;place-items:center}
 @media(max-width:640px){#botBtn{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px}#bot{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-height:min(520px,calc(100dvh - 90px))}html.boton,html.boton body{overflow:hidden}}@media(prefers-reduced-motion:reduce){#botBtn::before,.ey,#bot{animation:none}}
 #helpBtn{position:fixed;z-index:71;width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff2e;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--ink);font-size:14px!important;font-weight:700;line-height:1;font-family:inherit;cursor:pointer;transform:none!important}#helpBtn::before{content:"";position:absolute;inset:-9px -6px}#helpBtn[hidden],body.gating #helpBtn{display:none!important}#helpBtn:hover{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}@media(max-width:345px){#helpBtn{display:none}}
 #botGo{display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;padding:14px 18px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit;transform:none!important}#botGo:hover{border-color:var(--acc)}#botGo>i:first-child{flex:none;width:48px;height:48px;padding:7px;border-radius:50%;background:var(--acc);color:var(--on)}#botGo svg{display:block;width:100%;height:100%}#botGo span{flex:1;min-width:0}#botGo strong{display:block;font-size:18px;line-height:1.4}#botGo small{display:block;font-size:15px;line-height:1.4;color:var(--dim);font-weight:400}
@@ -1413,11 +1413,11 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
   <div class="nav" role="group" aria-label="Player controls">
    <div class="nl"><button id="pkBtn" type="button" class="ic" aria-label="Pocket lock: black screen, music keeps playing" title="Pocket lock"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div>
    <div class="nc"><button id="bPrev" class="ic" title="Previous (←)" aria-label="Previous"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button><button id="bPause" class="big" title="Pause (Space)" aria-label="Pause"><svg class="ip" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg><svg class="ir" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M8.2 5.4 L8.2 18.6 L19.6 12 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></button><button id="bNext" class="ic" title="Next (→)" aria-label="Next"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5l10.5 7L4 19z"/></svg></button></div>
-   <div class="nr"><button id="bMute" type="button" class="ic" title="Mute (M)" aria-label="Sound on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"></div>
+   <div class="nr"><button id="bMic" type="button" class="ic" hidden title="Speak (V)" aria-label="Speak a command"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button><button id="bMute" type="button" class="ic" title="Mute (M)" aria-label="Sound on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.300 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><input id="vol" type="range" min="0" max="100" value="100" aria-label="Volume"></div>
   </div>
   <div class="agent"><b>Agent</b><span id="agent"></span><button class="mini" id="rmNext" title="Remove next (X)"><i class="ico i-x" aria-hidden="true"></i> Remove next</button><button class="mini" id="aniBtn" title="Slowly move the picture (A)"><i class="ico i-spark" aria-hidden="true"></i> Picture moves: off</button><button class="mini hot" id="swapNext" title="Play a new song next (P)"><i class="ico i-plus" aria-hidden="true"></i> Play next</button></div>
   <div class="btns"><button class="go" id="skip">Skip</button><div class="fw"><button id="full">Play full</button><button id="fullAll" type="button" role="switch" aria-checked="false" aria-label="Play every song full"><span>All songs</span><i aria-hidden="true"></i></button></div></div>
-  <p class="kbd" id="kbd">Space pause · → skip · ← back · P play next · S shuffle · Q queue · X remove next · F play full · A move picture · H set IN here · O set OUT here · ↑ ↓ volume · M mute · Esc close</p>
+  <p class="kbd" id="kbd">Space pause · → skip · ← back · P play next · S shuffle · Q queue · X remove next · F play full · A move picture · H set IN here · O set OUT here · ↑ ↓ volume · M mute<span id="kV" hidden> · V speak</span> · Esc close</p>
  </div>
  <pre id="diag" hidden></pre>
 <div id="pocket" hidden role="dialog" aria-modal="true" aria-label="Pocket lock"><div class="pk"><i class="pkq" aria-hidden="true"><s></s><s></s><s></s></i><b id="pkS"></b><span id="pkM" role="status"></span></div><button id="pkU" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="pr" cx="50" cy="50" r="46" pathLength="1"/></svg><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Hold to unlock</span></button></div>
@@ -1427,7 +1427,7 @@ if(document.hidden)document.addEventListener("visibilitychange",function f(){if(
 <button id="bgmBtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="6.5" cy="18" r="2.6" fill="currentColor"/><circle cx="16.5" cy="16" r="2.6" fill="currentColor"/><path class="no" d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <button id="helpBtn" type="button" hidden aria-label="How to use Bawaal" title="How to use"><span aria-hidden="true">?</span></button>
 <button id="botBtn" type="button" hidden aria-label="Ask Bawaal. Tell me the mood and I'll play" aria-expanded="false" aria-controls="bot" title="Tell me the mood, I'll play"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 25v-3a15 15 0 0 1 30 0v3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><rect x="11" y="16" width="26" height="22" rx="9" fill="currentColor"/><rect x="5.500" y="22.500" width="7" height="12" rx="3.500" fill="currentColor"/><rect x="35.500" y="22.500" width="7" height="12" rx="3.500" fill="currentColor"/><g class="ey" fill="var(--acc)"><rect x="17.500" y="22" width="4.200" height="6.500" rx="2.100"/><rect x="26.300" y="22" width="4.200" height="6.500" rx="2.100"/></g><path d="M20 32.500q4 3 8 0" fill="none" stroke="var(--acc)" stroke-width="2.200" stroke-linecap="round"/></svg></button>
-<div id="bot" hidden role="dialog" aria-labelledby="botT"><div class="bh"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 25v-3a15 15 0 0 1 30 0v3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><rect x="11" y="16" width="26" height="22" rx="9" fill="currentColor"/><rect x="5.500" y="22.500" width="7" height="12" rx="3.500" fill="currentColor"/><rect x="35.500" y="22.500" width="7" height="12" rx="3.500" fill="currentColor"/><g class="ey" fill="var(--acc)"><rect x="17.500" y="22" width="4.200" height="6.500" rx="2.100"/><rect x="26.300" y="22" width="4.200" height="6.500" rx="2.100"/></g><path d="M20 32.500q4 3 8 0" fill="none" stroke="var(--acc)" stroke-width="2.200" stroke-linecap="round"/></svg></i><div><b id="botT">Ask Bawaal</b><label>Songs in <select id="botL" aria-label="Song language"></select></label></div><button type="button" class="x" id="botX" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div><div id="botM" role="log" aria-live="polite"></div><form id="botF"><input id="botQ" type="text" autocomplete="off" enterkeyhint="go" maxlength="120" placeholder="Sad Marathi, Diljit, 90s…" aria-label="Tell me the mood"><button type="submit" aria-label="Play"><i class="ico i-right" aria-hidden="true"></i></button></form></div>
+<div id="bot" hidden role="dialog" aria-labelledby="botT"><div class="bh"><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 25v-3a15 15 0 0 1 30 0v3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><rect x="11" y="16" width="26" height="22" rx="9" fill="currentColor"/><rect x="5.500" y="22.500" width="7" height="12" rx="3.500" fill="currentColor"/><rect x="35.500" y="22.500" width="7" height="12" rx="3.500" fill="currentColor"/><g class="ey" fill="var(--acc)"><rect x="17.500" y="22" width="4.200" height="6.500" rx="2.100"/><rect x="26.300" y="22" width="4.200" height="6.500" rx="2.100"/></g><path d="M20 32.500q4 3 8 0" fill="none" stroke="var(--acc)" stroke-width="2.200" stroke-linecap="round"/></svg></i><div><b id="botT">Ask Bawaal</b><label>Songs in <select id="botL" aria-label="Song language"></select></label></div><button type="button" class="x" id="botX" aria-label="Close"><i class="ico i-x" aria-hidden="true"></i></button></div><div id="botM" role="log" aria-live="polite"></div><form id="botF"><input id="botQ" type="text" autocomplete="off" enterkeyhint="go" maxlength="120" placeholder="Sad Marathi, Diljit, 90s…" aria-label="Tell me the mood"><button type="button" id="botMic" hidden aria-label="Speak instead of typing" title="Speak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11.500" rx="3" fill="currentColor"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></button><button type="submit" aria-label="Play"><i class="ico i-right" aria-hidden="true"></i></button></form></div>
 <iframe id="djFrame" title="Pro DJ zone" hidden></iframe>
 
 <div id="plgo" hidden role="dialog" aria-modal="true" aria-labelledby="plgoT"><div class="pbox"><img id="plgoI" alt="" onerror="this.style.visibility='hidden'" onload="this.style.visibility=''"><h2 id="plgoT"></h2><p id="plgoN"></p><button class="big" id="plgoP" type="button"><i class="ico i-play" aria-hidden="true"></i> Play</button><button class="link" id="plgoX" type="button">Later</button><p class="small" id="plgoS" role="status"></p></div></div>
@@ -3774,11 +3774,8 @@ Rz4kmZi4qO8|Mukundha Mukundha|Himesh Reshammiya|T w
 aq0ZWNR8kY0|Shakalaka Boom Boom|Himesh Reshammiya|H g0x
 mJ6x18RD-1A|Move Your Body Now|Pritam Chakraborty|H px
 -jIJlrhFync|Khamma Ghani|Sachin-Jigar|H w
-9OHjK18jOBQ|Reception Song|Ankit Tiwari|H r
-Jf3JNZDglvM|Birthday Song|Ankit Tiwari|H p
 vrdsGKHB6ms|ISS QADAR PYAR HAI|ANKIT TIWARI|H r
 5H_9izWQICE|Punjabi Mast|Himesh Reshammiya|H wx
-QV_u7XJ0xJc|Haldi Song|Ankit Tiwari|H w
 0RxxrL0OuUI|Sunn Mere Yaar Ve|Sachin-Jigar|H r
 0lladZqixyk|Bas Ek Pal|Mithoon|H rx
 -sW5zY3WW_g|Aa Jao Na|Arijit Singh|H wx
@@ -15500,7 +15497,7 @@ const THEMES={
 };
 let theme=THEMES.default,themeKey="default";
 const NIGHT=[["bangers","Only bangers","High energy only, no slow songs",[4,5]],["warm","Warming up","People arriving, building slowly",[1,5]],["peak","Peak","Full room, dancefloor energy",[3,5]],["down","Winding down","Late, easing off",[1,3]],["any","Mix it up","A bit of everything",[1,5]]];
-const CROWD=[["solo","Just me","Songs that touch the heart",60],["small","4-6","Music you can talk over",45],["mid","10-20","A proper party",36],["big","20+","A dancefloor",28]];
+const CROWD=[["solo","Just me","Songs that touch the heart",75],["small","4-6","Music you can talk over",68],["mid","10-20","A proper party",60],["big","20+","A dancefloor",54]];
 const ARTISTS={
  "Hindi":"Arijit Singh,Neha Kakkar,Badshah,Shreya Ghoshal,Atif Aslam,Sonu Nigam,Kumar Sanu,Udit Narayan,Alka Yagnik,Sunidhi Chauhan,Pritam,Jubin Nautiyal,Darshan Raval,Tony Kakkar,Yo Yo Honey Singh,Armaan Malik,KK,Mohit Chauhan,Rahat Fateh Ali Khan,Shankar Mahadevan,Mika Singh,Kishore Kumar,Lata Mangeshkar,Mohammed Rafi,Asha Bhosle,Dhvani Bhanushali,Vishal Mishra,B Praak,Sachet Tandon,Diljit Dosanjh",
  "Punjabi":"Diljit Dosanjh,AP Dhillon,Sidhu Moose Wala,Karan Aujla,Guru Randhawa,Jazzy B,Gippy Grewal,Ammy Virk,Sunanda Sharma,Jasmine Sandlas,Babbu Maan,Amrinder Gill,Satinder Sartaaj,Hardy Sandhu,B Praak,Jass Manak,Parmish Verma,Shubh,Imran Khan,Garry Sandhu,Harshdeep Kaur,Jasleen Royal",
@@ -16136,7 +16133,7 @@ const TH="Techno House",thOn=()=>ans.kind.has("techno")&&!ans.custom&&!ans.seaso
 let thLoad=null;const loadTechno=()=>thLoad||(thLoad=(async()=>{const r=await fetchT("techno.txt?v=2");if(!r.ok)throw new Error("techno "+r.status);const have=new Set(SONGS.flatMap(s=>s.id));
  for(const ln of(await r.text()).split("\n")){const[id,ti,ar,k]=ln.split("|");if(!k||have.has(id))continue;const s=S(id,ti,ar,TH,"techno",k==="i"?5:4,60);s.au=1;SONGS.push(s)}})().catch(e=>{thLoad=null;throw e}));
 const YC="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_.~!*()[]{}@$%^+,;:?/|",Y0=1945,Y1=1950,YN=new Date().getFullYear(),YIDS=SONGS.map(s=>s.id[0]);let YR=null,yrLoad=null;
-const loadYears=()=>yrLoad||(yrLoad=(async()=>{const r=await fetchT("song-years.html?v=996f2b0f");if(!r.ok)throw 0;const m=(await r.text()).match(/#(\d+)#(.+?)#/);if(!m||+m[1]!==YIDS.length||m[2].length!==YIDS.length)throw 0;const M=new Map();[...m[2]].forEach((c,i)=>{const k=YC.indexOf(c);if(k>0)M.set(YIDS[i],Y0+k)});YR=M})().catch(e=>{yrLoad=null;throw e}));
+const loadYears=()=>yrLoad||(yrLoad=(async()=>{const r=await fetchT("song-years.html?v=67f017f0");if(!r.ok)throw 0;const m=(await r.text()).match(/#(\d+)#(.+?)#/);if(!m||+m[1]!==YIDS.length||m[2].length!==YIDS.length)throw 0;const M=new Map();[...m[2]].forEach((c,i)=>{const k=YC.indexOf(c);if(k>0)M.set(YIDS[i],Y0+k)});YR=M})().catch(e=>{yrLoad=null;throw e}));
 const inYr=(s,y=ans.yr)=>{if(!y||!YR||s.lang===TH||s.cpl)return true;const v=YR.get(s.id[0]);return !!v&&(v>=y[0]||y[0]<=Y1)&&v<=y[1]};
 const yrName=y=>!y?"Any year":y[0]===y[1]?""+y[0]:y[0]<=Y1?"Before "+(y[1]+1):y[1]>=YN?y[0]+" to now":y[0]+" to "+y[1];
 const byLang=()=>{const on=thOn(),only=thOnly();return all().filter(s=>(s.lang===TH?on:!only&&(!ans.lang.size||ans.lang.has(s.lang)))&&inYr(s))};
@@ -16604,14 +16601,14 @@ function pickSongs(exclude,prev){
  if(ans.mode==="shaadi"&&ans.fn&&!ans.artist.size&&ans.crowd!=="solo")ranked=wedMix(ranked,exclude);
  ranked=restLast(topsFirst(ranked,pool,exclude,prev));
  if(calmSet()){const c=ranked.filter(s=>heatOf(s)<3);if(c.length>=8)ranked=c}
- let top=ranked.slice(0,40);
+ const WIDE=ans.artist.size||thOn()?40:100;let top=ranked.slice(0,WIDE); /* more songs than needed: the order below keeps the ones that mix best */
  if(ans.lang.size>1||thOn()&&!thOnly()){ // several languages picked (or Techno House next to them): take turns between them so the set is a true shuffle
   const lanes=(ans.lang.size?[...ans.lang].map(l=>ranked.filter(s=>s.lang===l)):[ranked.filter(s=>s.lang!==TH)]).concat(thOn()?[ranked.filter(s=>s.lang===TH)]:[]).filter(a=>a.length);top=[];
-  for(let i=0;top.length<40&&lanes.some(a=>i<a.length);i++)lanes.forEach(a=>{if(i<a.length&&top.length<40)top.push(a[i])});
+  for(let i=0;top.length<WIDE&&lanes.some(a=>i<a.length);i++)lanes.forEach(a=>{if(i<a.length&&top.length<WIDE)top.push(a[i])});
  }
  const chosen=top.map(x=>({...x,full:false,dead:false}));
- if(ans.lang.size===1&&!thOn()&&!prev&&ans.kind.size&&[...ans.kind].every(k=>TOPR[k])){const fam=chosen.filter(s=>[...ans.kind].some(k=>TOPR[k].has(s.id[0])));if(fam.length>5&&fam.length<chosen.length){const ord=autoShuf()?shuffleList:flowOrder,A=ord(fam,prev);return{note,list:A.concat(ord(chosen.filter(s=>!fam.includes(s)),A[A.length-1]))}}}
- return{note,list:clubOrder(autoShuf()?shuffleList(chosen,prev):flowOrder(chosen,prev),prev)};
+ if(ans.lang.size===1&&!thOn()&&!prev&&ans.kind.size&&[...ans.kind].every(k=>TOPR[k])){const fam=chosen.filter(s=>[...ans.kind].some(k=>TOPR[k].has(s.id[0])));if(fam.length>5&&fam.length<chosen.length){const ord=autoShuf()?shuffleList:flowOrder,A=ord(fam,prev);return{note,list:A.concat(ord(chosen.filter(s=>!fam.includes(s)),A[A.length-1])).slice(0,40)}}}
+ return{note,list:clubOrder(djOrder(chosen,prev,autoShuf()?1:0,WIDE>40?.012:0).slice(0,40),prev)};
 }
 const HARDT=/i hate models|holy priest|sara landry|nico moreno|airod|999999999|t78|maddix|klangkuenstler|dax j|clara cuv|trym|alignment|kobosil|vtss|fantasm|nicolas julian|cloudy|shlomo|basswell|novah|lessss|adrian mills|tnt|warface|charlie sparks|reinier zonneveld|amelie lens|patrick mason|parfait|stan christ|paula temple|hector oaks|regal\b|luca agnelli|marlon hoffstadt|kettama/i,
  DEEPH=/lane 8|ben b[oö]hmer|jimpster|louie vega|black coffee|rampa|keinemusik|&me|\/me|kaskade|yotto|tinlicker|larry heard|kerri chandler|moodymann|theo parrish|maya jane coles|nora en pure|monolink|rufus|r[uü]f[uü]s|bob moses|tale of us|jayda g|kyle watson|deep/i,
@@ -16626,7 +16623,7 @@ const topUp=(list,limit=30)=>{const have=new Set(list.map(x=>x.id[0])),tt=new Se
  const add=[];if(audioMode())return list;for(const x of found.slice().reverse()){if(add.length>=limit)break;const k=(x.t||"").toLowerCase().replace(/[^a-z0-9]/g,"");if(have.has(x.id[0])||tt.has(k)||x.dead||x.bad||ganNo(x))continue;if(ans.crowd==="solo"&&!ans.custom&&!HEART(x))continue;if(ans.lang.size&&!ans.lang.has(x.lang))continue;if(ans.kind.size&&!ans.seasonal&&x.kinds&&!x.kinds.some(k=>ans.kind.has(k)))continue;add.push({...x,full:false,dead:false});have.add(x.id[0]);tt.add(k)}
  return list.concat(add)};
 async function buildSet(){
- await Promise.race([loadBeats(),new Promise(r=>setTimeout(r,2500))]);
+ await Promise.race([Promise.all([loadBeats(),loadYears().catch(()=>{})]),new Promise(r=>setTimeout(r,2500))]);
  if(thOn())try{await loadTechno()}catch{say("Techno House could not load. Check your internet and try again.")}
  played.clear();queue=[];$("setNote").textContent="Finding songs…";renderSet();$("setInfo").textContent="Building your set…";$("setList").replaceChildren(...[0,1,2,3,4,5].map(()=>{const li=document.createElement("li");li.className="skel";li.innerHTML="<span></span><div><i></i><i></i></div>";return li}));show(5);
  if(!ans.custom&&ans.surprise){for(let i=0;i<(myKey()?4:thin()?1:0);i++){$("setNote").textContent=`Surprise mix: finding songs… ${i*25}%`;try{await fetchMore()}catch{}}}
@@ -16694,7 +16691,7 @@ const tmOf=(s,d)=>{const v=!s.tmNo&&TM.get(s.id[0]);if(!v||!d)return null;let b=
    song-beats.html (a plain list; the public address only passes on .html pages): id, speed x10, how sure (0 to 3), length, the main lines (start-end-strength in tenths of a second), up to three subjects the words are about (a letter each), and how many words are sung in ten seconds. No words are kept. */
 const BT=new Map(),BM=store.get("bw-bm",{});let btLoad=null;
 const loadBeats=()=>btLoad||(btLoad=(async()=>{try{const v="?v="+new Date().toISOString().slice(0,13),get=async u=>{const r=await fetchT(u+v);if(!r.ok)throw 0;const x=await r.text();if(!/^[\w-]{11} \d+ \d /.test(x))throw 0;return x};let txt;try{txt=await get("song-beats.html")}catch{txt=await get("https://kdalwala1.github.io/bawaal/song-beats.html")}for(const l of txt.split("\n")){const x=l.split(" ");if(x.length<5)continue;BT.set(x[0],{b:x[1]/10,q:+x[2],d:+x[3],M:x[4]==="-"?[]:x[4].split(",").map(y=>y.split("-").map(Number)),w:x[5]==="."?"":x[5]||"",r:(+x[6]||0)/10})}}catch{btLoad=null}})());
-setTimeout(loadBeats,2500);
+setTimeout(()=>{loadBeats();loadYears().catch(()=>{})},2500);
 function beatOf(L){const n=L.length;if(n<14)return null;
  const R=P=>{let c=0,s=0;const w=6.283185307/P;for(let i=0;i<n;i++){c+=Math.cos(w*L[i]);s+=Math.sin(w*L[i])}return Math.sqrt(c*c+s*s)/n},st=1+.072/Math.max(60,L[n-1]-L[0]),o=[];let b=[0,0],z=0;
  for(let v=72;v<=148;v*=st){const T=60/v,x=R(T)+R(2*T)*.9+R(4*T)*.9+R(T/2)*.25+R(8*T)*.35;o.push([v,x]);if(x>b[1])b=[v,x]}
@@ -16704,7 +16701,7 @@ function bpmOf(s){if(!s||s.lang===TH)return null;const k=BT.get(s.id[0]);if(k&&k
 const mainsOf=(s,d)=>{if(!d)return null;const id=s.id[0],k=BT.get(id),z=BM[id];if(z)for(const x of z)if(Math.abs(x[0]-d)<=2.6)return x[1].length?x[1]:null;return k&&k.M&&k.M.length&&Math.abs(k.d-d)<=2.6?k.M:null},hasMain=s=>(BM[s.id[0]]||[]).some(x=>x[1].length)||((BT.get(s.id[0])||{}).M||[]).length>0;
 function chorusOf(s,d){const M=mainsOf(s,d);if(!M)return 0;let b=-99,v=0;const lim=M.some(m=>m[0]>=100&&m[0]/10<=Math.min(135,d*.6)&&m[1]/10<=d-8)?Math.min(135,d*.6):d*.8;for(const[x,y,w]of M){const a=x/10,z=y/10;if(a<10||a>lim||z>d-8)continue;const c=w*.05+Math.min(z-a,16)*.06-Math.abs(a-d*.28)*.018;if(c>b){b=c;v=a}}return v}
 function speedFit(a,b){const A=bpmOf(a),B=bpmOf(b);if(!A||!B)return null;const x=A.b*(a._r||1);let v=null;
- for(const r of[1,1.05,.95]){let e=9;for(const o of[1,2,.5])e=Math.min(e,Math.abs(x/(B.b*r*o)-1));const c=e+(r===1?0:.012);if(!v||c<v.c)v={r,e,c}}
+ for(const r of BEATLOCK?[1,1.05,.95]:[1]){let e=9;for(const o of[1,2,.5])e=Math.min(e,Math.abs(x/(B.b*r*o)-1));const c=e+(r===1?0:.012);if(!v||c<v.c)v={r,e,c}}
  let y=B.b*v.r;while(y/x>1.42)y/=2;while(y/x<.71)y*=2;v.up=y/x-1;v.bpm=x;return v}
 const RAPPER=/honey singh|badshah|raftaar|\bdivine\b|emiway|mc stan|\bking\b|krsna|kr\$na|naezy|seedhe maut|ikka|\bbohemia\b|sidhu moose|shubh\b|dino james|fotty seven|brodha|muhfaad|sambata|eminem|drake|50 cent|snoop|kendrick|travis scott|cardi b|nicki minaj|pitbull|flo rida|lil |megan thee|post malone|kanye|jay-?z|dr\.? dre|21 savage|migos|central cee|akon/i,
  HOTK={party:5,gym:5,wedding:4,roadtrip:3,throwback:3,romantic:1.7,chill:1.2,sad:1.2};
@@ -16712,34 +16709,41 @@ function heatOf(s){if(s.lang===TH)return 4.5;const id=s.id[0],k=BT.get(id),z=BM[
  if(slowSong(s))h=Math.min(h,2.4);const rap=RAPPER.test(s.a||"");if(rap&&!slowSong(s))h=Math.max(h+.4,3.8);
  if(r){if(r>=3)h=Math.max(h,4.2);else if(r>=2.5)h=Math.max(h+.3,rap?4:3.2);else if(r<1.5&&!rap)h-=.7}else if(rap)h=Math.max(h,3.4);
  s._hr=r;return s._h=Math.max(1,Math.min(5,h))}
+const DJSETS=["Na Tum Jano Na Hum|Khaabon Ke Parinday|Pehli Nazar Mein|Hawa Hawai|Maanja|Kisi Disco Mein|Meri Marji|Stop That|Papa Kehte Hain|Sajania|Woh Ladki Hai Kahan|Pyar Karke|Ek Garam Chai Ki Pyali|Excuse Me|Mere Baap Ki Beti|Tujhe Aksa Beach Ghuma Du|Dil Dooba|Chhod Do Aanchal|Sharara|I Love You Bol Daal|Apun Bola|Aye Bachchu|Kajra Re|Right Here Right Now|Ek Nazar Mein Bhi|Laaree Chootee|Kaal Dhamaal|Tha Kar Ke|Dus|Yeh Dooriyaan|Aadat Se Majboor|Tu Hi Meri Shab Hai", "Laaree Chootee|Kya Se Kya Ho Gaya|Allah Ke Bande|Dil Kya Kare|Kuch To Hua Hai|Hawa Mein Udati Jaaye|My Dil Goes Mmmm|Ladki Kyon|Khabar Nahi|Tanha Dil|Woh Ladki Hai Kahan|Kabhi Kabhi Aditi|Tujhe Aksa Beach Ghuma Du|Lift Kara De|Jhak Maar Ke|Masakali|Behka|Main Aisa Kyon Hoon|Right Here Right Now|Kya Maine Socha|Daaru Desi|Ek Nazar Mein Bhi|Saawariya|Bulla Ki Jana|Mitwa|Dildaara|Hai Junoon|Yun Hi Chala Chal|Kabul Fiza|Sa Ni Dha Pa|Adhoore|Tarkeebein|Pichle Saat Dinon Mein|Zinda|Bhaag DK Bose|Roobaroo|Aal Izz Well|Bum Bum Bole|Chaar Botal Vodka|Char Baj Gaye|Party On My Mind|Sunny Sunny|Hookah Bar|Main Toh Raste Se Ja Raha Tha|Mirchi|Golmaal|Pappu Cant Dance|Dance Pe Chance|Chammak Challo", "Ada|Kiss Me Baby|Dard-E-Disco|Marjaani|Bhool Bhulaiyaa|Humse Pyaar Karle Tu|Daawat-e-Ishq|You're My Love|Lift Teri Bandh Hai|Aapka Kya Hoga|Ishq Risk|Jhumka Gira Re|Chikni Chameli|Badtameez Dil|Character Dheela|Dus Bahane|Deewangi Deewangi|Bijlee Bijlee|Aankh Marey|Dhadak Dhadak|Main Diwani|Tenu Leke|London Thumakda|Nadiyon Paar|Laila Teri|Main Khiladi Tu Anari|Mujhse Shaadi Karogi|Jeene Ke Hain Chaar Din|Chameli|Chammak Challo|Tumhi Ho Bandhu|Tenu Shararat Sikhawan"].map(l=>l.split("|").map(x=>wkey(x.replace(/['-]/g," "))));let DJX=null;
+const djAt=s=>{if(!DJX){DJX=new Map();DJSETS.forEach((l,i)=>l.forEach((k,n)=>{if(!DJX.has(k))DJX.set(k,[]);DJX.get(k).push([i,n])}))}if(s._dj===undefined){s._dj=null;if(s.lang==="Hindi"||s.lang==="Punjabi"){const k=wkey(String(s.t).replace(/\(.*?\)|\[.*?\]/g,"").replace(/['-]/g," "));s._dj=DJX.get(k)||null;if(!s._dj&&k.length>7)for(const[q,v]of DJX)if(q.length>7&&(k.startsWith(q+" ")||q.startsWith(k+" "))){s._dj=v;break}}}return s._dj};
+function djPair(a,b){const x=djAt(a),y=x&&djAt(b);if(!y)return 0;let v=0;for(const[i,n]of x)for(const[j,m]of y)if(i===j&&n!==m){const d=m-n;v=Math.max(v,d===1?2.4:d===-1?1.8:Math.abs(d)<=3?1.1:Math.abs(d)<=8?.6:.3)}return v}
 const WORDY=new Set("the and you your main mein hai hain tera teri tere mera meri mere song from with title track feat remix".split(" ")),wordsOf=s=>s._wd||(s._wd=new Set((String(s.t).toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!WORDY.has(w))));
 function mixCost(a,b){let c=0;const f=speedFit(a,b),dn=ans.night==="down";
- if(!f)c+=a.lang===TH||b.lang===TH?0:1.5;else{c+=f.e<=.01?0:f.e<=.025?.35:f.e<=.05?1.1:Math.min(3,1.7+f.e*5);if(f.r!==1)c+=.15;c+=dn?(f.up>.012?.3:0):(f.up<-.012?.3:0)}
- const ha=heatOf(a),hb=heatOf(b),j=Math.abs(ha-hb);c+=j*.5+(j>1?(j-1)*2.6:0);if(dn?hb>ha+.6:hb<ha-.6)c+=.35;
+ if(!f)c+=a.lang===TH||b.lang===TH?0:1.3;else{c+=f.e<=.03?0:f.e<=.06?.5:f.e<=.1?1.4:Math.min(3.6,2+f.e*5);c+=dn?(f.up>.02?.35:0):(f.up<-.02?.35:0)}
+ const ha=heatOf(a),hb=heatOf(b),j=Math.abs(ha-hb);c+=j*.7+(j>.9?(j-.9)*3:0);if(dn?hb>ha+.5:hb<ha-.5)c+=.35;
+ const rp=RAPPER.test(a.a||"")!==RAPPER.test(b.a||"");if(rp)c+=.35;
  if(a.a&&a.a===b.a)c+=1.8;
- if(ans.lang.size>1&&a.lang===b.lang)c+=1;
- if(a.kinds&&b.kinds&&!a.kinds.some(k=>b.kinds.includes(k)))c+=.5;
- const x=BT.get(a.id[0]),y=BT.get(b.id[0]);if(x&&y&&[...x.w].some(q=>y.w.includes(q)))c-=.4; // both are about the night, about dancing, about rain...
- for(const w of wordsOf(a))if(wordsOf(b).has(w)){c-=.3;break}
- return c-tasteOf(b)*.2}
-function djOrder(list,prev,jit=1){const n=list.length;if(n<2)return list.slice();if(n>140)return djOrder(list.slice(0,140),prev,jit).concat(djOrder(list.slice(140),list[139],jit));
- const C=list.map(a=>list.map(b=>a===b?99:mixCost(a,b)+(a.id[0]===b.id[0]?50:0)+Math.random()*.45*jit)),dn=ans.night==="down",spd=list.map(s=>{const b=bpmOf(s);return b?(b.b<76?b.b*2:b.b):105});
- const S=list.map((s,i)=>prev?mixCost(prev,s)+(prev.id[0]===s.id[0]?50:0)+Math.random()*.45*jit:((dn?-1:1)*(heatOf(s)*.6+(spd[i]-100)*.012)+Math.random()*.9*jit));
+ if(ans.lang.size>1&&a.lang===b.lang)c+=.9;else if(a.lang!==b.lang)c+=.25;
+ if(a.kinds&&b.kinds){const A=a.kinds,B=b.kinds,n=A.filter(k=>B.includes(k)).length;c+=n?.6*(1-n/Math.min(A.length,B.length)):1}
+ if(YR){const x=YR.get(a.id[0]),y=YR.get(b.id[0]);if(x&&y){const d=Math.abs(x-y);c+=d<=4?-.15:d<=9?.15:Math.min(1.1,.3+(d-9)*.05)}}
+ const x=BT.get(a.id[0]),y=BT.get(b.id[0]);if(x&&y&&[...x.w].some(q=>y.w.includes(q)))c-=.35; // both are about the night, about dancing, about rain...
+ for(const w of wordsOf(a))if(wordsOf(b).has(w)){c-=.25;break}
+ if(b.lang!==TH&&!hasMain(b))c+=.7; // its main line is not known, so the change into it can only be a guess
+ return c-djPair(a,b)-tasteOf(b)*.2}
+function djOrder(list,prev,jit=1,lean=0){const n=list.length;if(n<2)return list.slice();if(n>140)return djOrder(list.slice(0,140),prev,jit).concat(djOrder(list.slice(140),list[139],jit));
+ const C=list.map(a=>list.map((b,j)=>a===b?99:mixCost(a,b)+(a.id[0]===b.id[0]?50:0)+Math.random()*.45*jit+j*lean)),dn=ans.night==="down",spd=list.map(s=>{const b=bpmOf(s);return b?(b.b<76?b.b*2:b.b):105});
+ const S=list.map((s,i)=>prev?mixCost(prev,s)+(prev.id[0]===s.id[0]?50:0)+Math.random()*.45*jit:((dn?-1:1)*(heatOf(s)*.6+(spd[i]-100)*.012)+Math.random()*.9*jit)+i*lean);
  const starts=[...S.keys()].sort((x,y)=>S[x]-S[y]).slice(0,Math.min(n,prev?6:10));let best=null;
  for(const s0 of starts){const used=new Uint8Array(n),o=[s0];used[s0]=1;let sum=S[s0];
-  while(o.length<n){const cur=o[o.length-1];let bi=-1,bc=1e9;for(let j=0;j<n;j++){if(used[j])continue;let c=C[cur][j];const A=list[j].a;if(A)for(let q=2;q<=3&&q<=o.length;q++)if(list[o[o.length-q]].a===A)c+=.9;if(c<bc){bc=c;bi=j}}used[bi]=1;o.push(bi);sum+=bc*(o.length<22?1:.5)}
+  while(o.length<n){const cur=o[o.length-1];let bi=-1,bc=1e9;for(let j=0;j<n;j++){if(used[j])continue;let c=C[cur][j];const A=list[j].a;if(A)for(let q=2;q<=3&&q<=o.length;q++)if(list[o[o.length-q]].a===A)c+=.9;if(c<bc){bc=c;bi=j}}used[bi]=1;o.push(bi);sum+=(bc+Math.max(0,bc-1.2)*1.2)*(o.length<=40?1:.05)}
   if(!best||sum<best.sum)best={sum,o}}
  return best.o.map(i=>list[i])}
 function fitNext(){if(!started||mix||ans.mode==="shaadi"&&pos<1)return;const cur=queue[pos],j0=nextAlive(pos);if(!cur||j0<0||queue[j0].pin)return;let bj=j0,bc=mixCost(cur,queue[j0]);const c0=bc;
  for(let j=j0+1,k=0;j<queue.length&&k<9;j++){const s=queue[j];if(s.dead)continue;if(s.pin)break;k++;const c=mixCost(cur,s);if(c<bc){bc=c;bj=j}}
- if(bj!==j0&&c0-bc>.6){const s=queue.splice(bj,1)[0];queue.splice(j0,0,s);try{renderQ()}catch{}timeAhead()}}
+ if(bj!==j0&&c0-bc>.4){const s=queue.splice(bj,1)[0];queue.splice(j0,0,s);try{renderQ()}catch{}timeAhead()}}
 function barAt(t,x,P){let c=0,s=0;const w=6.283185307/P;for(let n=1;n<t.length;n+=2){const v=t[n]/10,g=Math.exp(-(((v-x)/32)**2));c+=g*Math.cos(w*v);s+=g*Math.sin(w*v)}return Math.atan2(s,c)/w}
-function beatPlan(){const a=queue[pos],b=queue[mix.to];if(IOS||mix.kind==="club"||isFull(a)||isFull(b)||!a.dk||!b.dk)return null;const f=speedFit(a,b),da=dur(a),db=dur(b),ta=tmOf(a,da),tb=tmOf(b,db);if(!f||f.e>.025||!ta||!tb)return null;
+const BEATLOCK=false;
+function beatPlan(){if(!BEATLOCK)return null;const a=queue[pos],b=queue[mix.to];if(IOS||mix.kind==="club"||isFull(a)||isFull(b)||!a.dk||!b.dk)return null;const f=speedFit(a,b),da=dur(a),db=dur(b),ta=tmOf(a,da),tb=tmOf(b,db);if(!f||f.e>.025||!ta||!tb)return null;
  const PA=240/bpmOf(a).b,PB=240/bpmOf(b).b,rA=a._r||1,o=outOf(a),t0=D[live].p.getCurrentTime(),near=(p,P,x)=>p+Math.round((x-p)/P)*P;
- const pa=barAt(ta,o,PA);let S=0,sc=9;for(let k=-1;k<=2;k++){const x=near(pa,PA,o)+k*PA;let c=Math.abs(x-o)*.2;for(let n=1;n<ta.length;n+=2)if(x>ta[n]/10+.35&&x<ta[n+1]/10-.3)c+=2;if(x>da-3||x<t0+3)c+=9;if(c<sc){sc=c;S=x}}if(sc>=9)return null;
+ const pa=barAt(ta,o,PA),o1=o+2;let S=0,sc=9;for(let k=-1;k<=2;k++){const x=near(pa,PA,o)+k*PA;let c=Math.abs(x-o1)*.2;if(spoils(mainsOf(a,da),x+1))c+=3;for(let n=1;n<ta.length;n+=2)if(x>ta[n]/10+.35&&x<ta[n+1]/10-.3)c+=2;if(x>da-3||x<t0+3)c+=9;if(c<sc){sc=c;S=x}}if(sc>=9)return null;
  const i=inOf(b);let L=i,g=6.5;for(let n=1;n<tb.length;n+=2){const v=tb[n]/10;if(v>i-.4&&v-i<g){g=v-i;L=v}}
  const pb=barAt(tb,L,PB);let y=near(pb,PB,L);if(Math.abs(y-L)>PB*.09)y=near(pb,PB/4,L);
- const bar=PA/rA,H=Math.max(2.3,Math.min(6,bar*((mix.soft||0)>.5?2:1)));
+ let H=(f.e<=.012?7:6)+Math.max(0,mix.soft||0)*2;if(y/f.r-1.4<H)H=y/f.r-1.4;if(H<4.5)return null;
  return{S,L:y,H,r:f.r,rA,o,st:0,bpm:Math.round(f.bpm)}}
 const setRate=(d,r)=>{if(d.rt===r)return;d.rt=r;try{d.p.setPlaybackRate(r)}catch{}};
 function beatStep(){const m=mix,p=m.bt,A=D[live],B=D[m.deck],b=queue[m.to],n=performance.now(),pre=p.H+3;let sa=-1,sb=-1,at=0,bt=0;try{sa=A.p.getPlayerState();sb=B.p.getPlayerState();at=A.p.getCurrentTime();bt=B.p.getCurrentTime()}catch{}
@@ -16749,10 +16753,10 @@ function beatStep(){const m=mix,p=m.bt,A=D[live],B=D[m.deck],b=queue[m.to],n=per
  if(p.st===1){if(left<=pre+.15){p.st=2;p.at=n;try{B.p.playVideo()}catch{}}return}
  if(sb===1){const err=(bt-p.L)/p.r+left; // above zero: the new song is ahead
   if(p.nu){if(n>=p.nu){p.nu=0;setRate(B,p.r);p.at=n}}
-  else if(n-p.at>350&&left>p.H*.55){(p.es=p.es||[]).push(err);if(p.es.length>=4){const e=p.es.slice().sort((x,y)=>x-y)[1];p.es=[];
+  else if(n-p.at>350&&left>p.H+.25){(p.es=p.es||[]).push(err);if(p.es.length>=4){const e=p.es.slice().sort((x,y)=>x-y)[1];p.es=[];
    if(Math.abs(e)>.7&&left>p.H+1.1){p.at=n+250;try{B.p.seekTo(Math.max(0,bt-e*p.r+.12),true)}catch{}}
-   else if(Math.abs(e)>.025){const q=e>0?-.25:.25;setRate(B,+(p.r+q).toFixed(2));p.nu=n+Math.min(2600,Math.abs(e)*p.r/.25*1000);p.err=e}else p.err=e}}}
- if(left<=p.H){if(sb===1){if(p.nu&&left<p.H*.5){p.nu=0;setRate(B,p.r)}p.go=1;b._r=p.r;m.held=false;m.H=p.H;m.F=p.H+.4;m.t=Math.max(.001,p.H-left)}else if(left<p.H-1.2){queue[pos]._late=exitAfter(queue[pos],at+m.F+6);m.bt=null;setRate(B,1)}}}
+   else if(Math.abs(e)>.025){const q=e>0?-.25:.25;setRate(B,+(p.r+q).toFixed(2));p.nu=n+Math.min(2600,Math.abs(e)*p.r/.25*1000,Math.max(0,left-p.H-.1)*1000);p.err=e}else p.err=e}}}
+ if(left<=p.H){if(sb===1){if(p.nu){p.nu=0;setRate(B,p.r)}p.go=1;b._r=p.r;m.held=false;m.H=p.H;m.F=p.H+.4;m.t=Math.max(.001,p.H-left)}else if(left<p.H-1.2){queue[pos]._late=exitAfter(queue[pos],at+m.F+6);m.bt=null;setRate(B,1)}}}
 const WN=110;function waveOf(s){const d=dur(s),t=s.dk?tmOf(s,d):null,k=d+"|"+(t?1:0);if(s._w&&s._w.k===k)return s._w.v;
  let seed=0;for(const ch of s.id[0])seed=(seed*31+ch.charCodeAt(0))>>>0;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,v=[];
  for(let i=0;i<WN;i++){const x=i/WN,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.7,q=rnd();let h=Math.max(.06,env*(.24+q*.76));
@@ -16760,13 +16764,13 @@ const WN=110;function waveOf(s){const d=dur(s),t=s.dk?tmOf(s,d):null,k=d+"|"+(t?
   v.push(h)}
  s._w={k,v};return v}
 const spoils=(M,e)=>!!M&&M.some(m=>e>m[0]/10-9&&e<m[1]/10-.4);
-function exitAfter(s,x){const d=dur(s),t=tmOf(s,d),M=mainsOf(s,d);let b=-99,v=0;if(t)for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,y=n+2<t.length?t[n+2]/10:d;if(e<x-1||spoils(M,e))continue;const c=Math.min(y-e,5)*1.1-(e-x)*.14;if(c>b){b=c;v=Math.min(e+2.2,y+1.2)}}
+function exitAfter(s,x){const d=dur(s),t=tmOf(s,d),M=mainsOf(s,d);let b=-99,v=0;if(t)for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,y=n+2<t.length?t[n+2]/10:d;if(e<x-1||spoils(M,e))continue;const c=Math.min(y-e,7)*1.35-(e-x)*.14;if(c>b){b=c;v=e+fadeLen(s)}}
  if(!v){v=x;while(v<d-7&&spoils(M,v))v+=.5}return Math.max(x-1,Math.min(v,d-5))}
 function autoOut(s){const i=inOf(s),l=lenOf(s),d=dur(s),t=s.dk?tmOf(s,d):null,M=s.dk?mainsOf(s,d):null,k=i+"|"+l+"|"+d+"|"+(t?1:0)+(M?1:0);if(s._o&&s._o.k===k)return s._o.v;
  const T=i+l;let v=T;
  const own=M&&M.find(m=>m[0]/10>=i-3&&m[0]/10<=T+15),min=own?Math.min(own[1]/10,d-8):0; /* its main line has to be heard once, all of it */
  const spoil=e=>spoils(M,e);
- if(t){let b=-99;for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,x=n+2<t.length?t[n+2]/10:d,g=x-e;if(e<i+l*.6||e<min-.6||e>d-6||Math.abs(e-Math.max(T,min))>(M?34:18))continue;const sc=Math.min(g,5)*1.1-Math.abs(e-Math.max(T,min))*.12-(spoil(e)?30:0)+(M&&M.some(m=>Math.abs(m[1]/10-e)<1.2)?2.2:0);if(sc>b){b=sc;v=Math.min(e+(IOS?1.3:2.2),x+(IOS?.8:1.2))}}}
+ if(t){let b=-99;for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,x=n+2<t.length?t[n+2]/10:d,g=x-e;if(e<i+l*.6||e<min-.6||e>d-9||Math.abs(e-Math.max(T,min))>(M?34:24))continue;const sc=Math.min(g,7)*1.35-Math.abs(e-Math.max(T,min))*.13-(spoil(e)?30:0)+(M&&M.some(m=>Math.abs(m[1]/10-e)<1.2)?2.2:0);if(sc>b){b=sc;v=IOS?Math.min(e+1.3,x+.8):e+fadeLen(s)}}}
  if(v===T&&M){let b=99;for(let x=Math.max(i+l*.6,min+1);x<Math.min(T+40,d-6);x+=.5){if(spoil(x))continue;const c=Math.abs(x-Math.max(T,min+1))*.12-(M.some(m=>x-m[1]/10>.8&&x-m[1]/10<2.6)?2:0);if(c<b){b=c;v=x}}}
  if(v===T&&!M){const w=waveOf(s);let b=9;for(let n=0;n<WN;n++){const x=(n+.31)/WN*d;if(x<T-7||x>T+8)continue;if(w[n]<b){b=w[n];v=x}}}
  s._o={k,v};return v}
@@ -17119,7 +17123,8 @@ let ytReady=false,ready=0,D=[{},{}],pos=0,live=0,mix=null,started=false,paused=f
 const say=t=>$("agent").textContent=t;
 const accOf=i=>ACCS[((queue[i]?.id[0].charCodeAt(0)||0)+i)%ACCS.length];
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-function setVol(deck,f){const v=muted?0:Math.round(100*volume*f),p=D[deck].p;
+let duck=1; /* the music steps back while the mic listens */
+function setVol(deck,f){D[deck].f=f;const v=muted?0:Math.round(100*volume*duck*f),p=D[deck].p;
  if(IOS){const m=v<40;if(D[deck].mu!==m){D[deck].mu=m;m?p.mute():p.unMute()}}else if(D[deck].vs!==v){D[deck].vs=v;p.setVolume(v)}}
 let wl=null;
 /* Lock-screen and headphone controls. A silent looping sound makes the phone treat this page as a music player,
@@ -17288,25 +17293,26 @@ function ensureStart(deck,s,t){
 function bangerGuess(d){return Math.round(Math.min(Math.max(d*.26,28),Math.max(28,d-lenOf()-12),120))}
 function bangerSeek(deck,s,d,t){
  if(!s||s.seeked||isFull(s)||hooks[s.id[0]]!==undefined||s.inn!==40&&!hasMain(s))return false;
- s.seeked=true;const ch=chorusOf(s,d);if(!ch&&s.inn!==40)return false;let g=bangerGuess(d),near=5;const tm=ch?null:tmOf(s,d);if(ch){g=Math.max(0,ch-(IOS||deck===D[live]?.5:1.5));near=.6} // begin just before a line starts, best after a breath
- if(tm){let b=-99,at=g;for(let n=1;n<tm.length;n+=2){const x=tm[n]/10,w=n>1?x-tm[n-1]/10:x;if(Math.abs(x-g)>12)continue;const sc=Math.min(w,4)*.9-Math.abs(x-g)*.16;if(sc>b){b=sc;at=x}}if(b>-99){g=Math.max(0,at-(IOS||deck===D[live]?.5:1.5));near=.6}}
+ s.seeked=true;const ch=chorusOf(s,d);if(!ch&&s.inn!==40)return false;let g=bangerGuess(d),near=5;const tm=ch?null:tmOf(s,d);const lead=IOS||deck===D[live]?.6:.9+.8*(mix&&mix.H||6.2);if(ch){g=Math.max(0,ch-lead);near=.6} // begin just before a line starts, best after a breath
+ if(tm){let b=-99,at=g;for(let n=1;n<tm.length;n+=2){const x=tm[n]/10,w=n>1?x-tm[n-1]/10:x;if(Math.abs(x-g)>12)continue;const sc=Math.min(w,4)*.9-Math.abs(x-g)*.16;if(sc>b){b=sc;at=x}}if(b>-99){g=Math.max(0,at-lead);near=.6}}
  s.inn=g;
  if(Math.abs(t-g)>near){deck.p.seekTo(g,true);return true}
  return false;
 }
 /* The volume moves every 40 ms along a smooth curve, not in 250 ms steps, so the swap has no audible stairs.
    The old song gives way slowly at first and the new one rises under it, then they trade places in the middle. */
-const handLen=m=>m.H?Math.min(m.H,m.F-.6):Math.min(m.kind==="club"?6:4.6+1.8*(m.soft||0),m.F*.72); /* seconds the two songs take to trade places */
+const handLen=m=>m.H?Math.min(m.H,m.F-.6):Math.min(m.kind==="club"?6:6.2+1.1*Math.max(0,m.soft||0),m.F*.86); /* seconds the two songs take to trade places */
+const fadeLen=s=>slowSong(s)?8.2:7.1;
 function fadeTo(k){
  const kd=mix.kind;let o,n;
  if(IOS){ // one clean swap behind the cover change, with only a blink of overlap
   const tt=k*mix.F;setVol(mix.deck,tt>=.35?1:0);setVol(live,tt>=.65?0:1);return}
  if(kd==="cut"){o=SM(k/.5);n=SM((k-.34)/.42);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
- if(mix.bt&&mix.bt.go){ /* on the beat: the old song stays full for its last words, the new one is at full voice exactly when its bar begins */
-  const x=k*mix.F/Math.max(.5,mix.F-.4);setVol(live,Math.cos(EQ((x-.3)/.85)*Math.PI/2)**1.15);setVol(mix.deck,Math.sin(EQ((x-.05)/.93)*Math.PI/2)**1.2);return}
+ if(mix.bt&&mix.bt.go){ /* same speed: a long, even slide. The new song creeps in under the old one, they pass each other at a bit over half volume, and it is at full voice just as its main line begins. */
+  const x=Math.min(1,k*mix.F/Math.max(.5,mix.F-.4));setVol(live,Math.cos(EQ((x-.12)/.88)*Math.PI/2)**1.3);setVol(mix.deck,Math.sin(EQ(x/.94)*Math.PI/2)**1.3);return}
  const F=mix.F,tt=k*F,H=handLen(mix),h=F-H;
  if(kd==="club"){const lead=Math.min(h,3),u=SM((tt-h+lead)/lead),q=EQ((tt-h)/(H-.15));setVol(mix.deck,tt<h?.12*u:.12+.88*Math.sin(q*Math.PI/2));setVol(live,(1-.06*u)*Math.cos(q*Math.PI/2));return}
- const x=Math.max(0,Math.min(1,(tt-h)/(H-.15))),g=1.45-.45*Math.max(0,Math.min(1,mix.soft||0)),A=Math.min(1,x/.78),B=Math.max(0,(x-.24)/.76);
+ const x=Math.max(0,Math.min(1,(tt-h)/(H-.15))),g=mix.same?1.1:1.4-.3*Math.max(0,Math.min(1,mix.soft||0)),A=Math.min(1,x/.86),B=Math.max(0,(x-.1)/.9);
  setVol(live,Math.cos(A*Math.PI/2)**g);setVol(mix.deck,Math.sin(B*Math.PI/2)**g)}
 steady(16,()=>{const n=performance.now(),d=Math.min(1.2,(n-(steady.l||n))/1000);steady.l=n;if(mix&&mix.bt&&!mix.bt.go&&!paused&&started){if(mix.fast){mix.bt=null;setRate(D[mix.deck],1)}else if(!(mix.t>0)&&n-(steady.b||0)>60){steady.b=n;beatStep()}}if(!mix||paused||!started||!(mix.t>0))return;let st=1;try{st=D[mix.deck].p.getPlayerState()}catch{}if(st===1){
  const q=(mix.lag||0)+d,go=Math.min(q,.04+q*.15);mix.lag=q-go;mix.t=Math.min(mix.F,mix.t+go)}fadeTo(mix.t/mix.F)});
@@ -17320,7 +17326,7 @@ function beginMix(){
  if(to<0){revive("None of these videos would play here.");to=nextAlive(pos,true)}
  if(to<0)return;
  if(to===pos){if(!refilling)ensureQueue();if(!beginMix.warned){beginMix.warned=1;say("Finding more songs…")}return D[live].p.seekTo(inOf(queue[pos]),true)}
- const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind,soft:pl.soft||0};if(!IOS&&pl.kind!=="club"){mix.H=handLen(mix);mix.F=mix.H+.9} /* the next song waits at its IN point and only starts as it becomes audible, so it is heard from its best part and not from the middle of a line */{const im=new Image();im.src="https://i.ytimg.com/vi/"+queue[to].id[0]+"/mqdefault.jpg";beginMix.im=im} /* next cover is ready before it is needed */loadDeck(mix.deck,to,0);
+ const pl=planFade(queue[pos],queue[to]);mix={to,deck:1-live,t:0,wait:0,F:pl.F,kind:pl.kind,soft:pl.soft||0};if(!IOS&&pl.kind!=="club"){mix.H=mix.kind==="club"?handLen(mix):6.2+1.1*Math.max(0,mix.soft);mix.F=mix.H+.9;{const f=speedFit(queue[pos],queue[to]);mix.same=!!f&&f.e<=.035}} /* the next song waits at its IN point and only starts as it becomes audible, so it is heard from its best part and not from the middle of a line */{const im=new Image();im.src="https://i.ytimg.com/vi/"+queue[to].id[0]+"/mqdefault.jpg";beginMix.im=im} /* next cover is ready before it is needed */loadDeck(mix.deck,to,0);
  say(IOS?`Mixing into ${songName(queue[to])}: ${pl.name}`:`Up next: ${songName(queue[to])}`);mix.nm=pl.name;
 }
 function revive(msg){const n=Date.now();revive.log=(revive.log||[]).filter(t=>n-t<120000);revive.log.push(n);
@@ -17372,7 +17378,7 @@ function tick(dt){
   if(mix.bt&&mix.t===0&&!mix.fast)return;
   if(mix.t===0&&!mix.fast&&A.p.getPlayerState()===1&&A.p.getCurrentTime()<outOf(queue[pos])-mix.F-.2){if(!mix.held){mix.held=true;try{B.p.pauseVideo()}catch{}}return}
   if(bs!==1&&mix.t>0){if((mix.stall=(mix.stall||0)+dt)<8)return}else mix.stall=0;
-  if(!mix.said){mix.said=1;if(!IOS)say("Mixing into "+songName(queue[mix.to])+": "+(mix.bt?"same beat":mix.nm||"smooth blend"))}
+  if(!mix.said){mix.said=1;if(!IOS)say("Mixing into "+songName(queue[mix.to])+": "+(mix.bt||mix.same?"same speed, smooth blend":mix.nm||"smooth blend"))}
   if(!(mix.t>0))mix.t=.001;if(bs!==1)mix.t+=dt;const k=Math.min(1,mix.t/mix.F);
   fadeTo(k);paintLayers(live,k);
   if(k>=1){A.p.stopVideo();live=mix.deck;pos=mix.to;mix=null;played.add(queue[pos].id[0]);fitNext();ui();timeAhead();const s=queue[pos];say(`Cutting at ${fmt(outOf(s))}, energy ${queue[nextAlive(pos)]&&queue[nextAlive(pos)].e>=s.e?"going up":"easing"}`)}
@@ -17725,6 +17731,7 @@ function onKey(e){
   else if(k==="ArrowLeft"||k==="b"){hit();prevSong()}
   else if(k==="f"){hit();$("full").click()}
   else if(k==="p"){hit();playNext()}
+  else if(k==="v"&&!$("bMic").hidden){hit();$("bMic").click()}
   else if(k==="?"){$("diag").hidden=!$("diag").hidden}
   else if(k==="x"){hit();removeNext()}
   else if(k==="q"){hit();$("qBtn").click()}
@@ -17967,6 +17974,36 @@ const botRead=(()=>{
    await buildSet();if($("s5").hidden)return;if(r.song){const i=queue.findIndex(x=>x.id[0]===r.song.id[0]);if(i>=0)queue.splice(i,1);queue.unshift(r.song);played.add(r.song.id[0])}
    if(queue.length){close();M.replaceChildren();startPlayer()}else{M.replaceChildren();goHome();open();clear();say("I couldn't find songs for that. Try another mood.");moods()}
   }finally{busy=false}}}
+function revibe(){if(!started)return;const b=qBase()+1,tail=queue.slice(b),ex=new Set(seen);tail.forEach(s=>ex.delete(s.id[0]));queue.slice(0,b).forEach(s=>ex.add(s.id[0]));const r=pickSongs(ex,queue[b-1]);if(!r.list.length)return false;if(mix&&!(mix.t>0)){try{D[mix.deck].p.stopVideo()}catch{}mix=null;return revibe()}queue.splice(b,tail.length,...r.list);r.list.forEach(s=>played.add(s.id[0]));setSummary();ui();return true}
+const VC=[["next",/^(please )?(play )?(the )?(next|skip|agla|agli|aage|dusra|doosra|dusri|pudhch\w*|pudhe|change)( (this|the|wala|gaana|gana|song|track|one|karo|kar|bajao|lagao|please|it))*$/],["prev",/^(please )?(play )?(the )?(previous|back|go back|last|pichla|pichhla|peeche|piche|magch\w*|mage)( (the|wala|gaana|gana|song|track|one|karo|kar|bajao|lagao|please|jao))*$/],["pause",/^(pause|stop|ruko?|roko|rok do|thamb\w*|band karo?|bandh karo?|music band karo?|chup)( (it|the|this|karo|kar|do|please|music|song|gaana|gana|jao))*$/],["play",/^(play|resume|continue|start|chalu karo?|shuru karo?|chalao|bajao|suru kar\w*)( (it|music|again|please|karo|the))*$/],["up",/^((volume|awaa?z|sound|aawaj|awaj) (up|badha\w*|badhao|vadhav\w*|tez\w*|jyada|zyada|high|full)( (karo?|do|kar do))?|(turn (it|the volume|volume) up|louder|make it louder|tez (karo?|bajao)|zor se( bajao)?|mothya\w* aavaj\w*|increase( the)? volume))$/],["down",/^((volume|awaa?z|sound|aawaj|awaj) (down|kam|kami|dheere|dhire|low|slow)( (karo?|do|kar do))?|(turn (it|the volume|volume) down|quieter|softer|lower|dheere|dhire|(dheere|dhire) (karo?|bajao)|kam karo?|kam awaa?z( karo)?|decrease( the)? volume))$/],["mute",/^(mute|silent|silence|awaa?z band karo?)( (it|karo|please))*$/],["unmute",/^(unmute|sound on)( (it|please))*$/],["full",/^(play )?(the )?(full|whole|pura|poora)( (song|gaana|gana|play|bajao|karo|this))*$/],["what",/^(what|which|kaun ?sa|kon ?sa|konta|kontha|kaunsa)( (is|song|gaana|gana|this|hai|playing|chal|raha|ye|yeh|he|aahe|ahe|the|name|of))*$/]];
+function voiceDo(raw){const t=String(raw).toLowerCase().replace(/[.,!?।]/g," ").replace(/^(hey |ok |okay )?(bawaal|bawal|baval)\b/," ").replace(/\s+/g," ").trim(),c=(VC.find(x=>x[1].test(t))||[])[0],step=d=>{volume=Math.max(.1,Math.min(1,Math.round((volume+d)*10)/10));muted=false;keyVol();say("Volume "+Math.round(volume*100)+"%")};
+ if(!started)return false;
+ if(c==="next"){if(paused)setPaused(false);nextNow();return true}if(c==="prev"){prevSong();return true}if(c==="pause"){if(!paused)setPaused(true);return true}if(c==="play"){if(paused)setPaused(false);else say("Already playing.");return true}
+ if(c==="up"){step(.2);return true}if(c==="down"){step(-.2);return true}if(c==="mute"||c==="unmute"){muted=c==="mute";if(!muted&&volume===0)volume=.5;keyVol();say(muted?"Muted":"Sound on");return true}
+ if(c==="full"){$("full").click();return true}if(c==="what"){say("This is "+songName(queue[pos])+(queue[pos].a?" by "+queue[pos].a:""));return true}
+ const r=botRead(t),show=s=>"“"+s.slice(0,60)+"”";
+ if(r.care){setPaused(true);$("pausedAt").textContent="That sounds heavy. Please talk to someone now: Tele-MANAS 14416, free, day or night. In danger, call 112.";return true}
+ let s=r.song;if(!s&&!r.lang.length&&!r.fn&&!r.seas&&!r.yr){const q=t.replace(/\b(play|please|bajao|baja|lagao|laga|chalao|gaana|gana|song|sunao|put on|i want|do|na|zara|to hear|next)\b/g," ").replace(/\s+/g," ").trim(),h=q.length>2&&(!r.artist.length||q.split(" ").length>wkey(r.artist[0][0]).split(" ").length)&&(!r.kind.length||q.includes(" "))?findHere(q):null;if(h)s=SONGS.find(x=>x.id[0]===h.id)||null}
+ if(s){if(queue[pos].id[0]===s.id[0]){say(songName(s)+" is playing now.");return true}if(paused)setPaused(false);const j=queue.findIndex((x,i)=>i>pos&&x.id[0]===s.id[0]);if(j<0)queue.push({...s,full:false,dead:false,pin:1});played.add(s.id[0]);jumpTo(j<0?queue.length-1:j);return true}
+ if(r.fn||r.seas){say("Heard "+show(raw)+". Start a new party for that from the home page.");return true}
+ if(r.lang.length||r.kind.length||r.artist.length||r.yr){const old={l:[...ans.lang],k:[...ans.kind],a:[...ans.artist],y:ans.yr,c:ans.custom,s:ans.seasonal,m:ans.mode,f:ans.fn};
+  ans.custom=null;ans.seasonal=null;ans.mode="party";ans.fn=null;if(r.lang.length)ans.lang=new Set(r.lang);else if(r.artist.length&&!r.artist.some(x=>ans.lang.has(x[1])))ans.lang=new Set(r.artist.map(x=>x[1]));
+  if(r.kind.length)ans.kind=new Set(r.kind.slice(0,2));else if(r.artist.length)ans.kind.clear();ans.artist=new Set(r.artist.map(x=>x[0]));if(r.yr&&YR)ans.yr=r.yr;else if(r.lang.length||r.kind.length)ans.yr=null;
+  (async()=>{if(thOn())try{await loadTechno()}catch{}if(!started)return;if(paused)setPaused(false);if(revibe())say("Heard "+show(raw)+". New songs from the next one.");else{ans.lang=new Set(old.l);ans.kind=new Set(old.k);ans.artist=new Set(old.a);ans.yr=old.y;ans.custom=old.c;ans.seasonal=old.s;ans.mode=old.m;ans.fn=old.f;say("I have no songs for "+show(raw)+".")}})();return true}
+ say("Heard "+show(raw)+". Try “next”, a song name, or a mood.");return true}
+{const RC=window.SpeechRecognition||window.webkitSpeechRecognition,ok=!!RC&&window.isSecureContext!==false;let rec=null,done=null;
+ const ducked=on=>{duck=on?.12:1;D.forEach((d,i)=>{if(d.p&&d.qi!=null&&d.f!=null)try{setVol(i,d.f)}catch{}})},
+ stop=()=>{const r=rec;rec=null;clearTimeout(stop.t);document.querySelectorAll("#bMic,#botMic").forEach(b=>b.classList.remove("on"));ducked(false);if(r)try{r.abort()}catch{}
+  if(started&&!paused)setTimeout(()=>{try{const p=D[live].p;if(!paused&&started&&p.getPlayerState()===2)p.playVideo();if(keeper&&keeper.paused)keeper.play().catch(()=>{})}catch{}},350)};
+ window.micListen=(btn,out,use)=>{if(rec){stop();out("");return}const wasPaused=paused;let r;try{r=new RC()}catch{return out("The mic does not work in this browser.")}rec=r;r.lang="en-IN";r.interimResults=true;r.maxAlternatives=1;let txt="",err="";
+  r.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(" ").trim();if(rec===r&&txt)out("“"+txt.slice(0,70)+"”")};
+  r.onerror=e=>{err=e.error||"?"};
+  r.onend=()=>{if(rec!==r)return;stop();if(txt)return use(txt);out(err==="not-allowed"||err==="service-not-allowed"?"The mic is blocked. Allow it for this site in your browser, then tap again.":err==="network"?"Voice needs internet. Check your connection and try again.":err==="audio-capture"?"No mic found on this device.":"I didn't hear anything. Tap the mic and try again.")};
+  btn.classList.add("on");ducked(true);out("Listening… say “next”, a song or a mood.");stop.t=setTimeout(()=>{try{r.stop()}catch{}},9000);
+  try{r.start()}catch{stop();out("The mic could not start. Try again.")}};
+ if(ok){$("bMic").hidden=$("botMic").hidden=false;$("kV").hidden=false;
+  $("bMic").onclick=()=>micListen($("bMic"),t=>{if(t)say(t)},voiceDo);
+  $("botMic").onclick=()=>{const Q=$("botQ"),ph=Q.placeholder;micListen($("botMic"),t=>{Q.placeholder=t||ph;clearTimeout(micListen.p);micListen.p=setTimeout(()=>Q.placeholder=ph,5000)},t=>{Q.placeholder=ph;Q.value=t;$("botF").requestSubmit()})}}}
 let presets=store.get("bw-presets",[]);if(!Array.isArray(presets))presets=[];
 const PR={
  lc:l=>l.slice(0,2),
