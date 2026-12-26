@@ -17356,7 +17356,7 @@ function tick(dt){
  if(mix){
   const B=D[mix.deck];
   const bs=B.p.getPlayerState();
-  if(!IOS&&mix.t===0&&!mix.fast&&!isFull(queue[pos])&&A.p.getPlayerState()===1&&(B.adv||bs!==1&&bs!==2)){const s=queue[pos],x=A.p.getCurrentTime();if(x>outOf(s)-mix.F-5&&x<dur(s)-mix.F-16)s._late=exitAfter(s,x+mix.F+8)}
+  if(!IOS&&mix.t===0&&!mix.fast&&!isFull(queue[pos])&&A.p.getPlayerState()===1&&(B.adv||bs!==1&&bs!==2)&&!(mix.dueAt&&!B.adv&&performance.now()-mix.dueAt<6000)){const s=queue[pos],x=A.p.getCurrentTime();if(x>outOf(s)-mix.F-5&&x<dur(s)-mix.F-16)s._late=exitAfter(s,x+mix.F+8)}
   if(B.adv&&mix.t===0){ // the song that is playing carries on until the next one is really ready, then they blend
    mix.adT=(mix.adT||0)+dt;mix.wait=0;const nm=songName(queue[mix.to]);if(!mix.told){mix.told=1;say(nm+" is up next. YouTube is showing an ad first, so this song keeps playing.")}
    {const s=queue[pos],as=A.p.getPlayerState(),x=A.p.getCurrentTime();if(as===0||as===1&&x>dur(s)-4){s._late=0;try{A.p.seekTo(inOf(s),true);A.p.playVideo()}catch{}}} /* a very long ad: the song goes round once more from its best part, so the room is never silent */
@@ -17368,7 +17368,7 @@ function tick(dt){
   if(mix.held&&mix.t===0){
    const due=mix.fast||A.p.getPlayerState()!==1||A.p.getCurrentTime()>=outOf(queue[pos])-mix.F-.2;
    if(!due)return;
-   mix.held=false;mix.wait=0;if(bs!==1){try{B.p.playVideo()}catch{}return}}
+   mix.held=false;mix.dueAt=mix.dueAt||performance.now();mix.wait=0;if(bs!==1){try{B.p.playVideo()}catch{}return}}
   if(bs!==1&&mix.t===0){
    mix.wait+=dt;
    if(mix.wait>2.5&&!mix.kick){mix.kick=1;try{B.p.playVideo()}catch{}}
@@ -17379,7 +17379,7 @@ function tick(dt){
   if(mix.t===0&&!mix.sought){mix.sought=true;const bd=B.p.getDuration();if(bd>0&&bangerSeek(B,queue[mix.to],bd,B.p.getCurrentTime())){mix.wait=0;mix.t=0;mix.sought=false;mix.seekWait=(mix.seekWait||0)+1;if(mix.seekWait<2)return}else if(ensureStart(B,queue[mix.to],B.p.getCurrentTime())&&!mix.fast){mix.wait=0;return}}
   if(mix.t===0&&!mix.fast&&mix.bt===undefined&&bs===1){mix.bt=beatPlan();}
   if(mix.bt&&mix.t===0&&!mix.fast)return;
-  if(mix.t===0&&!mix.fast&&A.p.getPlayerState()===1&&A.p.getCurrentTime()<outOf(queue[pos])-mix.F-.2){if(!mix.held){mix.held=true;try{B.p.pauseVideo()}catch{}}return}
+  if(mix.t===0&&!mix.fast&&!mix.dueAt&&A.p.getPlayerState()===1&&A.p.getCurrentTime()<outOf(queue[pos])-mix.F-.2){if(!mix.held){mix.held=true;try{B.p.pauseVideo()}catch{}}return}
   if(bs!==1&&mix.t>0){if((mix.stall=(mix.stall||0)+dt)<8)return}else mix.stall=0;
   if(!mix.said){mix.said=1;if(!IOS)say("Mixing into "+songName(queue[mix.to])+": "+(mix.bt||mix.same?"same speed, smooth blend":mix.nm||"smooth blend"))}
   if(!(mix.t>0))mix.t=.001;if(bs!==1)mix.t+=dt;const k=Math.min(1,mix.t/mix.F);
