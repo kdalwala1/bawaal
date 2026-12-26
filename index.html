@@ -16541,27 +16541,9 @@ function rest(s,on){if(!s||!s.t)return;const m=restMap(),k=sKey(s);if(on)m[k]=[(
 const restLast=(L,all)=>{const a=L.filter(s=>!resting(s));return !all&&a.length>=12?a:a.concat(L.filter(resting).sort((x,y)=>restTill(x)-restTill(y)))};
 let seen=store.get("bw-seen",[]);
 {const add=played.add.bind(played);played.add=id=>{add(id);const i=seen.indexOf(id);if(i>=0)seen.splice(i,1);seen.push(id);if(seen.length>1500)seen.shift();store.set("bw-seen",seen);return played}}
-function flowOrder(list,prev){
- if(list.length<3)return list;
- const left=list.slice(),out=[],dir=ans.night==="down"?-1:1;
- const cost=(a,b)=>{let c=Math.abs(a.e-b.e);if(dir>0&&b.e<a.e-1)c+=.6;if(dir<0&&b.e>a.e+1)c+=.6;
-  if(a.a&&a.a===b.a)c+=1.6;if(ans.lang.size>1){if(a.lang===b.lang)c+=.9}else if(a.lang!==b.lang)c+=.8;if(!a.kinds.some(k=>b.kinds.includes(k)))c+=.5;return c-tasteOf(b)*.25+Math.random()*.35};
- let cur=prev||(()=>{const i=left.reduce((bi,x,k)=>(dir>0?x.e<left[bi].e:x.e>left[bi].e)?k:bi,0);return left.splice(i,1)[0]})();
- if(!prev)out.push(cur);
- while(left.length){let bi=0,bc=1e9;left.forEach((x,i)=>{const c=cost(cur,x);if(c<bc){bc=c;bi=i}});cur=left.splice(bi,1)[0];out.push(cur)}
- return out;
-}
+function flowOrder(list,prev){return djOrder(list,prev,0);}
 const autoShuf=()=>store.get("bw-shuf",true);
-function shuffleList(list,prev){
- const left=list.slice(),out=[];let last=prev||null;const recent=prev?[prev]:[];
- while(left.length){
-  let c=left.filter(x=>!last||(x.id[0]!==last.id[0]&&!(x.a&&x.a===last.a)&&!(ans.lang.size>1&&x.lang===last.lang)));
-  const cool=c.filter(x=>!x.a||!recent.slice(-3).some(r=>r.a===x.a));if(cool.length)c=cool;
-  if(!c.length)c=left.filter(x=>!last||x.id[0]!==last.id[0]);
-  if(!c.length)c=left;
-  const n=wpick(c);left.splice(left.indexOf(n),1);out.push(n);last=n;recent.push(n)}
- return out;
-}
+function shuffleList(list,prev){return djOrder(list,prev)}
 const MOODS=["party","chill","romantic","sad","gym"],MOODE={party:5,gym:5,romantic:2,chill:1,sad:1};
 const MOODRX={party:/remix|\bdj\b|party|dance|club|banger|bhangra|nachde|naach|thumka|dhol|garba|dandiya|chikni|munni|sheila|badtameez|chashma|bass|lungi|jhoome|disco|lagdi|patola|ghungroo|gallan|nashe/i,
  chill:/lo-?fi|chill|acoustic|unplugged|slow|soulful|instrumental|reprise|calm|sufi|ambient/i,
@@ -16636,6 +16618,7 @@ function pickSongs(exclude,prev){
   if(fit.length<8&&!((calmSet()||solo)&&picked.length>=3))fit=fit.concat(byLang().filter(s=>!fit.includes(s)));
   if(fit.length>before)note=note||"Not many songs match yet, so I widened the set. More are found while it plays.";
  }
+ if(calmSet()){const c=fit.filter(s=>heatOf(s)<3);if(c.length>=8)fit=c} // a romantic, sad or chill set has no rap in it
  if(crowd==="small"&&fit.filter(s=>s.e<5).length>=4)fit=fit.filter(s=>s.e<5);
  if(!era&&crowd==="big"&&ans.night!=="down"&&fit.filter(s=>s.e>1).length>=4)fit=fit.filter(s=>s.e>1);
  const freshIds=exclude?new Set(fit.filter(s=>!exclude.has(s.id[0])).map(s=>s.id[0])):null;
@@ -16650,6 +16633,7 @@ function pickSongs(exclude,prev){
  if(!ans.custom&&!ans.seasonal){const od=ranked.filter(s=>!DERIV.test(s.t));ranked=od.concat(ranked.filter(s=>DERIV.test(s.t)))} // originals first, other versions only after
  if(ans.mode==="shaadi"&&ans.fn&&!ans.artist.size&&ans.crowd!=="solo")ranked=wedMix(ranked,exclude);
  ranked=restLast(topsFirst(ranked,pool,exclude,prev));
+ if(calmSet()){const c=ranked.filter(s=>heatOf(s)<3);if(c.length>=8)ranked=c}
  let top=ranked.slice(0,40);
  if(ans.lang.size>1||thOn()&&!thOnly()){ // several languages picked (or Techno House next to them): take turns between them so the set is a true shuffle
   const lanes=(ans.lang.size?[...ans.lang].map(l=>ranked.filter(s=>s.lang===l)):[ranked.filter(s=>s.lang!==TH)]).concat(thOn()?[ranked.filter(s=>s.lang===TH)]:[]).filter(a=>a.length);top=[];
@@ -16672,6 +16656,7 @@ const topUp=(list,limit=30)=>{const have=new Set(list.map(x=>x.id[0])),tt=new Se
  const add=[];if(audioMode())return list;for(const x of found.slice().reverse()){if(add.length>=limit)break;const k=(x.t||"").toLowerCase().replace(/[^a-z0-9]/g,"");if(have.has(x.id[0])||tt.has(k)||x.dead||x.bad||ganNo(x))continue;if(ans.crowd==="solo"&&!ans.custom&&!HEART(x))continue;if(ans.lang.size&&!ans.lang.has(x.lang))continue;if(ans.kind.size&&!ans.seasonal&&x.kinds&&!x.kinds.some(k=>ans.kind.has(k)))continue;add.push({...x,full:false,dead:false});have.add(x.id[0]);tt.add(k)}
  return list.concat(add)};
 async function buildSet(){
+ await Promise.race([loadBeats(),new Promise(r=>setTimeout(r,2500))]);
  if(thOn())try{await loadTechno()}catch{say("Techno House could not load. Check your internet and try again.")}
  played.clear();queue=[];$("setNote").textContent="Finding songs…";renderSet();$("setInfo").textContent="Building your set…";$("setList").replaceChildren(...[0,1,2,3,4,5].map(()=>{const li=document.createElement("li");li.className="skel";li.innerHTML="<span></span><div><i></i><i></i></div>";return li}));show(5);
  if(!ans.custom&&ans.surprise){for(let i=0;i<(myKey()?4:thin()?1:0);i++){$("setNote").textContent=`Surprise mix: finding songs… ${i*25}%`;try{await fetchMore()}catch{}}}
@@ -16710,6 +16695,15 @@ const TM=new Map(Object.entries(store.get("bw-tm",{})));let tmQ=[],tmRun=false,t
 const tmN=x=>String(x||"").toLowerCase().normalize("NFKD").replace(/\(.*?\)|\[.*?\]/g,"").replace(/[^a-z0-9]+/g,"");
 function tmParse(t){const L=[];for(const l of String(t).split("\n")){const m=l.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);if(m)L.push([+m[1]*60+ +m[2],m[3].trim().split(/\s+/).filter(Boolean).length])}
  const o=[];L.forEach(([a,w],i)=>{if(!w)return;const n=L[i+1];let e=a+Math.max(1.4,w*.45+.7);if(n)e=n[1]?Math.min(e,n[0]):n[0];o.push(Math.round(a*10),Math.round(e*10))});return o}
+function mainOf(txt,title){const L=[],K=x=>String(x).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,""),N=K(String(title).replace(/\(.*?\)|\[.*?\]/g,"")),W=(String(title).toLowerCase().replace(/\(.*?\)|\[.*?\]/g,"").match(/[\p{L}\p{N}]{3,}/gu)||[]);
+ for(const l of String(txt).split("\n")){const m=l.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);if(m)L.push({t:+m[1]*60+ +m[2],x:m[3].trim(),k:K(m[3]).slice(0,26)})}
+ const cnt={};L.forEach(l=>{if(l.k)cnt[l.k]=(cnt[l.k]||0)+1});const S=[];L.forEach((l,i)=>{if(!l.k)return;const low=l.x.toLowerCase(),ti=N.length>2&&K(l.x).includes(N)||W.length>1&&W.every(w=>low.includes(w)),n=L[i+1];
+  S.push({s:l.t,e:Math.min(n?n.t:1e9,l.t+Math.max(1.6,l.x.split(/\s+/).length*.5+1)),v:Math.min(3,cnt[l.k]-1)+(ti?2.5:0),ti})});
+ const top=Math.max(0,...S.map(x=>x.v));if(top<1)return[];const th=Math.max(1,top*.45),B=[];let b=null,miss=0;
+ for(const l of S){if(l.v>=th){if(b&&l.s-b.e<9&&miss<2&&l.e-b.s<46){b.e=l.e;b.n++;b.v+=l.v}else{b={s:l.s,e:l.e,n:1,v:l.v,ti:0};B.push(b)}if(l.ti)b.ti=1;miss=0}else miss++}
+ return B.filter(x=>x.n>1&&x.e-x.s>4||x.ti&&x.n>0&&x.e-x.s>1.5).slice(0,9).map(x=>[Math.round(x.s*10),Math.round(x.e*10),Math.round(x.v/x.n*10)])}
+function wordRate(txt){const L=[];for(const l of String(txt).split("\n")){const m=l.match(/^\s*\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);if(m)L.push([+m[1]*60+ +m[2],m[3].trim()?m[3].trim().split(/\s+/).length:0])}
+ let w=0,d=0;L.forEach(([a,n],i)=>{if(!n)return;const g=Math.min((L[i+1]?L[i+1][0]:a+4)-a,Math.max(2,n*.8));if(g>.3){w+=n;d+=g}});return d>20?Math.round(w/d*10)/10:0}
 async function tmGet(u){const c=new AbortController(),k=setTimeout(()=>c.abort(),9000);try{const x=await fetch("https://lrclib.net/api/search?"+new URLSearchParams(u),{signal:c.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(x.status===429){tmWait=Date.now()+90000;return null}return x.ok?await x.json():null}catch{return null}finally{clearTimeout(k)}}
 async function tmLoad(s){const id=s.id[0],A=artistsOf(s),a=A.find(x=>!/ajay-atul/i.test(x))||A[0]||"",t=s.t.replace(/\(.*?\)|\[.*?\]/g,"").trim(),T=tmN(t);if(!T)return;
  const fit=j=>(j||[]).filter(x=>x.syncedLyrics&&x.duration>60&&(tmN(x.trackName).includes(T)||T.includes(tmN(x.trackName)||"-")));
@@ -16718,20 +16712,90 @@ async function tmLoad(s){const id=s.id[0],A=artistsOf(s),a=A.find(x=>!/ajay-atul
  const by=new Map();for(const x of ok){const d=Math.round(x.duration),g=by.get(d)||{n:0,x};g.n++;by.set(d,g)}
  const v=[...by].sort((p,q)=>q[1].n-p[1].n).slice(0,4).map(([d,g])=>[d*10,...tmParse(g.x.syncedLyrics)]).filter(x=>x.length>9);
  if(started&&queue[pos]===s&&v.length){let n=0;try{n=D[live].p.getCurrentTime()||0}catch{}if(n>outOf(s)-25)s.tmNo=true} /* too late for the song that is about to end */
+ if(v.length){const Z=[...by].sort((p,q)=>q[1].n-p[1].n).slice(0,4).map(([d,g])=>[d,mainOf(g.x.syncedLyrics,s.t),wordRate(g.x.syncedLyrics)]).filter(x=>x[1].length||x[2]);if(Z.length){delete BM[id];BM[id]=Z;const K=Object.keys(BM);if(K.length>150)delete BM[K[0]];store.set("bw-bm",BM)}}
  TM.delete(id);TM.set(id,v);while(TM.size>150)TM.delete(TM.keys().next().value);store.set("bw-tm",Object.fromEntries(TM))}
 async function tmPump(){if(tmRun)return;tmRun=true;while(tmQ.length){if(Date.now()<tmWait){tmQ=[];break}const s=tmQ.shift();try{await tmLoad(s)}catch{}await new Promise(z=>setTimeout(z,1100))}tmRun=false}
-function timeAhead(){const from=started?pos:0;for(let k=0;k<4;k++){const s=queue[from+k];if(!s||s.lang===TH||s.dead||(s.pl&&!s.named)||TM.has(s.id[0])||tmQ.includes(s)||s.tmTry>1)continue;s.tmTry=(s.tmTry||0)+1;tmQ.push(s)}tmPump()}
+function timeAhead(){const from=started?pos:0;for(let k=0;k<5;k++){const s=queue[from+k];if(!s||s.lang===TH||s.dead||(s.pl&&!s.named)||TM.has(s.id[0])||tmQ.includes(s)||s.tmTry>1)continue;s.tmTry=(s.tmTry||0)+1;tmQ.push(s)}tmPump()}
 const tmOf=(s,d)=>{const v=!s.tmNo&&TM.get(s.id[0]);if(!v||!d)return null;let b=null;for(const x of v)if(Math.abs(x[0]/10-d)<=2.6&&(!b||Math.abs(x[0]/10-d)<Math.abs(b[0]/10-d)))b=x;return b};
+/* ===== The DJ brain =====
+   Learned from measuring real DJ sets: the next song has about the same speed as the one playing, the speed climbs slowly through the night,
+   the old song finishes its line, and the new one comes in on the first beat of a bar at its chorus.
+   YouTube never lets a page hear a song. The speed is worked out from the times at which lines are sung, because singers start their lines on the beat.
+   beats.txt: id, speed x10, how sure (0 to 3), length, the main lines (start-end-strength in tenths of a second), up to three subjects the words are about (a letter each), and how many words are sung in ten seconds. No words are kept. */
+const BT=new Map(),BM=store.get("bw-bm",{});let btLoad=null;
+const loadBeats=()=>btLoad||(btLoad=(async()=>{try{const r=await fetchT("beats.txt?v="+new Date().toISOString().slice(0,13));if(!r.ok)throw 0;for(const l of(await r.text()).split("\n")){const x=l.split(" ");if(x.length<5)continue;BT.set(x[0],{b:x[1]/10,q:+x[2],d:+x[3],M:x[4]==="-"?[]:x[4].split(",").map(y=>y.split("-").map(Number)),w:x[5]==="."?"":x[5]||"",r:(+x[6]||0)/10})}}catch{btLoad=null}})());
+setTimeout(loadBeats,2500);
+function beatOf(L){const n=L.length;if(n<14)return null;
+ const R=P=>{let c=0,s=0;const w=6.283185307/P;for(let i=0;i<n;i++){c+=Math.cos(w*L[i]);s+=Math.sin(w*L[i])}return Math.sqrt(c*c+s*s)/n},st=1+.072/Math.max(60,L[n-1]-L[0]),o=[];let b=[0,0],z=0;
+ for(let v=72;v<=148;v*=st){const T=60/v,x=R(T)+R(2*T)*.9+R(4*T)*.9+R(T/2)*.25+R(8*T)*.35;o.push([v,x]);if(x>b[1])b=[v,x]}
+ for(const x of o)if(Math.abs(x[0]/b[0]-1)>.02&&x[1]>z)z=x[1];
+ const m=b[1]/z;return{b:b[0],q:m>1.3?3:m>1.15?2:m>1.08?1:0}}
+function bpmOf(s){if(!s||s.lang===TH)return null;const k=BT.get(s.id[0]);if(k&&k.q)return k;const v=TM.get(s.id[0]);if(!v||!v.length)return null;if(s._bv===v)return s._b;s._bv=v;const L=[];for(let i=1;i<v[0].length;i+=2)L.push(v[0][i]/10);const r=beatOf(L);return s._b=r&&r.q?r:null}
+const mainsOf=(s,d)=>{if(!d)return null;const id=s.id[0],k=BT.get(id),z=BM[id];if(z)for(const x of z)if(Math.abs(x[0]-d)<=2.6)return x[1].length?x[1]:null;return k&&k.M&&k.M.length&&Math.abs(k.d-d)<=2.6?k.M:null},hasMain=s=>(BM[s.id[0]]||[]).some(x=>x[1].length)||((BT.get(s.id[0])||{}).M||[]).length>0;
+function chorusOf(s,d){const M=mainsOf(s,d);if(!M)return 0;let b=-99,v=0;const lim=M.some(m=>m[0]>=100&&m[0]/10<=Math.min(135,d*.6)&&m[1]/10<=d-8)?Math.min(135,d*.6):d*.8;for(const[x,y,w]of M){const a=x/10,z=y/10;if(a<10||a>lim||z>d-8)continue;const c=w*.05+Math.min(z-a,16)*.06-Math.abs(a-d*.28)*.018;if(c>b){b=c;v=a}}return v}
+function speedFit(a,b){const A=bpmOf(a),B=bpmOf(b);if(!A||!B)return null;const x=A.b*(a._r||1);let v=null;
+ for(const r of[1,1.05,.95]){let e=9;for(const o of[1,2,.5])e=Math.min(e,Math.abs(x/(B.b*r*o)-1));const c=e+(r===1?0:.012);if(!v||c<v.c)v={r,e,c}}
+ let y=B.b*v.r;while(y/x>1.42)y/=2;while(y/x<.71)y*=2;v.up=y/x-1;v.bpm=x;return v}
+const RAPPER=/honey singh|badshah|raftaar|\bdivine\b|emiway|mc stan|\bking\b|krsna|kr\$na|naezy|seedhe maut|ikka|\bbohemia\b|sidhu moose|shubh\b|dino james|fotty seven|brodha|muhfaad|sambata|eminem|drake|50 cent|snoop|kendrick|travis scott|cardi b|nicki minaj|pitbull|flo rida|lil |megan thee|post malone|kanye|jay-?z|dr\.? dre|21 savage|migos|central cee|akon/i,
+ HOTK={party:5,gym:5,wedding:4,roadtrip:3,throwback:3,romantic:1.7,chill:1.2,sad:1.2};
+function heatOf(s){if(s.lang===TH)return 4.5;const id=s.id[0],k=BT.get(id),z=BM[id],r=k&&k.r||z&&z[0]&&z[0][2]||0;if(s._h&&s._hr===r)return s._h;const K=(s.kinds||[]).map(x=>HOTK[x]).filter(Boolean);let h=K.length?Math.max(...K)*.45+K.reduce((a,b)=>a+b,0)/K.length*.55:s.e||3;
+ if(slowSong(s))h=Math.min(h,2.4);const rap=RAPPER.test(s.a||"");if(rap&&!slowSong(s))h=Math.max(h+.4,3.8);
+ if(r){if(r>=3)h=Math.max(h,4.2);else if(r>=2.5)h=Math.max(h+.3,rap?4:3.2);else if(r<1.5&&!rap)h-=.7}else if(rap)h=Math.max(h,3.4);
+ s._hr=r;return s._h=Math.max(1,Math.min(5,h))}
+const WORDY=new Set("the and you your main mein hai hain tera teri tere mera meri mere song from with title track feat remix".split(" ")),wordsOf=s=>s._wd||(s._wd=new Set((String(s.t).toLowerCase().match(/[a-z]{4,}/g)||[]).filter(w=>!WORDY.has(w))));
+function mixCost(a,b){let c=0;const f=speedFit(a,b),dn=ans.night==="down";
+ if(!f)c+=a.lang===TH||b.lang===TH?0:1.5;else{c+=f.e<=.01?0:f.e<=.025?.35:f.e<=.05?1.1:Math.min(3,1.7+f.e*5);if(f.r!==1)c+=.15;c+=dn?(f.up>.012?.3:0):(f.up<-.012?.3:0)}
+ const ha=heatOf(a),hb=heatOf(b),j=Math.abs(ha-hb);c+=j*.5+(j>1?(j-1)*2.6:0);if(dn?hb>ha+.6:hb<ha-.6)c+=.35;
+ if(a.a&&a.a===b.a)c+=1.8;
+ if(ans.lang.size>1&&a.lang===b.lang)c+=1;
+ if(a.kinds&&b.kinds&&!a.kinds.some(k=>b.kinds.includes(k)))c+=.5;
+ const x=BT.get(a.id[0]),y=BT.get(b.id[0]);if(x&&y&&[...x.w].some(q=>y.w.includes(q)))c-=.4; // both are about the night, about dancing, about rain...
+ for(const w of wordsOf(a))if(wordsOf(b).has(w)){c-=.3;break}
+ return c-tasteOf(b)*.2}
+function djOrder(list,prev,jit=1){const n=list.length;if(n<2)return list.slice();if(n>140)return djOrder(list.slice(0,140),prev,jit).concat(djOrder(list.slice(140),list[139],jit));
+ const C=list.map(a=>list.map(b=>a===b?99:mixCost(a,b)+(a.id[0]===b.id[0]?50:0)+Math.random()*.45*jit)),dn=ans.night==="down",spd=list.map(s=>{const b=bpmOf(s);return b?(b.b<76?b.b*2:b.b):105});
+ const S=list.map((s,i)=>prev?mixCost(prev,s)+(prev.id[0]===s.id[0]?50:0)+Math.random()*.45*jit:((dn?-1:1)*(heatOf(s)*.6+(spd[i]-100)*.012)+Math.random()*.9*jit));
+ const starts=[...S.keys()].sort((x,y)=>S[x]-S[y]).slice(0,Math.min(n,prev?6:10));let best=null;
+ for(const s0 of starts){const used=new Uint8Array(n),o=[s0];used[s0]=1;let sum=S[s0];
+  while(o.length<n){const cur=o[o.length-1];let bi=-1,bc=1e9;for(let j=0;j<n;j++){if(used[j])continue;let c=C[cur][j];const A=list[j].a;if(A)for(let q=2;q<=3&&q<=o.length;q++)if(list[o[o.length-q]].a===A)c+=.9;if(c<bc){bc=c;bi=j}}used[bi]=1;o.push(bi);sum+=bc*(o.length<22?1:.5)}
+  if(!best||sum<best.sum)best={sum,o}}
+ return best.o.map(i=>list[i])}
+function fitNext(){if(!started||mix||ans.mode==="shaadi"&&pos<1)return;const cur=queue[pos],j0=nextAlive(pos);if(!cur||j0<0||queue[j0].pin)return;let bj=j0,bc=mixCost(cur,queue[j0]);const c0=bc;
+ for(let j=j0+1,k=0;j<queue.length&&k<9;j++){const s=queue[j];if(s.dead)continue;if(s.pin)break;k++;const c=mixCost(cur,s);if(c<bc){bc=c;bj=j}}
+ if(bj!==j0&&c0-bc>.6){const s=queue.splice(bj,1)[0];queue.splice(j0,0,s);try{renderQ()}catch{}timeAhead()}}
+function barAt(t,x,P){let c=0,s=0;const w=6.283185307/P;for(let n=1;n<t.length;n+=2){const v=t[n]/10,g=Math.exp(-(((v-x)/32)**2));c+=g*Math.cos(w*v);s+=g*Math.sin(w*v)}return Math.atan2(s,c)/w}
+function beatPlan(){const a=queue[pos],b=queue[mix.to];if(IOS||mix.kind==="club"||isFull(a)||isFull(b)||!a.dk||!b.dk)return null;const f=speedFit(a,b),da=dur(a),db=dur(b),ta=tmOf(a,da),tb=tmOf(b,db);if(!f||f.e>.025||!ta||!tb)return null;
+ const PA=240/bpmOf(a).b,PB=240/bpmOf(b).b,rA=a._r||1,o=outOf(a),t0=D[live].p.getCurrentTime(),near=(p,P,x)=>p+Math.round((x-p)/P)*P;
+ const pa=barAt(ta,o,PA);let S=0,sc=9;for(let k=-1;k<=2;k++){const x=near(pa,PA,o)+k*PA;let c=Math.abs(x-o)*.2;for(let n=1;n<ta.length;n+=2)if(x>ta[n]/10+.35&&x<ta[n+1]/10-.3)c+=2;if(x>da-3||x<t0+3)c+=9;if(c<sc){sc=c;S=x}}if(sc>=9)return null;
+ const i=inOf(b);let L=i,g=6.5;for(let n=1;n<tb.length;n+=2){const v=tb[n]/10;if(v>i-.4&&v-i<g){g=v-i;L=v}}
+ const pb=barAt(tb,L,PB);let y=near(pb,PB,L);if(Math.abs(y-L)>PB*.09)y=near(pb,PB/4,L);
+ const bar=PA/rA,H=Math.max(2.3,Math.min(6,bar*((mix.soft||0)>.5?2:1)));
+ return{S,L:y,H,r:f.r,rA,o,st:0,bpm:Math.round(f.bpm)}}
+const setRate=(d,r)=>{if(d.rt===r)return;d.rt=r;try{d.p.setPlaybackRate(r)}catch{}};
+function beatStep(){const m=mix,p=m.bt,A=D[live],B=D[m.deck],b=queue[m.to],n=performance.now(),pre=p.H+3;let sa=-1,sb=-1,at=0,bt=0;try{sa=A.p.getPlayerState();sb=B.p.getPlayerState();at=A.p.getCurrentTime();bt=B.p.getCurrentTime()}catch{}
+ const left=(p.S-at)/p.rA; // seconds until the two bars meet
+ if(sa!==1&&sa!==3||left<-.6||p.st<2&&Math.abs(outOf(queue[pos])-p.o)>.5){m.bt=null;setRate(B,1);if(m.held)m.held=false;return}
+ if(p.st===0){p.st=1;try{B.p.pauseVideo();B.p.seekTo(Math.max(0,p.L-pre*p.r),true)}catch{}setRate(B,p.r);return}
+ if(p.st===1){if(left<=pre+.15){p.st=2;p.at=n;try{B.p.playVideo()}catch{}}return}
+ if(sb===1){const err=(bt-p.L)/p.r+left; // above zero: the new song is ahead
+  if(p.nu){if(n>=p.nu){p.nu=0;setRate(B,p.r);p.at=n}}
+  else if(n-p.at>350&&left>p.H*.55){(p.es=p.es||[]).push(err);if(p.es.length>=4){const e=p.es.slice().sort((x,y)=>x-y)[1];p.es=[];
+   if(Math.abs(e)>.7&&left>p.H+1.1){p.at=n+250;try{B.p.seekTo(Math.max(0,bt-e*p.r+.12),true)}catch{}}
+   else if(Math.abs(e)>.025){const q=e>0?-.25:.25;setRate(B,+(p.r+q).toFixed(2));p.nu=n+Math.min(2600,Math.abs(e)*p.r/.25*1000);p.err=e}else p.err=e}}}
+ if(left<=p.H){if(sb===1){if(p.nu&&left<p.H*.5){p.nu=0;setRate(B,p.r)}p.go=1;b._r=p.r;m.held=false;m.H=p.H;m.F=p.H+.4;m.t=Math.max(.001,p.H-left)}else if(left<p.H-1.2){m.bt=null;setRate(B,1)}}}
 const WN=110;function waveOf(s){const d=dur(s),t=s.dk?tmOf(s,d):null,k=d+"|"+(t?1:0);if(s._w&&s._w.k===k)return s._w.v;
  let seed=0;for(const ch of s.id[0])seed=(seed*31+ch.charCodeAt(0))>>>0;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296,v=[];
  for(let i=0;i<WN;i++){const x=i/WN,env=Math.sin(Math.PI*Math.min(1,x*1.15))**.7,q=rnd();let h=Math.max(.06,env*(.24+q*.76));
   if(t){const a=i/WN*d*10,b=(i+1)/WN*d*10;let sung=0;for(let n=1;n<t.length;n+=2)sung+=Math.max(0,Math.min(b,t[n+1])-Math.max(a,t[n]));const f=Math.min(1,sung/(b-a));h=Math.max(.06,env*(.16+q*.1+f*(.36+q*.38)))}
   v.push(h)}
  s._w={k,v};return v}
-function autoOut(s){const i=inOf(s),l=lenOf(s),d=dur(s),t=s.dk?tmOf(s,d):null,k=i+"|"+l+"|"+d+"|"+(t?1:0);if(s._o&&s._o.k===k)return s._o.v;
+function autoOut(s){const i=inOf(s),l=lenOf(s),d=dur(s),t=s.dk?tmOf(s,d):null,M=s.dk?mainsOf(s,d):null,k=i+"|"+l+"|"+d+"|"+(t?1:0)+(M?1:0);if(s._o&&s._o.k===k)return s._o.v;
  const T=i+l;let v=T;
- if(t){let b=-99;for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,x=n+2<t.length?t[n+2]/10:d,g=x-e;if(e<i+l*.6||Math.abs(e-T)>18)continue;const sc=Math.min(g,5)*1.1-Math.abs(e-T)*.12;if(sc>b){b=sc;v=Math.min(e+(IOS?1.3:2.2),x+(IOS?.8:1.2))}}}
- if(v===T){const w=waveOf(s);let b=9;for(let n=0;n<WN;n++){const x=(n+.31)/WN*d;if(x<T-7||x>T+8)continue;if(w[n]<b){b=w[n];v=x}}}
+ const own=M&&M.find(m=>m[0]/10>=i-3&&m[0]/10<=T+15),min=own?Math.min(own[1]/10,d-8):0; /* its main line has to be heard once, all of it */
+ const spoil=e=>M&&M.some(m=>e>m[0]/10-9&&e<m[1]/10-.4);
+ if(t){let b=-99;for(let n=1;n<t.length;n+=2){const e=t[n+1]/10,x=n+2<t.length?t[n+2]/10:d,g=x-e;if(e<i+l*.6||e<min-.6||e>d-6||Math.abs(e-Math.max(T,min))>(M?34:18))continue;const sc=Math.min(g,5)*1.1-Math.abs(e-Math.max(T,min))*.12-(spoil(e)?30:0)+(M&&M.some(m=>Math.abs(m[1]/10-e)<1.2)?2.2:0);if(sc>b){b=sc;v=Math.min(e+(IOS?1.3:2.2),x+(IOS?.8:1.2))}}}
+ if(v===T&&M){let b=99;for(let x=Math.max(i+l*.6,min+1);x<Math.min(T+40,d-6);x+=.5){if(spoil(x))continue;const c=Math.abs(x-Math.max(T,min+1))*.12-(M.some(m=>x-m[1]/10>.8&&x-m[1]/10<2.6)?2:0);if(c<b){b=c;v=x}}}
+ if(v===T&&!M){const w=waveOf(s);let b=9;for(let n=0;n<WN;n++){const x=(n+.31)/WN*d;if(x<T-7||x>T+8)continue;if(w[n]<b){b=w[n];v=x}}}
  s._o={k,v};return v}
 const outOf=s=>isFull(s)?dur(s):Math.min(Math.max(outs[s.id[0]]??autoOut(s),inOf(s)+8),dur(s)-6);
 function renderSet(){clearTimeout(renderSet.v);renderSet.v=setTimeout(preVinyl,900);
@@ -17114,7 +17178,7 @@ async function keepAwake(){try{if(navigator.wakeLock&&started&&document.visibili
 document.addEventListener("visibilitychange",()=>{keepAwake();
  if(document.visibilityState==="visible"&&started&&!paused){try{const a=D[live].p;if(a.getPlayerState()===2)a.playVideo();if(keeper&&keeper.paused)keeper.play().catch(()=>{})}catch{}}});
 function loadDeck(i,qi,f){
- const s=queue[qi];D[i].qi=qi;D[i].ci=0;setVol(i,f);
+ const s=queue[qi];D[i].qi=qi;D[i].ci=0;setVol(i,f);s._r=1;setRate(D[i],1);
  const c=cued;cued="";let st=-9;try{st=D[i].p.getPlayerState()}catch{}
  if(i===0&&st===5&&c===s.id[0]+"|"+inOf(s)){D[i].p.playVideo();return}
  D[i].p.loadVideoById({videoId:s.id[0],startSeconds:inOf(s)});
@@ -17215,7 +17279,7 @@ function introStep(){
  if(!started){endIntro();return}
  const d=D[live],s=queue[pos];let st=-1,c=0;try{st=d.p.getPlayerState();c=d.p.getCurrentTime()||0}catch{}
  const ad=!!(d.adv||d.ad),adSure=(d.adv&&st===-1)||(!d.adv&&d.ad&&d.adT>.8),moved=mix||s!==I.q;
- const jumps=!IOS&&!isFull(s)&&hooks[s.id[0]]===undefined&&s.inn===40&&!s.seeked,key=s.seeked+"|"+s.started0;
+ const jumps=!IOS&&!isFull(s)&&hooks[s.id[0]]===undefined&&(s.inn===40||hasMain(s))&&!s.seeked,key=s.seeked+"|"+s.started0;
  if(key!==I.key){I.key=key;I.ok=0}
  if(st===1&&c>0&&!ad){if(!I.ok||c<I.c0){I.ok=n;I.c0=c}I.play=I.play||n}else I.ok=0;
  let ahead=99;try{const D0=d.p.getDuration()||0,lf=d.p.getVideoLoadedFraction?d.p.getVideoLoadedFraction():1;if(D0>0&&lf>0)ahead=Math.min(lf*D0-c,D0-c)}catch{}
@@ -17250,8 +17314,8 @@ function ensureStart(deck,s,t){
    Once the real length is known it jumps there, while it is still silent in a mix. Dragging IN or pressing H saves the exact spot. */
 function bangerGuess(d){return Math.round(Math.min(Math.max(d*.26,28),Math.max(28,d-lenOf()-12),120))}
 function bangerSeek(deck,s,d,t){
- if(!s||s.seeked||isFull(s)||hooks[s.id[0]]!==undefined||s.inn!==40)return false;
- s.seeked=true;let g=bangerGuess(d),near=5;const tm=tmOf(s,d); // begin just before a line starts, best after a breath
+ if(!s||s.seeked||isFull(s)||hooks[s.id[0]]!==undefined||s.inn!==40&&!hasMain(s))return false;
+ s.seeked=true;const ch=chorusOf(s,d);if(!ch&&s.inn!==40)return false;let g=bangerGuess(d),near=5;const tm=ch?null:tmOf(s,d);if(ch){g=Math.max(0,ch-(IOS||deck===D[live]?.5:1.5));near=.6} // begin just before a line starts, best after a breath
  if(tm){let b=-99,at=g;for(let n=1;n<tm.length;n+=2){const x=tm[n]/10,w=n>1?x-tm[n-1]/10:x;if(Math.abs(x-g)>12)continue;const sc=Math.min(w,4)*.9-Math.abs(x-g)*.16;if(sc>b){b=sc;at=x}}if(b>-99){g=Math.max(0,at-(IOS||deck===D[live]?.5:1.5));near=.6}}
  s.inn=g;
  if(Math.abs(t-g)>near){deck.p.seekTo(g,true);return true}
@@ -17265,11 +17329,13 @@ function fadeTo(k){
  if(IOS){ // one clean swap behind the cover change, with only a blink of overlap
   const tt=k*mix.F;setVol(mix.deck,tt>=.35?1:0);setVol(live,tt>=.65?0:1);return}
  if(kd==="cut"){o=SM(k/.5);n=SM((k-.34)/.42);setVol(live,Math.cos(o*Math.PI/2));setVol(mix.deck,Math.sin(n*Math.PI/2));return}
+ if(mix.bt&&mix.bt.go){ /* on the beat: the old song stays full for its last words, the new one is at full voice exactly when its bar begins */
+  const x=k*mix.F/Math.max(.5,mix.F-.4);setVol(live,Math.cos(EQ((x-.3)/.85)*Math.PI/2)**1.15);setVol(mix.deck,Math.sin(EQ((x-.05)/.93)*Math.PI/2)**1.2);return}
  const F=mix.F,tt=k*F,H=handLen(mix),h=F-H;
  if(kd==="club"){const lead=Math.min(h,3),u=SM((tt-h+lead)/lead),q=EQ((tt-h)/(H-.15));setVol(mix.deck,tt<h?.12*u:.12+.88*Math.sin(q*Math.PI/2));setVol(live,(1-.06*u)*Math.cos(q*Math.PI/2));return}
  const x=Math.max(0,Math.min(1,(tt-h)/(H-.15))),g=1.45-.45*Math.max(0,Math.min(1,mix.soft||0)),A=Math.min(1,x/.78),B=Math.max(0,(x-.24)/.76);
  setVol(live,Math.cos(A*Math.PI/2)**g);setVol(mix.deck,Math.sin(B*Math.PI/2)**g)}
-steady(16,()=>{const n=performance.now(),d=Math.min(1.2,(n-(steady.l||n))/1000);steady.l=n;if(!mix||paused||!started||!(mix.t>0))return;let st=1;try{st=D[mix.deck].p.getPlayerState()}catch{}if(st===1){
+steady(16,()=>{const n=performance.now(),d=Math.min(1.2,(n-(steady.l||n))/1000);steady.l=n;if(mix&&mix.bt&&!mix.bt.go&&!paused&&started){if(mix.fast){mix.bt=null;setRate(D[mix.deck],1)}else if(!(mix.t>0)&&n-(steady.b||0)>60){steady.b=n;beatStep()}}if(!mix||paused||!started||!(mix.t>0))return;let st=1;try{st=D[mix.deck].p.getPlayerState()}catch{}if(st===1){
  const q=(mix.lag||0)+d,go=Math.min(q,.04+q*.15);mix.lag=q-go;mix.t=Math.min(mix.F,mix.t+go)}fadeTo(mix.t/mix.F)});
 function beginMix(){
  if(mix||!started)return;
@@ -17313,6 +17379,7 @@ function tick(dt){
    if(mix.adT<180)return}
   if(bs===1||bs===2){const ns=queue[mix.to],nd=B.p.getDuration()||0;if(ns&&nd>40){if(Math.abs((ns.dur||0)-nd)>1)ns.dur=nd;ns.dk=true}}
   if(fakeLong(queue[mix.to],bs===1||bs===2?B.p.getDuration()||0:0)){try{B.p.stopVideo()}catch{}queue[mix.to].dead=true;mix=null;beginMix();return} /* the real length of the next song is known before it is shown, so its wave is right from the first moment */
+  if(mix.bt&&!mix.bt.go&&mix.t===0&&!mix.fast){mix.wait=0;return} // the beat plan is in charge
   if(mix.held&&mix.t===0){
    const due=mix.fast||A.p.getPlayerState()!==1||A.p.getCurrentTime()>=outOf(queue[pos])-mix.F-.2;
    if(!due)return;
@@ -17325,11 +17392,13 @@ function tick(dt){
    return}
   if(mix.t===0&&!mix.vet){mix.vet=true;const ns=queue[mix.to];if(ns&&ns.pl&&!vetSong(mix.deck,ns)){say('Skipped a song that did not fit the mood.');mix=null;beginMix();return}}
   if(mix.t===0&&!mix.sought){mix.sought=true;const bd=B.p.getDuration();if(bd>0&&bangerSeek(B,queue[mix.to],bd,B.p.getCurrentTime())){mix.wait=0;mix.t=0;mix.sought=false;mix.seekWait=(mix.seekWait||0)+1;if(mix.seekWait<2)return}else if(ensureStart(B,queue[mix.to],B.p.getCurrentTime())&&!mix.fast){mix.wait=0;return}}
+  if(mix.t===0&&!mix.fast&&mix.bt===undefined&&bs===1){mix.bt=beatPlan();if(mix.bt)say("Mixing into "+songName(queue[mix.to])+" on the same beat")}
+  if(mix.bt&&mix.t===0&&!mix.fast)return;
   if(mix.t===0&&!mix.fast&&A.p.getPlayerState()===1&&A.p.getCurrentTime()<outOf(queue[pos])-mix.F-.2){if(!mix.held){mix.held=true;try{B.p.pauseVideo()}catch{}}return}
   if(bs!==1&&mix.t>0){if((mix.stall=(mix.stall||0)+dt)<8)return}else mix.stall=0;
   if(!(mix.t>0))mix.t=.001;if(bs!==1)mix.t+=dt;const k=Math.min(1,mix.t/mix.F);
   fadeTo(k);paintLayers(live,k);
-  if(k>=1){A.p.stopVideo();live=mix.deck;pos=mix.to;mix=null;played.add(queue[pos].id[0]);ui();timeAhead();const s=queue[pos];say(`Cutting at ${fmt(outOf(s))}, energy ${queue[nextAlive(pos)]&&queue[nextAlive(pos)].e>=s.e?"going up":"easing"}`)}
+  if(k>=1){A.p.stopVideo();live=mix.deck;pos=mix.to;mix=null;played.add(queue[pos].id[0]);fitNext();ui();timeAhead();const s=queue[pos];say(`Cutting at ${fmt(outOf(s))}, energy ${queue[nextAlive(pos)]&&queue[nextAlive(pos)].e>=s.e?"going up":"easing"}`)}
   return;
  }
  {const O=D[1-live];try{const o=O.p.getPlayerState();if(o===1||o===3){setVol(1-live,0);O.p.stopVideo()}}catch{}}
@@ -17350,9 +17419,9 @@ function tick(dt){
  if(st===2&&!paused&&!mix){A.p.playVideo()}
  if(!paused&&!mix&&(st===-1||st===5||st===2)){if((A.stuck=(A.stuck||0)+dt)>2.5)$("tapPlay").hidden=false}else{A.stuck=0;if(st===1)$("tapPlay").hidden=true}
  const nx=nextAlive(pos);
- if(st===1&&nx>=0&&!isFull(s)){const rem=outOf(s)-planFade(s,queue[nx]).F-(IOS?6:4)-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
+ if(st===1&&nx>=0&&!isFull(s)){const rem=outOf(s)-planFade(s,queue[nx]).F-(IOS?6:8)-t;if(rem>0&&rem<=5.4){const n=Math.ceil(rem);if(n!==tick.cd){tick.cd=n;$("agent").textContent="Mixing into "+songName(queue[nx])+" in "+n}}else tick.cd=0;}
  if(st===0&&!mix){if((A.endw=(A.endw||0)+dt)>6){A.endw=0;const to=nextAlive(pos,true);if(to>=0){pos=to;played.add(queue[to].id[0]);loadDeck(live,to,1);paintLayers(live,0);ui()}}}else A.endw=0; // a finished song never leaves silence
- if(st===0||(st===1&&t>=outOf(s)-planFade(s,queue[nextAlive(pos)]).F-(IOS?6:4)))beginMix();
+ if(st===0||(st===1&&t>=outOf(s)-planFade(s,queue[nextAlive(pos)]).F-(IOS?6:8)))beginMix();
 }
 function draw(){
  const c=$("wave"),r=devicePixelRatio||1,w=c.clientWidth*r,h=c.clientHeight*r;if(!w)return;
@@ -17472,7 +17541,7 @@ function playNext(){
  let pool=[];
  for(const t of [byKind(),byLang(),all()]){pool=t.filter(x=>!skip.has(x.id[0])&&!played.has(x.id[0]));if(!pool.length)pool=t.filter(x=>!skip.has(x.id[0]));if(pool.length)break}
  if(!pool.length)return say("No other songs to add. Add one from the set page.");
- learn(nxt,-.6);{const p=pool.filter(x=>!resting(x));if(p.length>3)pool=p}const song={...wpick(pool),full:false,dead:false},at=pos+1;
+ learn(nxt,-.6);{const p=pool.filter(x=>!resting(x));if(p.length>3)pool=p}const cs=Array.from({length:Math.min(40,pool.length)},()=>wpick(pool)),song={...cs.reduce((m,x)=>mixCost(cur,x)<mixCost(cur,m)?x:m),full:false,dead:false},at=pos+1;
  queue.splice(at,0,song);shiftAt(at,1);played.add(song.id[0]);
  beginMix();if(mix){mix.F=Math.min(mix.F,4.2+1.8*Math.max(0,mix.soft||0));mix.fast=true}ui();flash();
 }
@@ -17492,7 +17561,7 @@ function renderQ(){
 function jumpTo(j){
  if(!started||j<=pos)return;if(paused)setPaused(false);
  if(mix){D[mix.deck].p.stopVideo();mix=null;setVol(live,1);paintLayers(live,0)}
- const song=queue.splice(j,1)[0];shiftAt(j,-1);const at=pos+1;queue.splice(at,0,song);shiftAt(at,1);
+ const song=queue.splice(j,1)[0];song.pin=1;shiftAt(j,-1);const at=pos+1;queue.splice(at,0,song);shiftAt(at,1);
  beginMix();if(mix){mix.F=Math.min(mix.F,4.2+1.8*Math.max(0,mix.soft||0));mix.fast=true}ui();flash();
 }
 function shuffleNow(){
@@ -17502,7 +17571,7 @@ function shuffleNow(){
 }
 function setQ(open){$("player").classList.toggle("qopen",open);$("qBtn").setAttribute("aria-expanded",String(!!open));if(open){store.set("bw-qseen",1);$("qBtn").classList.remove("glow")}}
 $("qBtn").onclick=()=>setQ(!$("player").classList.contains("qopen"));$("qHide").onclick=()=>setQ(false);
-$("qShuf").onclick=shuffleNow;$("qAuto").onclick=()=>{store.set("bw-shuf",!autoShuf());renderQ();say("Auto shuffle "+(autoShuf()?"on: new songs come in random order":"off: new songs come in a smooth energy order"))};
+$("qShuf").onclick=shuffleNow;$("qAuto").onclick=()=>{store.set("bw-shuf",!autoShuf());renderQ();say("Auto shuffle "+(autoShuf()?"on: a new order every time, and every song fits the one before":"off: new songs come in the smoothest order"))};
 setQ(false);
 function prevSong(){
  if(!started)return;if(paused)setPaused(false);
@@ -17743,7 +17812,7 @@ $("reqForm").onsubmit=async e=>{
  if(queue.some(x=>x.id[0]===r.id)){m.textContent=`“${r.t}” is already in the set.`;return}
  const s=S(r.id,r.t,r.a||"Requested",[...ans.lang][0]||"Hindi","party",3,40);s.req=true;mine.push(s);store.set("bw-mine",mine);
  const song={...s,full:false,dead:false};played.add(r.id);
- if(started){const at=pos+1;queue.splice(at,0,song);shiftAt(at,1);try{ui()}catch{}}else queue.unshift(song);
+ if(started){song.pin=1;const at=pos+1;queue.splice(at,0,song);shiftAt(at,1);try{ui()}catch{}}else queue.unshift(song);
  renderSet();m.textContent=started?`Added “${r.t}”. It plays next.`:`Added “${r.t}” at the top of the set.`;$("reqQ").value="";
 };
 $("addForm").onsubmit=async e=>{
